@@ -22,7 +22,7 @@
 | Test plan pre-registered and approved | [ ] | Template ready | [`OPGPU_TC1_E1_E2_TEST_PLAN_TEMPLATE.md`](OPGPU_TC1_E1_E2_TEST_PLAN_TEMPLATE.md) | [ ] |
 | Safety review passed | [ ] | [ ] | [ ] | [ ] |
 | Independent design review passed | [ ] | [ ] | [ ] | [ ] |
-| Measurement data structure ready | [ ] | [ ] | `data/measurements/tc1/` at first run | [ ] |
+| Measurement data structure ready | [ ] | Structure draft ready | [`data/measurements/tc1/README.md`](data/measurements/tc1/README.md) | [ ] |
 
 ## 2. Simulation closure
 
@@ -66,7 +66,7 @@ The system-level PCIe/OpenCL/OpenVINO interface stays at a modest rate and is no
 - [ ] Copy `OPGPU_TC1_E1_E2_TEST_PLAN_TEMPLATE.md` to a run-specific plan and fill the sample counts and fixture details.
 - [ ] Confirm every limit in TC1 spec sections 6.1–6.3; do not edit limits after the first measurement.
 - [ ] Add the safety review result and calibration plan.
-- [ ] Prepare `data/measurements/tc1/` structure and provenance rules before the first run.
+- [x] Prepare `data/measurements/tc1/` structure and provenance rules (see [`data/measurements/tc1/README.md`](data/measurements/tc1/README.md)); fill run metadata at the first run.
 - [ ] Record the chip serial, wafer/lot, and GDS revision link scheme.
 
 ## 6. Blockers and prerequisites

@@ -66,6 +66,8 @@ Close the simulation gaps listed in `FEASIBILITY_SIMULATION_ROADMAP.md` and `MAX
 
 ### Phase 2 — Test cells and measurements (M8–M16)
 
+> **Working workbook:** [`PHASE_2_TEST_CELLS_AND_MEASUREMENTS_WORKBOOK.md`](PHASE_2_TEST_CELLS_AND_MEASUREMENTS_WORKBOOK.md). **Data structure:** [`data/measurements/tc1/README.md`](data/measurements/tc1/README.md).
+
 - Fabricate and assemble TC1: foundry run, post-processing, dicing, fiber-array attach, heater driver PCB, thermistor/readout board, and safe enclosure.
 - Run E1 measurements from `E1_MEASUREMENT_MATRIX.md`:
   - IL, extinction ratio, phase shift and Δn_eff per PCM level, switching time, write energy, retention, endurance, and neighbor crosstalk.
