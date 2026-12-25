@@ -45,6 +45,8 @@ Times are relative to project start (M0) and assume funding, a lab partner, and 
 
 ### Phase 1 — Design closure and test-chip design (M2–M9)
 
+> **Working workbook:** [`PHASE_1_DESIGN_CLOSURE_WORKBOOK.md`](PHASE_1_DESIGN_CLOSURE_WORKBOOK.md). **TC1 ICD draft:** [`OPGPU_TC1_INTERFACE_CONTROL_DOCUMENT.md`](OPGPU_TC1_INTERFACE_CONTROL_DOCUMENT.md).
+
 Close the simulation gaps listed in `FEASIBILITY_SIMULATION_ROADMAP.md` and `MAX_ADVANCE_STATUS.md`:
 
 - 3D transient thermal FEM for the H3 layout with realistic duty cycles (OMCC sequencing). Check the model limit of about 0.12 worst-case duty for H3/G3/H1.
