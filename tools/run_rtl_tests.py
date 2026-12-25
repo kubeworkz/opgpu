@@ -31,6 +31,10 @@ TESTS = [
         "tb_opgpu_thermal_comp",
         ["rtl/tb_opgpu_thermal_comp.v", "rtl/opgpu_thermal_comp.v"],
     ),
+    (
+        "tb_opgpu_tc1_controller",
+        ["rtl/tb_opgpu_tc1_controller.v", "rtl/opgpu_tc1_controller.v"],
+    ),
 ]
 
 

@@ -49,19 +49,19 @@
 
 - `opgpu_odd_controller_v2.v`: reuses the register-bus timing, the `REG_SYS_STATUS` state encoding at 0x00 (with 11 = safety cut-off), `REG_ODD_DESC` at 0x04, and the auxiliary-laser safety rule at 0x10. It also keeps `laser_main_en` off on link or safety trip; in TC1 this maps to `read_laser_en`.
 - `opgpu_thermal_comp.v`: `REG_TC_COS` and `REG_TC_SIN` map to `reg_cos` and `reg_sin` in Q2.14 format (reset 16384 and 0). `REG_TC_CTRL.pilot_en` maps to `pilot_valid` sampling; `manual_en` holds the register values. Output saturation stays at +32767 to -32768 as in the RTL.
-- Needed work: add the register bus wrapper and the new TC1 registers to the fixture controller RTL. Keep `opgpu_odd_controller_v2` and `opgpu_thermal_comp` unchanged unless the design review asks for a shared block. Add testbench checks for the new map.
+- Implemented in `rtl/opgpu_tc1_controller.v` with self-checking testbench `rtl/tb_opgpu_tc1_controller.v`. Run it with `python tools/run_rtl_tests.py`. `opgpu_odd_controller_v2` and `opgpu_thermal_comp` stay unchanged.
 
 ## 5. Verification checklist
 
-- [ ] Reset values match the table; reserved addresses and bits read 0.
-- [ ] Writes to 0x10 keep both auxiliary laser outputs off.
-- [ ] Heater power > 100 mW clamps to 100 mW; pulse width > 20 µs clamps to 20 µs; max pulse energy is 2 µJ.
-- [ ] Invalid channel (0, 13–15) gives no heater drive and `busy` = 0.
-- [ ] Cut-off trip, interlock open, and sensor fault each force `SAFETY_CUTOFF`, turn off heater and laser requests, and latch until reset.
-- [ ] Register writes cannot clear the cut-off trip bit or the state.
-- [ ] Sensor bias clamps at 5000 mV; stage setpoint clamps at 20.0–45.0 °C.
-- [ ] `REG_TC_COS` and `REG_TC_SIN` reach the thermal compensation path in Q2.14; output stays inside the signed 16-bit range.
-- [ ] Existing RTL tests still pass with `python tools/run_rtl_tests.py`.
+- [x] Reset values match the table; reserved addresses and bits read 0.
+- [x] Writes to 0x10 keep both auxiliary laser outputs off.
+- [x] Heater power > 100 mW clamps to 100 mW; pulse width > 20 µs clamps to 20 µs; max pulse energy is 2 µJ.
+- [x] Invalid channel (0, 13–15) gives no heater drive and `busy` = 0.
+- [x] Cut-off trip, interlock open, and sensor fault each force `SAFETY_CUTOFF`, turn off heater and laser requests, and latch until reset.
+- [x] Register writes cannot clear the cut-off trip bit or the state.
+- [x] Sensor bias clamps at 5000 mV; stage setpoint clamps at 20.0–45.0 °C.
+- [x] `REG_TC_COS` and `REG_TC_SIN` reach the thermal compensation path in Q2.14; output stays inside the signed 16-bit range.
+- [x] Existing RTL tests still pass with `python tools/run_rtl_tests.py`.
 
 ## 6. Open items
 
@@ -71,4 +71,3 @@
 | Telemetry connector | Fixture build | [ ] | [ ] |
 | ADC scaling and sensor calibration coefficients | E2 checks | [ ] | [ ] |
 | Pilot-tone input mapping for `REG_TC_*` | E2 checks | [ ] | [ ] |
-| Register wrapper and testbench in RTL | E2 checks | [ ] | [ ] |

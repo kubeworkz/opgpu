@@ -43,7 +43,7 @@ Tags/milestones: `v0.1.0-preprint`, `v0.3.0-hardware`, `v0.4.0-hardware`, `v0.5.
 - Requirements: Python 3.10+, `numpy`, `matplotlib`.
 - Base run: `python run_simulations.py` · `python simulate_opgpu_system.py` · `python model_feasibility_roadmap.py` · `python model_s1_link_thermal.py` · `python model_s3_pcie_openvino.py` · `python model_s4_variability_yield.py` · `python objective_combo_analysis.py` (and the other `model_*.py`).
 - Outputs: `outputs/*` and `figures/*` (not measurements).
-- RTL testbenches: `python tools/run_rtl_tests.py` compiles and runs all three self-checking RTL testbenches in a temporary folder (needs `iverilog` and `vvp`). No VCD or compiled files stay in the repo.
+- RTL testbenches: `python tools/run_rtl_tests.py` compiles and runs all four self-checking RTL testbenches in a temporary folder (needs `iverilog` and `vvp`). No VCD or compiled files stay in the repo.
 
 ## Mission, licenses, and notices
 
