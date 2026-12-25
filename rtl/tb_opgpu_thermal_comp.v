@@ -116,6 +116,28 @@ module tb_opgpu_thermal_comp;
         check(m_axis_valid == 1'b1, "Test 4: m_axis_valid = 1");
         check(m_axis_w_comp == -16'sd16384, "Test 4: m_axis_w_comp = -16384 (-1.0)");
 
+        // --- TEST 5: Q4.28 sum overflows the 16-bit output slice (+2.0) ---
+        pilot_valid = 1; cos_dphi = 16'sd16384; sin_dphi = 16'sd16384;
+        @(negedge clk);
+        pilot_valid = 0;
+        s_axis_valid = 1; s_axis_w_real = 16'sd16384; s_axis_w_imag = 16'sd16384;
+        @(negedge clk);
+        s_axis_valid = 0;
+        $display("[TEST 5 - Positive overflow] m_axis_w_comp = %0d", m_axis_w_comp);
+        check(m_axis_valid == 1'b1, "Test 5: m_axis_valid = 1");
+        check(m_axis_w_comp == 16'sd32767, "Test 5: saturation clamps to +32767");
+
+        // --- TEST 6: Q4.28 sum underflows the 16-bit output slice (-4.0) ---
+        pilot_valid = 1; cos_dphi = 16'sd16384; sin_dphi = 16'sd16384;
+        @(negedge clk);
+        pilot_valid = 0;
+        s_axis_valid = 1; s_axis_w_real = 16'sh8000; s_axis_w_imag = 16'sh8000;
+        @(negedge clk);
+        s_axis_valid = 0;
+        $display("[TEST 6 - Negative overflow] m_axis_w_comp = %0d", m_axis_w_comp);
+        check(m_axis_valid == 1'b1, "Test 6: m_axis_valid = 1");
+        check(m_axis_w_comp == 16'sh8000, "Test 6: saturation clamps to -32768");
+
         if (fail_count == 0) begin
             $display("=== ALL CHECKS PASSED ===");
             $display("=== END OF SIMULATION ===");

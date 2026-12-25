@@ -34,6 +34,8 @@ module opgpu_thermal_comp (
     wire signed [31:0] prod_cos;
     wire signed [31:0] prod_sin;
     wire signed [31:0] sum_comp;
+    wire signed [31:0] sum_shifted;
+    reg  signed [15:0] comp_sat;
 
     // 1. Update thermal drift state from PID loop / pilot tone
     always @(posedge clk or negedge rst_n) begin
@@ -53,6 +55,17 @@ module opgpu_thermal_comp (
     assign sum_comp = prod_cos + prod_sin;
 
     // 3. Truncation and saturation from Q4.28 back to Q2.14 (16 bits)
+    assign sum_shifted = $signed(sum_comp) >>> 14;
+
+    always @(*) begin
+        if (sum_shifted > 32'sd32767)
+            comp_sat = 16'sd32767;
+        else if (sum_shifted < -32'sd32768)
+            comp_sat = 16'sh8000;
+        else
+            comp_sat = sum_shifted[15:0];
+    end
+
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             m_axis_valid  <= 1'b0;
@@ -60,8 +73,8 @@ module opgpu_thermal_comp (
         end else begin
             m_axis_valid <= s_axis_valid;
             if (s_axis_valid) begin
-                // 14-bit shift to normalize fixed point
-                m_axis_w_comp <= sum_comp[29:14];
+                // Saturated Q2.14 result (clamped to the signed 16-bit range)
+                m_axis_w_comp <= comp_sat;
             end
         end
     end
