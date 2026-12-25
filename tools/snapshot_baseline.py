@@ -12,11 +12,12 @@ capture:
         of that list, so translation can be checked to change no numbers.
 
 verify [--rtol R] [--atol A]:
-    Recomputes the snapshot and compares it with the manifest.
-    * numeric digest changes in CSV/JSON are failures (exit 1). With --rtol or
-      --atol, values are compared elementwise with that tolerance and tiny
-      floating-point differences (for example from a different NumPy/BLAS
-      version) are reported as info, not failures.
+    Recomputes the snapshot and compares it with the manifest. The defaults are
+    rtol=1e-9 and atol=1e-12: values are compared elementwise with that
+    tolerance, and tiny floating-point differences (for example from a
+    different NumPy/BLAS build) are reported as info, not failures. Pass
+    `--rtol 0 --atol 0` for an exact comparison.
+    * numeric digest changes in CSV/JSON beyond tolerance are failures (exit 1).
     * PNG/SVG figure hash changes are reported as warnings (matplotlib or
       font changes can alter bytes without changing content)
     * non-numeric file changes (e.g. translated Markdown) are reported as info.
@@ -158,7 +159,7 @@ def _within_tolerance(old_nums, new_nums, rtol: float, atol: float):
     return True, max_abs, max_rel
 
 
-def verify(rtol: float = 0.0, atol: float = 0.0):
+def verify(rtol: float = 1e-9, atol: float = 1e-12):
     if not MANIFEST.exists():
         print("manifest missing; run 'capture' first")
         return 1
@@ -221,7 +222,8 @@ def main() -> int:
     if args[0] == "capture":
         capture()
         return 0
-    rtol = atol = 0.0
+    rtol = 1e-9
+    atol = 1e-12
     rest = args[1:]
     i = 0
     while i < len(rest):

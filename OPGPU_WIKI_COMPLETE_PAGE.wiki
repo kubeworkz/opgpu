@@ -34,13 +34,13 @@ Logic and matrix processing are based on cavity [[optomechanics|optomechanics]] 
 To guarantee freedom to operate against packaging and switching patents, the design defines multiple alternative methods of mechanical actuation and passive coupling:
 
 * '''Direct Optical Actuation (All-Optical):''' Displacement of dielectric nanomembranes (<math>\text{Si}_3\text{N}_4</math> or optical elastomers) by [[radiation pressure|radiation pressure]] and gradient force from a secondary pump beam (980 nm or 1310 nm), without electrodes in the core.
-* '''Polymer Piezoelectric Actuation:''' Controlled deformation of flexible [[polyvinylidene fluoride|polyvinylidene fluoride]] (PVDF) membranes driven by transparent micro-electrodes (ITO or [[grafeno|graphene]]).
+* '''Polymer Piezoelectric Actuation:''' Controlled deformation of flexible [[polyvinylidene fluoride|polyvinylidene fluoride]] (PVDF) membranes driven by transparent micro-electrodes (ITO or [[graphene|graphene]]).
 * '''Capacitive Electrostatic Actuation (NEMS):''' Switching with femtojoule voltage pulses between isolated plates inside the sealed micro-cavity.
 * '''Adiabatic Fiber-to-Sheet Coupling:''' Modal transition from SMF-28 fiber (8.2 µm core) to planar polymer waveguides through inverse tapers 500 µm to 2 mm long, passively aligned by V-grooves (''V-grooves'') and index-matched UV optical adhesive (<math>n \approx 1{,}48</math>) before depositing the Parylene-C barrier.
 * '''Optical Modular Arithmetic (WDM Bit-Slicing):''' Execution of high-precision operations (<code>INT8</code>, <code>FP16</code>) by splitting operands across multiple simultaneous C-band wavelengths using ternary 2-bit weights per membrane (<code>01</code> = <code>+1</code>, <code>10</code> = <code>-1</code>, <code>00</code> = <code>0/Z</code>), with intermediate electro-optical regeneration every 16 cascaded stages.
 
 === Evanescent Field Perturbation and Phase Shift ===
-When light confined by [[total internal reflection|total internal reflection]] travels through a waveguide, a fraction of its electromagnetic field (the [[onda evanescente|evanescent wave]]) extends a few hundred nanometers outside the core. Moving an ultra-thin dielectric membrane (encapsulated in a sealed micro-cavity of dry air or [[vacuum|vacuum]] to avoid [[viscosidad|viscosity]] damping from the coolant) into this evanescent zone changes the effective refractive index (<math>n_{\text{eff}}</math>) and produces a phase shift (<math>\Delta \phi</math>) governed by:
+When light confined by [[total internal reflection|total internal reflection]] travels through a waveguide, a fraction of its electromagnetic field (the [[evanescent wave|evanescent wave]]) extends a few hundred nanometers outside the core. Moving an ultra-thin dielectric membrane (encapsulated in a sealed micro-cavity of dry air or [[vacuum|vacuum]] to avoid [[viscosity|viscosity]] damping from the coolant) into this evanescent zone changes the effective refractive index (<math>n_{\text{eff}}</math>) and produces a phase shift (<math>\Delta \phi</math>) governed by:
 
 :<math>\Delta \phi = \frac{4 \pi n_{\text{eff}} d \cos(\theta)}{\lambda}</math>
 
@@ -72,7 +72,7 @@ To store synaptic weights, intermediate states, and calibration parameters direc
 | '''M2 (Ultra-Fast Buffer)''' || [[vanadium dioxide|Vanadium dioxide]] (<math>\text{VO}_2</math>) || High-resistance volatile (active cache) || Insulator–metal transition (MIT) around 67 °C with nanosecond switching, picojoule consumption, and endurance above <math>10^7</math> cycles. Kept near its hysteresis window (~55–65 °C local) by continuous optical bias against the 25 °C thermal bath.
 |-
 
-| '''M3 (Calibration / Trim)''' || [[Azobenceno|Azobenzene]] and [[Espiropirano|Spiropyran]] || Analog rewritable (fine tuning) || Direct doping into the polymer matrix (SU-8 / PMMA) that continuously changes the refractive index by reversible [[photoisomerization|photoisomerization]]. Write with UV radiation (365 nm); erase or retune with visible light.
+| '''M3 (Calibration / Trim)''' || [[Azobenzene|Azobenzene]] and [[Spiropyran|Spiropyran]] || Analog rewritable (fine tuning) || Direct doping into the polymer matrix (SU-8 / PMMA) that continuously changes the refractive index by reversible [[photoisomerization|photoisomerization]]. Write with UV radiation (365 nm); erase or retune with visible light.
 |}
 
 * '''Auxiliary Write Multiplexing (Visible/UV Band + C-Band):''' Because <math>\text{Sb}_2\text{S}_3</math> and the photochromic dopants are practically transparent in the near infrared to avoid attenuating the computation, the '''1530–1565 nm (C-band)''' channels are reserved exclusively for read and matrix computation, while programming and calibration of the M1–M3 cells are performed by auxiliary pump beams in the visible/UV spectrum (365–638 nm) coupled at the header of each sheet.
@@ -86,17 +86,17 @@ To avoid leading-edge silicon [[photolithography|lithography]] and sub-micromete
 * '''3D «Extruded Brush» Variant:''' Vertical polymer fins connected to a common base through 45° slanted bevels encapsulated in air micro-chambers (<math>n \approx 1,0</math>), satisfying [[Snell's law|Snell's law]] to ensure [[total internal reflection|total internal reflection]] (<math>\theta_c = \arcsin(1{,}0 / 1{,}57) \approx 39{,}5^\circ < 45^\circ</math>).
 
 === Batch Manufacturing Protocol ===
-# '''Optical core (Core):''' Photosensitive epoxy resin [[SU-8]] 2002 (<math>n \approx 1{,}57</math>) or [[polimetilmetacrilato|PMMA]] (<math>n \approx 1{,}48</math>) structured by [[ultravioleta|ultraviolet]] radiation (365 nm).
+# '''Optical core (Core):''' Photosensitive epoxy resin [[SU-8]] 2002 (<math>n \approx 1{,}57</math>) or [[poly(methyl methacrylate)|PMMA]] (<math>n \approx 1{,}48</math>) structured by [[ultraviolet|ultraviolet]] radiation (365 nm).
 # '''Sacrificial inserts:''' Water-soluble [[polyvinyl alcohol|polyvinyl alcohol]] (PVA) printed structures reserve the air micro-cavities for the membranes and TIR mirrors.
-# '''Encapsulation (Cladding):''' Batch immersion in [[polidimetilsiloxano|polydimethylsiloxane]] (PDMS, <math>n \approx 1{,}40</math>) thermally cured at 80 °C, followed by aqueous dissolution of the PVA inserts.
-# '''Hydrophobic barrier:''' External deposition of [[parileno|Parylene-C]] to prevent water vapor permeation and polymer swelling during long immersion.
+# '''Encapsulation (Cladding):''' Batch immersion in [[polydimethylsiloxane|polydimethylsiloxane]] (PDMS, <math>n \approx 1{,}40</math>) thermally cured at 80 °C, followed by aqueous dissolution of the PVA inserts.
+# '''Hydrophobic barrier:''' External deposition of [[Parylene|Parylene-C]] to prevent water vapor permeation and polymer swelling during long immersion.
 
 === Membrane and Memory Layer Manufacturing (Batch Process) ===
 The batch manufacturing process (''batch'') integrates the micro-membrane logic gates and three photonic memory levels directly on the polymer sheet:
 # '''Waveguide and membrane definition:''' On the polymer substrate (SU-8 2002 or PMMA doped for M3 calibration), the waveguides and flexible micro-membranes (PVDF with transparent graphene/ITO electrodes, or pure dielectric membranes for direct optical actuation) are structured.
 # '''Micro-cavities with sacrificial inserts:''' Water-soluble [[polyvinyl alcohol|polyvinyl alcohol]] (PVA) spacers are deposited around each membrane to define a sub-micrometer air gap.
 # '''Encapsulation and release:''' The sheet is coated with PDMS cured at 80 °C, and distilled water is circulated through wash micro-channels to dissolve the PVA, leaving the membranes suspended in hermetic capsules isolated from the external coolant.
-# '''Memory patch deposition and sealing:''' Using a low-temperature shadow mask, micro-patches of <math>\text{Sb}_2\text{S}_3</math> and <math>\text{VO}_2</math> are deposited on the waveguides, and the whole assembly is finally sealed with an external film of [[parileno|Parylene-C]].
+# '''Memory patch deposition and sealing:''' Using a low-temperature shadow mask, micro-patches of <math>\text{Sb}_2\text{S}_3</math> and <math>\text{VO}_2</math> are deposited on the waveguides, and the whole assembly is finally sealed with an external film of [[Parylene|Parylene-C]].
 
 == Immersion Manufacturing Flow with Density Adjustment (Density Sandwich) ==
 
@@ -233,7 +233,7 @@ The software environment relies on open standards with no proprietary licenses:
   # ''Optical RAM (CXL.mem):'' Time-of-flight latency of ~24.5 ns (2 m link + E/O conversion) and bandwidth of 100 GB/s.
   # ''Optical GPU (OpenCL):'' Parallel vector processing over 16 WDM channels (~32 TOPS per sheet).
   # ''Optical NPU (OpenVINO):'' Ternary convolutional inference with [[mean squared error|mean squared error]] (MSE) below <math>10^{-4}</math>.
-  # ''Optical TPU (Systolic Array):'' Dense tensor multiplication with [[similitud coseno|cosine similarity]] above 0.999 against [[coma flotante|FP32]] precision.
+  # ''Optical TPU (Systolic Array):'' Dense tensor multiplication with [[cosine similarity|cosine similarity]] above 0.999 against [[Single-precision floating-point format|FP32]] precision.
 
 == Algorithmic Stack Adapted to Polymers and Dynamic Calibration ==
 Because photonic sheets made with optical polymers (SU-8, PMMA, fluorinated acrylates) have a thermo-optic coefficient (<math>dn/dT</math>) about ten times higher than crystalline silicon, larger bend radii, and susceptibility to photodegradation (''photobleaching'') under prolonged laser exposure, the OMCC sequencer and the OpenCL extensions (<code>cl_opgpu_*</code>) implement three open algorithmic layers to compensate these physical properties without raising hardware cost.
@@ -385,7 +385,7 @@ The spatial selectivity of polymerization at the liquid–liquid boundary and th
 # '''Sub-Diffraction Nanolithography with a Concave Mirror:''' Projecting the 405 nm pattern through a submerged concave reflective mirror (<math>\text{NA} = 1.25</math>, no chromatic aberration) and adding radical inhibitors to Phase A (dissolved oxygen, TEMPO, or hydroquinone) to set a chemical threshold at 95% of peak intensity (<math>I_{\text{th}}/I_0 = 0.95</math>) trims the effective feature width from the Abbe limit (162 nm) down to '''~44 nm'''.
 
 === Orthogonal Vulcanization, f-CNT/h-BN Dissipation, and Multilayer Integrity ===
-To prevent internal shrinkage and improve the thermal and chemical stability of the fabricated structures, the formulations include orthogonal functional groups (such as allyl groups or epoxy rings from glycidyl methacrylate) that remain inactive during visible-light exposure. After the unreacted liquid phases are washed out, the parts undergo a later [[vulcanization|vulcanization]] step of thermal or chemical crosslinking with elastomeric coatings (such as [[polidimetilsiloxano|polydimethylsiloxane]]), consolidating a definitive thermoset network.
+To prevent internal shrinkage and improve the thermal and chemical stability of the fabricated structures, the formulations include orthogonal functional groups (such as allyl groups or epoxy rings from glycidyl methacrylate) that remain inactive during visible-light exposure. After the unreacted liquid phases are washed out, the parts undergo a later [[vulcanization|vulcanization]] step of thermal or chemical crosslinking with elastomeric coatings (such as [[polydimethylsiloxane|polydimethylsiloxane]]), consolidating a definitive thermoset network.
 
 To consolidate the mechanical structure and remove heat without compromising the lower layers:
 * '''Optical/Electrical Isolation and Thermal Mantle:''' After curing the core with orthogonal allyl/epoxy groups (10 mol%), a pure PDMS barrier '''2.5 µm''' thick is poured (isolating the 1.5 µm evanescent wave), followed by an outer layer of PDMS loaded with '''1.0% silane-functionalized multiwalled carbon nanotubes (f-CNT / VTES or GPTMS) + 5.0% hexagonal boron nitride nanoplates (h-BN)'''. Vulcanizing at 95–110 °C creates a monolithic covalent network that raises the effective thermal conductivity from <math>0.20</math> to '''1.85 W/m·K (9.25×)''', reducing the thermal rise under maximum load from <math>+4.2\ ^\circ\text{C}</math> to '''+0.45 °C''' in the 25.0 °C water bath.
@@ -562,10 +562,10 @@ Depending on the chemical composition of the liquid phases and the optical proje
 | '''Optics (Systems O1/O2)''' || Sulfinate salts or thiol compounds || Fluorinated acrylates (TFEMA/EGDMA) or TPGDA + acceptor || Low-attenuation dielectric [[waveguide|waveguide]] in the C-band (1550 nm)
 |-
 
-| '''Organic electronics (System E1)''' || Polystyrene sulfonate (PSS) + iodonium salt || [[3,4-etilendioxitiofeno|3,4-ethylenedioxythiophene]] (EDOT) in organic solvent || Conductive [[PEDOT:PSS]] tracks
+| '''Organic electronics (System E1)''' || Polystyrene sulfonate (PSS) + iodonium salt || [[3,4-ethylenedioxythiophene|3,4-ethylenedioxythiophene]] (EDOT) in organic solvent || Conductive [[PEDOT:PSS]] tracks
 |-
 
-| '''Selective metallization (System E2)''' || Monomers with chelating amine groups (DMAEMA) || Crosslinking triacrylates (TMPTA) + acceptor || Polymer matrix suitable for electroless [[cobre|copper]] deposition (''electroless plating'')
+| '''Selective metallization (System E2)''' || Monomers with chelating amine groups (DMAEMA) || Crosslinking triacrylates (TMPTA) + acceptor || Polymer matrix suitable for electroless [[copper|copper]] deposition (''electroless plating'')
 |}
 
 == Alternative Low-Voltage Logic Routes and Interfacial Biolithography ==
@@ -643,7 +643,7 @@ To optically encapsulate all four sides of each channel (<math>n_{\text{core}} \
 
 == Derived Projects ==
 
-Open technical specification and defensive prior art (''Prior Art'') disclosure under the CC0 1.0 Universal license for possible derived projects using techniques designed for the project, without intellectual property royalties. Full page: [[Proyecto open photonic gpu derivados]].
+Open technical specification and defensive prior art (''Prior Art'') disclosure under the CC0 1.0 Universal license for possible derived projects using techniques designed for the project, without intellectual property royalties. Full page: [[OPGPU_WIKI_DERIVATIVES|Derived Projects]].
 
 === Part I: Direct Derivatives of the OPGPU Photonic Platform ===
 

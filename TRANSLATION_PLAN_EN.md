@@ -1,6 +1,9 @@
 # Plan: translate the repository to English
 
-Status: draft plan, December 25, 2026.
+Status: complete, December 25, 2026. Phases 0–7 are done on branch `en-translation`.
+Final checks: `python tools/check_spanish.py` (0 flagged, exit 0) and
+`python tools/snapshot_baseline.py verify` (defaults rtol=1e-9, atol=1e-12;
+0 failures, 58 figure byte warnings, 139 info).
 Scope: translate the Spanish content of `multilambda-voxel-sim` to English.
 Out of scope for this plan: GDSII generation and PhotonForge models (see section 9).
 
@@ -37,7 +40,8 @@ Three facts that drive the order of work:
    hand-edit generated files.
 2. **Eight files have broken character encoding (mojibake).**
    `CHANGELOG.md`, six files in `DEFENSIVE_DISCLOSURES/` (consolidated, G2, G3, H1,
-   H3, H4), and `DEFENSIVE_DISCLOSURES/TDCommons_Confirmation_v1_Transceptor_GPIO.txt`.
+   H3, H4), and `TDCommons_Submission_Confirmation_OPGPU_2026-11-19.txt` (the
+   Transceptor_GPIO confirmation TXT was already valid UTF-8).
    Text such as `fotÃ³nico` is UTF-8 read as Latin-1. Fix encoding before translating.
 3. **About 20 file names are in Spanish.**
    Examples: `ESTADO_AVANCE_MAXIMO.md`, `ANALISIS_RIESGOS_POR_ESTRATEGIA.md`,

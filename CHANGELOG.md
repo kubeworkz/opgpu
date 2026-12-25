@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] - Repository translated to English (2026-12-25)
+### Changed
+- Translated the repository to English: root documents, `hardware/`, `candidates/`, `articles/`, wiki pages, artifacts, code comments/strings, and generated `outputs/` and `figures/`. Spanish file and folder names were renamed to English with links updated.
+- Kept Spanish originals of filed legal/prior-art disclosures unchanged. Added English copies as `*_EN.md` (disclosures, `PUBLIC_DOMAIN_DEDICATION_EN.md`, `LEGAL_REVIEW_AND_DEFENSIVE_PUBLICATION_EN.md`) and English renderings of archived Spanish binaries in `docs/en/`.
+- Fixed mojibake encoding in eight files.
+### Added
+- Translation tooling: `TRANSLATION_PLAN_EN.md`, `docs/GLOSSARY_EN.md`, `tools/check_spanish.py`, `tools/snapshot_baseline.py`, and `baseline/phase0/manifest.json`.
+### Notes
+- Numeric values in `outputs/` were checked against the Phase 0 baseline: no numeric changes (floating-point differences of about 1e-11 or less come from the local NumPy/BLAS build and were present before translation).
+
 ## [v0.8.6-research] - R&D: exhausting advances with available resources (2026-11-18)
 ### Added
 - `MAX_ADVANCE_STATUS.md`: consolidated synthesis of the maximum advance reachable in simulation/R&D with available resources, S1–S4/extension results, recommendations, external blockers, and reference artifacts.

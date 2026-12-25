@@ -14,6 +14,11 @@ Policy:
   replace the filed records.
 - Text extraction from binary files is lossy. Formatting can differ from the
   original document.
+- Archived Spanish binaries that contain source comments (the `.scad` files in
+  `OPGPU_Diseno_3D_Parametrico.zip`) keep those comments in Spanish, because the
+  binaries are not edited.
+- License files (`LICENSE`, `LICENSE-CC0`, `LICENSE-HARDWARE`, `LICENSE-docs`) are
+  not binaries. They were already in English and are unchanged.
 
 ## Spanish binaries with an English rendering
 
@@ -21,7 +26,7 @@ Policy:
 |---|---|---|
 | `Open_Photonic_GPU_Especificacion_Extendida.pdf` | `docs/en/Open_Photonic_GPU_Extended_Specification_EN.md` | 9-page extended specification, v2.0 |
 | `Cursos_gratuitos_OPGPU_MIT_NPTEL.docx` | `docs/en/Free_Courses_OPGPU_MIT_NPTEL_EN.md` | List of free courses and resources |
-| `OPGPU_Diseno_3D_Parametrico.zip` | `docs/en/Parametric_3D_Design_Package_EN.md` | README_CAD rendering and file list; OpenSCAD sources in the ZIP |
+| `OPGPU_Diseno_3D_Parametrico.zip` | `docs/en/Parametric_3D_Design_Package_EN.md` | README_CAD rendering and file list; OpenSCAD sources in the ZIP (comments in Spanish, archived) |
 | `DEFENSIVE_DISCLOSURES/tdc_ready/DISCLOSURE_CONSOLIDADA_v0.8.pdf` | `DEFENSIVE_DISCLOSURES/DISCLOSURE_CONSOLIDADA_v0.8_EN.md` | Filed disclosure PDF; English Markdown copy |
 | `DEFENSIVE_DISCLOSURES/tdc_ready/DISCLOSURE_G2_Membrane_EO_Fast.pdf` | `DEFENSIVE_DISCLOSURES/DISCLOSURE_G2_Membrane_EO_Fast_EN.md` | Filed disclosure PDF; English Markdown copy |
 | `DEFENSIVE_DISCLOSURES/tdc_ready/DISCLOSURE_G3_Membrane_PCM_EO.pdf` | `DEFENSIVE_DISCLOSURES/DISCLOSURE_G3_Membrane_PCM_EO_EN.md` | Filed disclosure PDF; English Markdown copy |
@@ -29,9 +34,10 @@ Policy:
 | `DEFENSIVE_DISCLOSURES/tdc_ready/DISCLOSURE_H3_Open_WDM-PCM.pdf` | `DEFENSIVE_DISCLOSURES/DISCLOSURE_H3_Open_WDM-PCM_EN.md` | Filed disclosure PDF; English Markdown copy |
 | `DEFENSIVE_DISCLOSURES/tdc_ready/DISCLOSURE_H4_Volumetric_Tensor_Membrane.pdf` | `DEFENSIVE_DISCLOSURES/DISCLOSURE_H4_Volumetric_Tensor_Membrane_EN.md` | Filed disclosure PDF; English Markdown copy |
 
-Related: the extracted text of the fabrication-strategy PDF material is available
+Related: the extracted text of the fabrication-strategy source material is kept
 in English as `artifacts/OPGPU_Fabrication_Strategies_text.txt` and
-`artifacts/OPGPU_Fabrication_Strategies_extracted.txt`.
+`artifacts/OPGPU_Fabrication_Strategies_extracted.txt` (the source text was
+originally Spanish).
 
 ## Archived records kept as-is (no English copy)
 
@@ -40,7 +46,6 @@ in English as `artifacts/OPGPU_Fabrication_Strategies_text.txt` and
 | `DEFENSIVE_DISCLOSURES/TDCommons_Confirmation_v1_Transceptor_GPIO.html`, `.png`, `.txt` | Archived TDCommons submission confirmation record; original filename and content kept as evidence |
 | `TDCommons_Submission_Confirmation_OPGPU_2026-11-19.html`, `.png`, `.txt` | Archived TDCommons submission confirmation record (filename and content already English) |
 | `OPGPU_Codigo_y_Wiki_v1.zip` | Archived release package from the Spanish era; current English code is in the repository |
-| `LICENSE`, `LICENSE-CC0`, `LICENSE-HARDWARE`, `LICENSE-docs` | License texts (already English; kept as filed) |
 
 ## Binaries already in English (no translation needed)
 

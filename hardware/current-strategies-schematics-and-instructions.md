@@ -251,7 +251,7 @@ The H1 brush (Membrane-Brush NV 3D) integrates an OEM-scale cooling and thermal 
 - Thermal barriers: 12 µm axial gaps (as H1) + lateral barriers (ΔT < 2 °C between segments).
 
 **Control architecture:**
-- OMCC extension: thermal telemetry (T_i per segment), heater duty cycles, coolant flow rate, write scheduling (extended OMCC protocol per ARQUITECTURA).
+- OMCC extension: thermal telemetry (T_i per segment), heater duty cycles, coolant flow rate, write scheduling (extended OMCC protocol per DISAGGREGATED_ARCHITECTURE.md).
 - PID per segment: T_target from OEM Thermal Immersion Stabilizer profiles; feedback from integrated thermistors.
 
 **Verification (design-level):**

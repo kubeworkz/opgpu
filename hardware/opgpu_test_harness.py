@@ -54,5 +54,5 @@ if __name__ == "__main__":
         [ 1,  0, -1,  1],  # Row 1: Constructive, Bypass, Destructive, Constructive
         [-1,  1,  0,  0]   # Row 2: Destructive, Constructive, Bypass, Bypass
     ])
-    salida = dev.run_ternary_membrane_mvm(x, W_membranes)
-    print("\nTensor Output (Cross-Loopback Test Mode):", salida)
+    output = dev.run_ternary_membrane_mvm(x, W_membranes)
+    print("\nTensor Output (Cross-Loopback Test Mode):", output)

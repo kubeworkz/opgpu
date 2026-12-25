@@ -4,6 +4,8 @@ Open repository of **strategies, schematics, instructions, designs, code, and si
 
 > **Goal (public domain and public utility):** dedicate the original works to the **public domain (CC0 1.0, as far as the law permits)** for **universal free use** and to make it harder for third parties to register ownership of the disclosed material. The legal transition is **pending from the rights holders** (see `PUBLIC_DOMAIN_DEDICATION.md`); current licenses: Apache-2.0 (code), CERN-OHL-S v2 (hardware), CC BY-SA 4.0 (documentation, where indicated).  
 > **Status:** conceptual/simulated. These are **not** measurements and not a design ready for fabrication/certification. No warranty, no guaranteed freedom to operate (FTO), no legal advice. PCIe/OpenCL/OpenVINO are nominative compatibility paths.
+>
+> **Language:** the repository text, code, and generated outputs are in English. Spanish originals of filed legal and prior-art disclosures are kept in place. English copies are at `*_EN.md` (in `DEFENSIVE_DISCLOSURES/`, plus `PUBLIC_DOMAIN_DEDICATION_EN.md` and `LEGAL_REVIEW_AND_DEFENSIVE_PUBLICATION_EN.md`). English renderings of archived Spanish binaries are in `docs/en/`.
 
 ## Repository index and order
 

@@ -17,7 +17,7 @@ We propose a high-level open specification for an educational demonstrator inten
 - **Documentation:** indicative bill of materials by cost ranges, assembly, risks, and calibration.
 
 ## 3. Low-cost and accessibility considerations
-- Prefer widely available components and documentation in Spanish.
+- Prefer widely available components and documentation in accessible languages (English and Spanish).
 - Define a minimum viable version for the classroom/teaching laboratory and an optional scaling path.
 - Include alternatives when a component is not available locally.
 
