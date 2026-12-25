@@ -66,12 +66,13 @@
 ```text
 [Optical WDM input] -> [G1: passive λ/4n SiN/SiO2/TiO2 stack, filters/channels]
       -> [B3: tunable microring bank + thermal/resonance stabilization]
-      -> [A1: MZI mesh (polymer waveguides) + polymer PCM weights (diarylethene/spiropyran, NV; optical/thermal programming, calibration)
+      -> [A1: MZI mesh + Sb₂S₃ PCM weights (NV; thermal/electrical or optical programming near 270–300 °C, calibration)
       -> [O/E or optical output]
 Control: OMCC (PCM weight loading, ring tuning, thermal sequencing, calibration)
 Thermal: localized PCM heaters + trenches + spreader + package TEC; stabilized rings
 Modular interfaces: [G1] <-> [B3] <-> [A1] decouplable (optical/ctrl/thermal)
 ```
+- **PCM baseline:** Sb₂S₃ for A1/H3, aligned with `E1_MEASUREMENT_MATRIX.md` and `OPGPU_TC1_TEST_CHIP_SPEC.md`. Polymer PCM (diarylethene/spiropyran) is a documented alternative for a future polymer-platform variant, not the baseline.
 - **Why H3:** known dielectric passives + A1 reference, less dependence on sensitive EO/RF, good relative open/FTO profile.
 - **Manufacturable (ref. cell):** ~22×79 µm pitch/length, vert. ~19.7 µm, area ~1738 µm², vol. ~34218 µm³ (with thermal control).
 

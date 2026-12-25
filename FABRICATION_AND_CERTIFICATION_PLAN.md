@@ -51,9 +51,9 @@ Close the simulation gaps listed in `FEASIBILITY_SIMULATION_ROADMAP.md` and `MAX
 - Bring up the RTL blocks (`opgpu_odd_controller_v2`, `opgpu_thermal_comp`) on an FPGA board. Check synthesis, timing, pinout, and register map. Add tests for the thermal saturation limits already covered in simulation.
 - Define the interface control document: optical ports, fiber-array pitch, electrical connectors, PCIe edge, control registers, telemetry, and thermals. Keep the PCIe work at a modest rate first; follow `OPGPU_TRANSCEIVER_PCIE5_STANDARD.md` and `hardware/pcie-bridge-opencl-openvino.md` as references.
 - Define the test-chip **OPGPU-TC1**:
-  - Passive test structures: waveguides, grating couplers, fiber-array ports, MZI, rings, filters, and calibration marks.
-  - Active cells: Sb₂S₃ PCM patches with local heaters and resistance thermometers; SU-8/PDMS or Parylene-C cladding; isolated test pads; optional EO test cells for G2/G3 later.
-  - Thermal test structures: heater arrays, temperature sensors, and crosstalk test cells at several pitches.
+  - Passive test structures: waveguides, grating couplers, fiber-array ports, MZI, rings, calibration marks, and off-chip G1 witness coupons.
+  - Active cells: Sb₂S₃ PCM patches with local heaters and resistance thermometers; Al₂O₃ + low-temperature SiO₂ cap; isolated test pads; optional EO test cells for G2/G3 later.
+  - Thermal test structures: heater arrays, temperature sensors, and crosstalk test cells at the 20 µm H3 pitch (trench and no-trench pairs).
   - Process route: choose foundry multi-project wafer (MPW) passive photonics plus cleanroom post-processing, or a partner cleanroom process. Check contamination rules before sending non-CMOS materials (Sb₂S₃, VO₂, polymers) into any line. Never put them in a shared CMOS line without approval.
   - Layout: layer map, port names, DRC/LVS checks, and revision tag. Use the PhotonForge/GDS steps in section 9 of `TRANSLATION_PLAN_EN.md`. Keep generation scripts in the repository.
 - Refine mechanical parts: test coupons for the OpenSCAD tank, comb, and V-groove coupler. Measure dimensional accuracy, watertightness, and material compatibility. Use machined or suitable plastic parts for real testing; use 3D prints for mockups only if they meet tolerances.

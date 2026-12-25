@@ -19,12 +19,14 @@ Electronics is restricted to edge functions: power, global thermal management, l
 
 | Compound | Switching stimulus | Transition type | Refractive index (states) | Proposed optical role |
 |---|---|---|---|---|
-| **Polymer PCM** (diarylethene, spiropyran, DASA) | Optical: 650 nm (photochromic); Thermal: ≤300 °C (design) | Photochemical amorphous ↔ crystalline phase change | Large Δn (0.3–0.6) in polymer waveguides | **Non-volatile optical memory** (weights/tensors) and programmable phase elements; open materials (Irie 2014; Klajn 2014; Princeton 2024). |
+| **Polymer PCM** (diarylethene, spiropyran, DASA) | Optical: 650 nm (photochromic); Thermal: ≤300 °C (design) | Photochromic isomerization (not a phase change) | Large Δn (0.3–0.6) in polymer waveguides | **Non-volatile optical memory** (weights/tensors) and programmable phase elements; open materials (Irie 2014; Klajn 2014; Princeton 2024). |
 | **VO₂** (vanadium dioxide) | Optical: 800 nm; Thermal: 68 °C | Insulator ↔ metal transition (MIT) | Insulator: 2.50; Metal: 2.00 | **Fast volatile optical switching and memory** (optical latches/buffers), routing gates, and threshold elements for signal flow control. |
 | **Azobenzene** | 365 nm (trans→cis); 450 nm (cis→trans) | E/Z isomerization | Trans: 1.56; Cis: 1.54 | **Optical fine adjustment** (trim) of phase/coupling and tunable delay elements for synchronization and calibration of the photonic plane. |
 | **Spiropyran** | 365 nm (closed→open); 520 nm (open→closed) | Isomerization with C–O bond breakage | Closed: 1.54; Open: 1.60 | **Reconfigurable optical memory** (configuration registers, routing maps, bit-masks) and access gates to memory/compute banks. |
 
-> **Note:** The listed wavelengths are switching stimuli. The data signal wavelength(s) ($\lambda_s$) must be chosen in bands where the materials are stable (no accidental writing) and with acceptable loss, spectrally separated from the control channels (650, 800, 365, 450, 520 nm). For polymer PCMs: optical writing (650 nm) and distinct levels with thermal annealing (≤300 °C); response calibration vs T (Arrhenius) is recommended. For polymer PCMs: optical writing (650 nm) and distinct levels with thermal annealing (≤300 °C); response calibration vs T (Arrhenius) is recommended.
+> **Note:** The listed wavelengths are switching stimuli. The data signal wavelength(s) ($\lambda_s$) must be chosen in bands where the materials are stable (no accidental writing) and with acceptable loss, spectrally separated from the control channels (650, 800, 365, 450, 520 nm). For polymer PCMs: optical writing (650 nm) and distinct levels with thermal annealing (≤300 °C); response calibration vs T (Arrhenius) is recommended.
+
+> **Baseline update:** the current H3/A1 baseline uses **Sb₂S₃** for M1 weights and PCM cells, aligned with `E1_MEASUREMENT_MATRIX.md` and `OPGPU_TC1_TEST_CHIP_SPEC.md`. The polymer PCM entries in this v0.2 document are kept as the historical polymer-platform alternative.
 
 ## 3. High-level architecture (mostly optical)
 
@@ -76,7 +78,7 @@ Electronics is restricted to edge functions: power, global thermal management, l
 | Level | Function | Material / mechanism | Persistence | Typical access |
 |---|---|---|---|---|
 | **M0 – Configuration** | Route maps, masks, bank selection, core microconfiguration | **Spiropyran** (closed/open, 365/520 nm, Δn=0.06) in switching/coupling cells | Non-volatile (photostable between writes) | Sporadic reconfiguration |
-| **M1 – Main non-volatile memory** | Weights, kernels, matrices, constants, optical lookup tables | **Polymer PCM** (diarylethene, spiropyran, DASA) | Optical: 650 nm (photochromic); Thermal: ≤300 °C (design) | Photochemical amorphous ↔ crystalline phase change | Large Δn (0.3–0.6) in polymer waveguides | **Non-volatile optical memory** (weights/tensors) and programmable phase elements; open materials (Irie 2014; Klajn 2014; Princeton 2024). |
+| **M1 – Main non-volatile memory** | Weights, kernels, matrices, constants, optical lookup tables | **Polymer PCM** (diarylethene, spiropyran, DASA; historical v0.2 alternative) | Photochromic isomerization; non-volatile | Slow reconfiguration |
 | **M2 – Volatile working memory** | Temporary operands, partial results, pipeline buffers, latches | **VO₂** (insulator/metal, 800 nm / 68 °C, Δn=0.50) in optical bistable cells or switches with controlled thermal retention | Volatile (requires state retention) | Read/write at runtime |
 | **M3 – Synchronization/delay** | Time alignment, optical FIFO buffers, skew compensation | Waveguide delay lines + fine tuning with **Azobenzene** (365/450 nm, Δn=0.02) | Slow reconfigurable | Phase/time adjustment |
 
