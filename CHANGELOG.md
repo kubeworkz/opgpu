@@ -10,6 +10,7 @@
 - Self-checking RTL testbenches for the ODD controller v1/v2 and thermal compensation (`rtl/tb_opgpu_odd_controller.v`, `rtl/tb_opgpu_odd_controller_v2.v`, `rtl/tb_opgpu_thermal_comp.v`) and `tools/run_rtl_tests.py`, which compiles and runs all three in a temporary folder and exits nonzero on failure.
 ### Fixed
 - Added the missing `` `timescale 1ns / 1ps `` directive to `rtl/opgpu_odd_controller.v`, `rtl/opgpu_odd_controller_v2.v`, `rtl/opgpu_thermal_comp.v`, and `rtl/tb_opgpu_odd_controller_v2.v`.
+- `rtl/opgpu_thermal_comp.v`: clamp the shifted Q4.28 sum to the signed 16-bit Q2.14 range (+32767 to -32768) instead of wrapping; added positive and negative overflow tests to `rtl/tb_opgpu_thermal_comp.v`.
 ### Notes
 - Numeric values in `outputs/` were checked against the Phase 0 baseline: no numeric changes (floating-point differences of about 1e-11 or less come from the local NumPy/BLAS build and were present before translation).
 
