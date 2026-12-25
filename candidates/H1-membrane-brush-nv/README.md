@@ -1,37 +1,37 @@
-# H1 — Membrane-Brush NV (A1 + G3 + 3D cepillo)
+# H1 — Membrane-Brush NV (A1 + G3 + 3D brush)
 
-> Candidato prioritario **P1 (escalado volumétrico NV)**. Repositorio independiente para aislamiento.  
-> **Dominio público (objetivo declarado):** estrategia, diseño, esquemáticos e instrucciones de **uso libre para todo el mundo**, publicados como **arte previo/divulgación defensiva** para dificultar apropiación registral por terceros (ver `../../PUBLIC_DOMAIN_DEDICATION.md`; sin garantía absoluta). Transición de licencias vigente según `IP_AND_OPEN_HW.md`.
+> Prioritized candidate **P1 (volumetric NV scaling)**. Independent repository for isolation.  
+> **Public domain (stated goal):** strategy, design, schematics, and instructions for **free use by everyone**, published as **prior art/defensive disclosure** to make registered ownership by third parties harder (see `../../PUBLIC_DOMAIN_DEDICATION.md`; no absolute guarantee). License transition in force per `IP_AND_OPEN_HW.md`.
 
-## Resumen
-Combina **A1 (MZI PCM NV)** + **G3 (membranas PCM+EO, interferencia por $n d$)** en arquitectura **3D tipo cepillo**. Orientado a **alta capacidad NV y densidad volumétrica** con modularidad de bloques.
+## Summary
+Combines **A1 (MZI PCM NV)** + **G3 (PCM+EO membranes, interference by $n d$)** in a **3D brush-type** architecture. Aimed at **high NV capacity and volumetric density** with block modularity.
 
-## Métricas objetivas (conceptuales, v0.8)
-| Métrica | Valor |
+## Objective metrics (conceptual, v0.8)
+| Metric | Value |
 |---|---:|
 | Throughput | 9.0 TOPS/tile |
-| Memoria NV efectiva | 640 MB/módulo |
-| Ancho de banda | 2.6 TB/s |
-| Latencia inferencia / reconfig | 12 ps / 1e-09 s |
-| Coste (idx / unidad est.) | 2.30 / $9,800 |
-| Factibilidad / fiabilidad | 2/5 / 0.487 |
-| Overall objetivo | 0.679 |
+| Effective NV memory | 640 MB/module |
+| Bandwidth | 2.6 TB/s |
+| Inference / reconfiguration latency | 12 ps / 1e-09 s |
+| Cost (idx / est. unit) | 2.30 / $9,800 |
+| Feasibility / reliability | 2/5 / 0.487 |
+| Overall objective | 0.679 |
 | Balanced eff. TOPS | 8.17 (8.97 / 10.35 / 5.20) |
 | TOPS/cm³ / MB/cm³ | 0.090 / 6.40 |
-| Pareto | precio-rendimiento vs capacidad; factibilidad vs velocidad; acceso-abierto vs capacidad |
-| Sensibilidad P(top5) | **0.93** (μ rank 2.98, robusto) |
+| Pareto | price-performance vs capacity; feasibility vs speed; open-access vs capacity |
+| P(top5) sensitivity | **0.93** (μ rank 2.98, robust) |
 
-## Fortalezas
-- Alta capacidad NV y throughput efectivo en escenarios estático/dinámico; fuerte en Pareto de capacidad.
-- Modular (A1/G3/3D como bloques), buen candidato de escalado si se resuelve integración.
+## Strengths
+- High NV capacity and effective throughput in static/dynamic scenarios; strong in the capacity Pareto front.
+- Modular (A1/G3/3D as blocks), a good scaling candidate if integration is solved.
 
-## Riesgos y compromisos
-- Integración 3D/empaquetado complejos, tolerancias térmicas/fase, coste y área de tile elevada.
-- Conceptual/no validado.
+## Risks and trade-offs
+- Complex 3D integration/packaging, thermal/phase tolerances, high tile cost and area.
+- Conceptual/not validated.
 
-## Licencias y dominio público
-- **Objetivo:** dedicación a **dominio público (CC0 1.0)** para uso libre universal y como **arte previo/divulgación defensiva** (ver `../../PUBLIC_DOMAIN_DEDICATION.md`).
-- **Licencias vigentes (esta versión, hasta transición):** Apache-2.0, CERN-OHL-S v2, CC BY-SA 4.0. Ver `IP_AND_OPEN_HW.md`.
+## Licenses and public domain
+- **Goal:** dedication to **public domain (CC0 1.0)** for universal free use and as **prior art/defensive disclosure** (see `../../PUBLIC_DOMAIN_DEDICATION.md`).
+- **Current licenses (this version, until transition):** Apache-2.0, CERN-OHL-S v2, CC BY-SA 4.0. See `IP_AND_OPEN_HW.md`.
 
-## Estado
-Conceptual / investigación abierta. Ver `DESIGN.md`, `metrics.json`.
+## Status
+Conceptual / open research. See `DESIGN.md`, `metrics.json`.

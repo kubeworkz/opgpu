@@ -74,6 +74,10 @@ Add new terms here in the same commit that first uses them.
 | acción térmica | thermal action |
 | compatibilización | compatibility |
 | puente de dominio | domain bridge |
+| techo de capacidad | capacity ceiling |
+| madurez | maturity |
+| aislamiento | isolation |
+| unidad estándar (unidad est.) | standard unit (std. unit) |
 
 ## Hardware, layout, and GDS terms (for the PhotonForge stage)
 

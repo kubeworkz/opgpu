@@ -1,19 +1,19 @@
-# IP, dominio público y Open Hardware — H3 Open WDM-PCM
+# IP, public domain, and Open Hardware — H3 Open WDM-PCM
 
-## Licenciamiento y dominio público
-- **Objetivo:** dedicar esta estrategia/diseño/documentación al **dominio público (CC0 1.0)** para **uso libre universal** y publicarla como **arte previo/divulgación defensiva** para dificultar apropiación registral por terceros (sin garantía absoluta). Ver `../../PUBLIC_DOMAIN_DEDICATION.md`.
-- **Licencias vigentes (esta versión, hasta transición por titulares):** Hardware/diseños CERN-OHL-S v2 (`LICENSE-HARDWARE`), Código Apache-2.0 (`LICENSE`), Documentación CC BY-SA 4.0 (`LICENSE-docs`). Ver `NOTICE`.
+## Licensing and public domain
+- **Goal:** dedicate this strategy/design/documentation to the **public domain (CC0 1.0)** for **universal free use** and publish it as **prior art/defensive disclosure** to make registered ownership by third parties harder (no absolute guarantee). See `../../PUBLIC_DOMAIN_DEDICATION.md`.
+- **Current licenses (this version, until transition by rights holders):** Hardware/designs CERN-OHL-S v2 (`LICENSE-HARDWARE`), Code Apache-2.0 (`LICENSE`), Documentation CC BY-SA 4.0 (`LICENSE-docs`). See `NOTICE`.
 
-## Objetivo de apertura
-H3 se prioriza por apoyarse en **principios físicos conocidos** (interferencia de película delgada/F–P, MZI, WDM) y **elementos pasivos dieléctricos** de procesos estándar, facilitando implementación abierta y competencia.
+## Openness goal
+H3 is prioritized because it relies on **known physical principles** (thin-film/F–P interference, MZI, WDM) and **dielectric passive elements** from standard processes, which makes open implementation and competition easier.
 
-## Copyright (expresión)
-- No copiar texto, figuras, máscaras/layouts, código o datasheets de terceros sin licencia compatible. Citar fuentes externas; mantener procedencia en commits y notas.
+## Copyright (expression)
+- Do not copy third-party text, figures, masks/layouts, code, or datasheets without a compatible license. Cite external sources; keep provenance in commits and notes.
 
-## Patentes / FTO (no cubierto por licencias)
-- El licenciamiento abierto **no otorga libertad de operación** frente a patentes vigentes. Se recomienda FTO por jurisdicción y revisión por especialista en PI antes de fabricar/comercializar.
-- H3 evita en gran medida sintonía EO/RF activa (sensible en FTO) al usar G1 pasivo, pero **A1/B3** y procesos específicos pueden estar sujetos a patentes: diseñar con geometrías/materiales genéricos, documentar alternativas y sustituibilidad.
-- Publicación defensiva: especificaciones habilitantes, parámetros y variantes con fecha verificable (commits/releases/DOI).
+## Patents / FTO (not covered by licenses)
+- Open licensing **does not grant freedom to operate** against active patents. FTO per jurisdiction and review by an IP specialist are recommended before fabrication/commercialization.
+- H3 largely avoids active EO/RF tuning (sensitive in FTO) by using passive G1, but **A1/B3** and specific processes may be subject to patents: design with generic geometries/materials, document alternatives and replaceability.
+- Defensive publication: enabling specifications, parameters, and variants with a verifiable date (commits/releases/DOI).
 
-## Modularidad ante C&D
-Si un bloque (p. ej. una implementación concreta de resonador o proceso) es impugnado, sustituirlo por alternativa documentada o retirar solo el material afectado en este repo, manteniendo el resto del ecosistema/candidatos activo. No realizar afirmaciones de “libre de patentes”.
+## Modularity against C&D
+If a block (e.g. a specific resonator or process implementation) is challenged, replace it with a documented alternative or withdraw only the affected material in this repo, keeping the rest of the ecosystem/candidates active. Do not make "patent-free" claims.

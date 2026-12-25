@@ -1,8 +1,8 @@
-# IP, dominio público y Open Hardware — G3 Membrane PCM+EO
+# IP, public domain, and Open Hardware — G3 Membrane PCM+EO
 
-- **Objetivo:** dedicar esta estrategia/diseño/documentación al **dominio público (CC0 1.0)** para **uso libre universal** y publicarla como **arte previo/divulgación defensiva** para dificultar apropiación registral por terceros (sin garantía absoluta). Ver `../../PUBLIC_DOMAIN_DEDICATION.md`.
-- **Licencias vigentes (esta versión, hasta transición por titulares):** CERN-OHL-S v2 / Apache-2.0 / CC BY-SA 4.0 (`LICENSE*`, `NOTICE`).
+- **Goal:** dedicate this strategy/design/documentation to the **public domain (CC0 1.0)** for **universal free use** and publish it as **prior art/defensive disclosure** to make registered ownership by third parties harder (no absolute guarantee). See `../../PUBLIC_DOMAIN_DEDICATION.md`.
+- **Current licenses (this version, until transition by rights holders):** CERN-OHL-S v2 / Apache-2.0 / CC BY-SA 4.0 (`LICENSE*`, `NOTICE`).
 
-- **Copyright:** contenido original, sin copia de terceros.
-- **Patentes/FTO:** bloques PCM y especialmente EO pueden tener restricciones según implementación; FTO requerido antes de fabricar/comercializar. Mantener variantes genéricas y **sustitución de bloques** (PCM o EO) para mitigar impacto. Publicación defensiva de configuraciones $n d$/apilados.
-- **Aislamiento:** repo independiente; retiro/ajuste parcial posible sin afectar otros candidatos. No afirmar “libre de patentes”.
+- **Copyright:** original content, no third-party copy.
+- **Patents/FTO:** PCM blocks and especially EO blocks may have restrictions depending on implementation; FTO required before fabrication/commercialization. Keep generic variants and **block substitution** (PCM or EO) to mitigate impact. Defensive publication of $n d$/stack configurations.
+- **Isolation:** independent repo; partial withdrawal/adjustment possible without affecting other candidates. Do not claim "patent-free".

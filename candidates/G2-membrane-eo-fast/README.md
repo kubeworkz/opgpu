@@ -1,38 +1,38 @@
 # G2 — Thin-film Membrane Stack (EO-tuned), Fast Core
 
-> Candidato prioritario **P1 (líder overall / velocidad-BW)**. Repositorio independiente para aislamiento ante C&D u otros bloqueos.  
-> **Dominio público (objetivo declarado):** estrategia, diseño, esquemáticos e instrucciones de **uso libre para todo el mundo**, publicados como **arte previo/divulgación defensiva** para dificultar apropiación registral por terceros (ver `../../PUBLIC_DOMAIN_DEDICATION.md`; sin garantía absoluta). Transición de licencias vigente según `IP_AND_OPEN_HW.md`.
+> **P1 priority candidate (overall leader / speed-BW)**. Independent repository for isolation against C&D or other blocking.  
+> **Public domain (stated goal):** strategy, design, schematics, and instructions for **free use by everyone**, published as **prior art/defensive disclosure** to make registered ownership by third parties harder (see `../../PUBLIC_DOMAIN_DEDICATION.md`; no absolute guarantee). Current license transition per `IP_AND_OPEN_HW.md`.
 
-## Resumen
-Apilado de **membranas/cavidades de película delgada (Fabry–Pérot)** con sintonía por **índice electro-óptico (EO)**. El cómputo y la selección de canales se basan en **interferencia constructiva/destructiva por espesor óptico $n d$ y $\lambda$**, permitiendo núcleos compactos con alta velocidad, alto ancho de banda y buena densidad volumétrica.
+## Summary
+Stack of **thin-film membranes/cavities (Fabry–Pérot)** with tuning by **electro-optic (EO) index**. Compute and channel selection rely on **constructive/destructive interference by optical thickness $n d$ and $\lambda$**, enabling compact cores with high speed, high bandwidth, and good volumetric density.
 
-## Métricas objetivas (conceptuales, v0.8)
-| Métrica | Valor |
+## Objective metrics (conceptual, v0.8)
+| Metric | Value |
 |---|---:|
 | Throughput | 5.5 TOPS/tile |
-| Memoria efectiva | 192 MB/módulo (baja NV) |
-| Ancho de banda | 3.2 TB/s |
-| Latencia inferencia / reconfig | 3 ps / 1e-11 s |
-| Coste (idx / unidad est.) | 1.85 / $6,200 |
-| Factibilidad / fiabilidad | 2/5 / 0.738 |
-| **Overall objetivo** | **0.712 (top)** |
-| Balanced eff. TOPS | 5.42 (estático 5.50 / dinámico 5.50 / mem-bound 5.25) |
+| Effective memory | 192 MB/module (low NV) |
+| Bandwidth | 3.2 TB/s |
+| Inference / reconfig latency | 3 ps / 1e-11 s |
+| Cost (idx / unit, est.) | 1.85 / $6,200 |
+| Feasibility / reliability | 2/5 / 0.738 |
+| **Objective overall** | **0.712 (top)** |
+| Balanced eff. TOPS | 5.42 (static 5.50 / dynamic 5.50 / mem-bound 5.25) |
 | TOPS/cm³ / MB/cm³ | 0.183 / 6.40 |
-| Sensibilidad P(top5) | **0.985** (μ rank 2.11, muy robusto) |
+| Sensitivity P(top5) | **0.985** (μ rank 2.11, very robust) |
 
-## Fortalezas
-- **Líder overall robusto**: excelente equilibrio velocidad-capacidad-densidad en escenarios estático, dinámico y limitado por memoria.
-- **Reconfiguración ultrarrápida** (EO) y alta densidad volumétrica por apilado vertical/WDM en core.
-- Ideal para núcleos de cómputo dinámico/streaming compactos.
+## Strengths
+- **Robust overall leader**: excellent balance of speed-capacity-density in static, dynamic, and memory-limited scenarios.
+- **Ultra-fast reconfiguration** (EO) and high volumetric density via vertical stacking/WDM in the core.
+- Ideal for compact dynamic/streaming compute cores.
 
-## Riesgos y compromisos
-- **Memoria NV limitada**: requiere estrategia de pesos persistentes externa (emparejar con M1/A1/H3).
-- Dependencia de plataformas EO (p. ej. TFLN/BTO) y control térmico/fase → **relevante para FTO y aislamiento**.
-- Factibilidad media-baja; conceptual/no validado.
+## Risks and trade-offs
+- **Limited NV memory**: requires an external persistent-weight strategy (pair with M1/A1/H3).
+- Dependency on EO platforms (e.g. TFLN/BTO) and thermal/phase control → **relevant for FTO and isolation**.
+- Medium-low feasibility; conceptual/not validated.
 
-## Licencias y dominio público
-- **Objetivo:** dedicación a **dominio público (CC0 1.0)** para uso libre universal y como **arte previo/divulgación defensiva** (ver `../../PUBLIC_DOMAIN_DEDICATION.md`).
-- **Licencias vigentes (esta versión, hasta transición):** Apache-2.0 (código), CERN-OHL-S v2 (hardware), CC BY-SA 4.0 (docs). Ver `NOTICE`, `IP_AND_OPEN_HW.md`.
+## Licenses and public domain
+- **Goal:** dedication to the **public domain (CC0 1.0)** for universal free use and as **prior art/defensive disclosure** (see `../../PUBLIC_DOMAIN_DEDICATION.md`).
+- **Current licenses (this version, until transition):** Apache-2.0 (code), CERN-OHL-S v2 (hardware), CC BY-SA 4.0 (docs). See `NOTICE`, `IP_AND_OPEN_HW.md`.
 
-## Estado
-Conceptual / investigación abierta. Ver `DESIGN.md`, `metrics.json`. Repo independiente para retiro aislado si fuera necesario.
+## Status
+Conceptual / open research. See `DESIGN.md`, `metrics.json`. Independent repo for isolated withdrawal if needed.

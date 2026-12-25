@@ -1,7 +1,7 @@
-# IP, dominio público y Open Hardware — H4 Volumetric Tensor Membrane
+# IP, public domain, and Open Hardware — H4 Volumetric Tensor Membrane
 
-- **Objetivo:** dedicar esta estrategia/diseño/documentación al **dominio público (CC0 1.0)** para **uso libre universal** y publicarla como **arte previo/divulgación defensiva** para dificultar apropiación registral por terceros (sin garantía absoluta). Ver `../../PUBLIC_DOMAIN_DEDICATION.md`.
-- **Licencias vigentes (esta versión, hasta transición por titulares):** CERN-OHL-S v2 / Apache-2.0 / CC BY-SA 4.0. Contenido original. Ver `NOTICE`.
+- **Goal:** dedicate this strategy/design/documentation to the **public domain (CC0 1.0)** for **universal free use** and publish it as **prior art/defensive disclosure** to make registered ownership by third parties harder (no absolute guarantee). See `../../PUBLIC_DOMAIN_DEDICATION.md`.
+- **Current licenses (this version, until transition by rights holders):** CERN-OHL-S v2 / Apache-2.0 / CC BY-SA 4.0. Original content. See `NOTICE`.
 
-- **Patentes/FTO:** riesgo elevado por combinar EO, difracción/metasuperficies e integración 3D; FTO estricto por bloque/jurisdicción antes de fabricar/comercializar. Mitigación: modularidad, alternativas publicadas y publicación defensiva.
-- **Aislamiento:** candidato de mayor riesgo → mantener como repo independiente; si se recibe C&D o bloqueo, retirar/pausar este repo sin impactar H3/G2/G3/H1 ni el monorepo de referencia. No afirmar “libre de patentes”.
+- **Patents/FTO:** elevated risk from combining EO, diffraction/metasurfaces, and 3D integration; strict FTO per block/jurisdiction before fabrication/commercialization. Mitigation: modularity, published alternatives, and defensive publication.
+- **Isolation:** highest-risk candidate → keep as an independent repo; if a C&D or block is received, withdraw/pause this repo without impacting H3/G2/G3/H1 or the reference monorepo. Do not claim "patent-free".

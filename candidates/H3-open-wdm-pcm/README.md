@@ -1,43 +1,43 @@
 # H3 — Open WDM-PCM (A1 + G1 + B3)
 
-> Candidato prioritario **P1 (abierto/factible, corto plazo)** del programa Open Photonic GPU. Repositorio independiente para aislamiento: si este proyecto requiere retiro (p. ej. C&D), los demás candidatos continúan.  
-> **Dominio público (objetivo declarado):** estrategia, diseño, esquemáticos e instrucciones de **uso libre para todo el mundo**, publicados como **arte previo/divulgación defensiva** para dificultar apropiación registral por terceros (ver `../../PUBLIC_DOMAIN_DEDICATION.md`; sin garantía absoluta). Transición de licencias vigente según `IP_AND_OPEN_HW.md`.
+> **P1 (open/feasible, short-term)** priority candidate of the Open Photonic GPU program. Independent repository for isolation: if this project needs to be withdrawn (e.g. C&D), the other candidates continue.  
+> **Public domain (stated goal):** strategy, design, schematics, and instructions for **free use by everyone**, published as **prior art/defensive disclosure** to make registered ownership by third parties harder (see `../../PUBLIC_DOMAIN_DEDICATION.md`; no absolute guarantee). Current license transition per `IP_AND_OPEN_HW.md`.
 
-## Resumen
-Combinación de **pesos/cómputo PCM-MZI (A1, referencia)** + **membranas/filtros de película delgada de espesor fijo (G1, pasivos)** + **banco resonante/WDM (B3)**. Usa interferencia constructiva/destructiva por espesor óptico $n d$ en elementos pasivos y cómputo interferométrico coherente para lograr **buena capacidad NV con la mayor factibilidad y menor coste relativo** entre los híbridos.
+## Summary
+Combination of **PCM-MZI weights/compute (A1, reference)** + **fixed-thickness thin-film membranes/filters (G1, passive)** + **resonant bank/WDM (B3)**. It uses constructive/destructive interference by optical thickness $n d$ in passive elements and coherent interferometric compute to achieve **good NV capacity with the highest feasibility and lowest relative cost** among the hybrids.
 
-## Métricas objetivas (conceptuales, `objective_combo_analysis`, v0.8)
-| Métrica | Valor |
+## Objective metrics (conceptual, `objective_combo_analysis`, v0.8)
+| Metric | Value |
 |---|---:|
 | Throughput | 3.5 TOPS/tile |
-| Memoria NV efectiva | 160 MB/módulo |
-| Ancho de banda | 1.6 TB/s |
-| Latencia inferencia / reconfig | 18 ps / 2e-5 s (PCM, lenta) |
-| Coste (idx / unidad est.) | 1.40 / $3,600 |
-| Factibilidad / fiabilidad | 3/5 / 0.425 |
-| Overall objetivo | 0.574 |
-| **Acceso abierto (fact+precio)** | **0.906** (líder entre híbridos) |
+| Effective NV memory | 160 MB/module |
+| Bandwidth | 1.6 TB/s |
+| Inference / reconfig latency | 18 ps / 2e-5 s (PCM, slow) |
+| Cost (idx / unit, est.) | 1.40 / $3,600 |
+| Feasibility / reliability | 3/5 / 0.425 |
+| Objective overall | 0.574 |
+| **Open access (feasibility+price)** | **0.906** (leader among hybrids) |
 | TOPS/cm³ / MB/cm³ | 0.088 / 4.00 |
-| Eff. estático / dinámico / mem-bound / balanced | 3.48 / 3.94 / 2.98 / 3.47 TOPS |
-| Sensibilidad P(top5) | 0.21 (μ rank 7.01) — penaliza velocidad, pero destaca en factibilidad/precio |
+| Eff. static / dynamic / mem-bound / balanced | 3.48 / 3.94 / 2.98 / 3.47 TOPS |
+| Sensitivity P(top5) | 0.21 (μ rank 7.01) — penalizes speed, but stands out in feasibility/price |
 
-## Fortalezas
-- **Máxima factibilidad y perfil abierto/accesible:** predominio de elementos pasivos dieléctricos estándar (SiN/SiO₂/TiO₂, etc.) + diseño de referencia A1.
-- **Memoria no volátil y ruta incremental** desde la arquitectura base; buena capacidad por WDM/apilado pasivo.
-- **Menor superficie de dependencia** en bloques EO/RF propietarios frente a alternativas de alta velocidad.
+## Strengths
+- **Maximum feasibility and open/accessible profile:** mostly standard dielectric passive elements (SiN/SiO₂/TiO₂, etc.) + A1 reference design.
+- **Non-volatile memory and incremental path** from the base architecture; good capacity via WDM/passive stacking.
+- **Smaller dependency surface** on proprietary EO/RF blocks compared with high-speed alternatives.
 
-## Riesgos y compromisos
-- Reconfiguración lenta (PCM) y menor agilidad dinámica; rendimiento sujeto a tolerancias de fabricación pasiva.
-- Resultados **conceptuales/simulados**, no medidos ni listos para fabricación.
+## Risks and trade-offs
+- Slow reconfiguration (PCM) and lower dynamic agility; performance subject to passive fabrication tolerances.
+- **Conceptual/simulated** results, not measured and not ready for fabrication.
 
-## Composición y bloques sustituibles
-- A1: malla MZI + pesos Sb₂S₃ (NV). B3: resonadores/rings WDM. G1: membranas/filtros de espesor fijo (interferencia por $n d$).
-- Interfaces modulares (óptico/térmico/control OMCC) permiten sustituir resonadores o materiales de capa.
+## Composition and replaceable blocks
+- A1: MZI mesh + Sb₂S₃ weights (NV). B3: WDM resonators/rings. G1: fixed-thickness membranes/filters (interference by $n d$).
+- Modular interfaces (optical/thermal/OMCC control) allow replacing resonators or layer materials.
 
-## Licencias y dominio público
-- **Objetivo:** dedicación a **dominio público (CC0 1.0)** para uso libre universal y como **arte previo/divulgación defensiva** (ver `../../PUBLIC_DOMAIN_DEDICATION.md`).
-- **Licencias vigentes (esta versión, hasta transición):** Código Apache-2.0 (`LICENSE`), Hardware/diseños CERN-OHL-S v2 (`LICENSE-HARDWARE`), Documentación CC BY-SA 4.0 (`LICENSE-docs`).
-- Ver `NOTICE`, `AI_AUTHORSHIP_NOTE.md`, `IP_AND_OPEN_HW.md`.
+## Licenses and public domain
+- **Goal:** dedication to the **public domain (CC0 1.0)** for universal free use and as **prior art/defensive disclosure** (see `../../PUBLIC_DOMAIN_DEDICATION.md`).
+- **Current licenses (this version, until transition):** Code Apache-2.0 (`LICENSE`), Hardware/designs CERN-OHL-S v2 (`LICENSE-HARDWARE`), Documentation CC BY-SA 4.0 (`LICENSE-docs`).
+- See `NOTICE`, `AI_AUTHORSHIP_NOTE.md`, `IP_AND_OPEN_HW.md`.
 
-## Estado
-**Conceptual / investigación abierta.** No es un producto ni un diseño validado. Ver `DESIGN.md` y `metrics.json`.
+## Status
+**Conceptual / open research.** It is not a product or a validated design. See `DESIGN.md` and `metrics.json`.

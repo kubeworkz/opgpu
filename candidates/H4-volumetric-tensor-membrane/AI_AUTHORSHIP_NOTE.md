@@ -1,19 +1,19 @@
-# Nota informativa: autoría por IA, registrabilidad y dominio público
+# Informative note: AI authorship, registrability, and public domain
 
-> **Aviso:** Información general, no asesoría legal. Las reglas dependen de la jurisdicción y cambian con el tiempo. Consulta a un profesional de propiedad intelectual para tu caso.
+> **Notice:** General information, not legal advice. Rules depend on jurisdiction and change over time. Consult an intellectual property professional for your case.
 
-## ¿Una obra hecha "100% por IA" es no registrable/protegible?
-- **No hay una respuesta universal.** Depende del tipo de derecho (copyright/derechos de autor, patentes, diseños), del país y del grado de intervención humana.
-- **Copyright/derechos de autor (tendencia relevante):** en varias jurisdicciones se exige autoría humana para que exista protección. Por ejemplo, la Oficina de Copyright de EE. UU. ha indicado que material generado enteramente por máquina sin contribución creativa humana no es registrable como obra de autoría humana; sin embargo, **selección, arreglo, edición, prompts creativos sustanciales o modificaciones humanas** pueden dar lugar a elementos protegibles. Otros países pueden aplicar criterios distintos.
-- **Patentes:** en muchos sistemas el inventor debe ser una persona natural (casos como DABUS han reforzado este criterio en varias jurisdicciones). Una invención asistida por IA puede ser patentable en ciertos contextos si hay concepto inventivo humano atribuible, pero los requisitos son estrictos y específicos.
-- **Conclusión práctica:** "hecho por IA" no equivale automáticamente a "sin derechos" ni a "registrable/no registrable" en todos los sentidos.
+## Is a work made "100% by AI" unregistrable/unprotectable?
+- **There is no universal answer.** It depends on the type of right (copyright/author's rights, patents, designs), the country, and the degree of human intervention.
+- **Copyright/author's rights (relevant trend):** in several jurisdictions human authorship is required for protection to exist. For example, the U.S. Copyright Office has stated that material generated entirely by machine without human creative contribution is not registrable as a work of human authorship; however, **selection, arrangement, editing, substantial creative prompts, or human modifications** can give rise to protectable elements. Other countries may apply different criteria.
+- **Patents:** in many systems the inventor must be a natural person (cases such as DABUS have reinforced this criterion in several jurisdictions). An AI-assisted invention may be patentable in certain contexts if there is an attributable human inventive concept, but the requirements are strict and specific.
+- **Practical conclusion:** "made by AI" does not automatically equal "no rights" or "registrable/non-registrable" in every sense.
 
-## ¿Hacerlo intencionalmente con diferentes IA lo pone automáticamente en dominio público?
-- **No automáticamente.** Que algo esté o no en dominio público depende de si existen derechos aplicables y de cómo la ley los trate, no solo de la intención o de la herramienta usada.
-- Si, en una jurisdicción dada, **no subsiste copyright** sobre la parte generada sin autoría humana, esa parte puede quedar **no protegida por copyright** (efecto práctico similar a dominio público respecto de ese derecho), pero: (a) puede haber contribuciones humanas protegibles en el mismo material, (b) pueden existir otros derechos o restricciones (marcas, secretos, contratos, datos personales, patentes de terceros), (c) la situación puede variar entre países.
-- Usar "diferentes IA" no cambia por sí mismo el análisis legal; lo relevante es la naturaleza de la contribución humana y el régimen aplicable.
-- Si tu objetivo es **maximizar el acceso público**, la vía más clara y robusta suele ser: publicar con una **licencia abierta explícita** (p. ej. CC BY para texto/datos, Apache/MIT para código, CERN-OHL para hardware, según corresponda), además de la divulgación fechada — independientemente de cómo se generó.
+## Does making it intentionally with different AIs put it automatically in the public domain?
+- **Not automatically.** Whether something is or is not in the public domain depends on whether applicable rights exist and how the law treats them, not only on intent or the tool used.
+- If, in a given jurisdiction, **no copyright subsists** in the part generated without human authorship, that part may remain **unprotected by copyright** (a practical effect similar to the public domain for that right), but: (a) there may be protectable human contributions in the same material, (b) other rights or restrictions may exist (trademarks, secrets, contracts, personal data, third-party patents), (c) the situation may vary between countries.
+- Using "different AIs" does not by itself change the legal analysis; what matters is the nature of the human contribution and the applicable regime.
+- If your goal is to **maximize public access**, the clearest and most robust route is usually: publish with an **explicit open license** (e.g. CC BY for text/data, Apache/MIT for code, CERN-OHL for hardware, as applicable), in addition to dated disclosure — regardless of how it was generated.
 
-## Recomendación para este proyecto
-- Documentar de forma transparente la autoría/contribución (humana y asistida por herramientas) en `CITATION.cff`, README y manuscritos.
-- Para un efecto de acceso abierto y certeza para terceros, acompañar la publicación con licencias abiertas apropiadas y archivo verificable (DOI/preprint/Wayback), y obtener asesoría legal si se requiere una postura específica sobre derechos.
+## Recommendation for this project
+- Document authorship/contribution (human and tool-assisted) transparently in `CITATION.cff`, README, and manuscripts.
+- For an open-access effect and certainty for third parties, accompany the publication with appropriate open licenses and a verifiable archive (DOI/preprint/Wayback), and obtain legal advice if a specific position on rights is required.

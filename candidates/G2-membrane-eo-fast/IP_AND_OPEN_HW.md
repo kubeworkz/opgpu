@@ -1,16 +1,16 @@
-# IP, dominio público y Open Hardware — G2 Membrane EO Fast
+# IP, public domain, and Open Hardware — G2 Membrane EO Fast
 
-## Licenciamiento y dominio público
-- **Objetivo:** dedicar esta estrategia/diseño/documentación al **dominio público (CC0 1.0)** para **uso libre universal** y publicarla como **arte previo/divulgación defensiva** para dificultar apropiación registral por terceros (sin garantía absoluta). Ver `../../PUBLIC_DOMAIN_DEDICATION.md`.
-- **Licencias vigentes (esta versión, hasta transición por titulares):** CERN-OHL-S v2 (hardware), Apache-2.0 (código), CC BY-SA 4.0 (docs). Ver `LICENSE*`, `NOTICE`.
+## Licensing and public domain
+- **Goal:** dedicate this strategy/design/documentation to the **public domain (CC0 1.0)** for **universal free use** and publish it as **prior art/defensive disclosure** to make registered ownership by third parties harder (no absolute guarantee). See `../../PUBLIC_DOMAIN_DEDICATION.md`.
+- **Current licenses (this version, until transition by rights holders):** CERN-OHL-S v2 (hardware), Apache-2.0 (code), CC BY-SA 4.0 (docs). See `LICENSE*`, `NOTICE`.
 
 ## Copyright
-Diseño y documentación originales de este repo; no incorporar material de terceros sin licencia. Citar fuentes y registrar procedencia.
+Original design and documentation of this repo; do not incorporate third-party material without a license. Cite sources and record provenance.
 
-## Patentes / FTO
-- **Riesgo relativo mayor en EO integrado** (moduladores/plataformas TFLN/BTO/polímeros y geometrías específicas): realizar FTO por jurisdicción antes de fabricar/comercializar. Licencia abierta no implica libertad de operación.
-- Mitigación: basarse en principios F–P/película delgada conocidos, publicar variantes genéricas (publicación defensiva), y **diseñar interfaz sustituible** para la plataforma EO (permitir reemplazo del bloque EO si se requiere).
-- Este repo es independiente: si surge un bloqueo específico (p. ej. sobre una implementación EO), puede retirarse/ajustarse sin afectar H3, G3, H1, H4 u otros.
+## Patents / FTO
+- **Relatively higher risk in integrated EO** (modulators/TFLN/BTO/polymer platforms and specific geometries): perform FTO per jurisdiction before fabrication/commercialization. An open license does not imply freedom to operate.
+- Mitigation: build on known F–P/thin-film principles, publish generic variants (defensive publication), and **design a replaceable interface** for the EO platform (allow replacement of the EO block if required).
+- This repo is independent: if a specific block arises (e.g. on a specific EO implementation), it can be withdrawn/adjusted without affecting H3, G3, H1, H4, or others.
 
-## Modularidad ante C&D
-Separar claramente: (a) apilado dieléctrico/pasivo, (b) capa/driver EO, (c) control. Documentar alternativas para (b). No afirmar “libre de patentes”.
+## Modularity against C&D
+Clearly separate: (a) dielectric/passive stack, (b) EO layer/driver, (c) control. Document alternatives for (b). Do not claim "patent-free".
