@@ -29,6 +29,8 @@ Times are relative to project start (M0) and assume funding, a lab partner, and 
 
 ### Phase 0 — Setup and compliance baseline (M0–M3)
 
+> **Working workbook:** [`PHASE_0_SETUP_AND_COMPLIANCE_WORKBOOK.md`](PHASE_0_SETUP_AND_COMPLIANCE_WORKBOOK.md).
+
 - Name roles: project lead, lab/EHS officer (laser safety), design lead, process engineer, test engineer, quality/compliance owner, independent reviewer, and legal advisor.
 - Define the first target: **research demonstrator** (not for sale). Define a later product class only if needed. Target markets (EU, US) set which rules apply.
 - Build a compliance matrix (section 3). Mark each item as: applies, does not apply, or confirm with lab.
