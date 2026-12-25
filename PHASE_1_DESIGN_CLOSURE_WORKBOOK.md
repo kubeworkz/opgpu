@@ -19,7 +19,7 @@
 | PCM post-process route approved | [ ] | [ ] | TC1 spec section 9 step 4 | [ ] |
 | TC1 layout, GDS tag, DRC/LVS clean | [ ] | [ ] | [ ] | [ ] |
 | Mechanical coupons measured | [ ] | [ ] | [ ] | [ ] |
-| Test plan pre-registered and approved | [ ] | Template ready | [`OPGPU_TC1_E1_E2_TEST_PLAN_TEMPLATE.md`](OPGPU_TC1_E1_E2_TEST_PLAN_TEMPLATE.md) | [ ] |
+| Test plan pre-registered and approved | [ ] | Run draft ready for design review | [`OPGPU_TC1_E1_E2_TEST_PLAN_RUN_DRAFT.md`](OPGPU_TC1_E1_E2_TEST_PLAN_RUN_DRAFT.md) | [ ] |
 | Safety review passed | [ ] | [ ] | [ ] | [ ] |
 | Independent design review passed | [ ] | [ ] | [ ] | [ ] |
 | Measurement data structure ready | [ ] | Structure draft ready | [`data/measurements/tc1/README.md`](data/measurements/tc1/README.md) | [ ] |
@@ -63,7 +63,9 @@ The system-level PCIe/OpenCL/OpenVINO interface stays at a modest rate and is no
 
 ## 5. Test plan and data readiness
 
-- [ ] Copy `OPGPU_TC1_E1_E2_TEST_PLAN_TEMPLATE.md` to a run-specific plan and fill the sample counts and fixture details.
+Run-specific draft for design review: [`OPGPU_TC1_E1_E2_TEST_PLAN_RUN_DRAFT.md`](OPGPU_TC1_E1_E2_TEST_PLAN_RUN_DRAFT.md) (copied from the template, with sample counts and fixture details filled).
+
+- [ ] Approve the run-specific plan at design review and fill calibration and operator details at run start.
 - [ ] Confirm every limit in TC1 spec sections 6.1–6.3; do not edit limits after the first measurement.
 - [ ] Add the safety review result and calibration plan.
 - [x] Prepare `data/measurements/tc1/` structure and provenance rules (see [`data/measurements/tc1/README.md`](data/measurements/tc1/README.md)); fill run metadata at the first run.

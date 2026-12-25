@@ -17,7 +17,7 @@
 | PCM post-process route approved | Pending | TC1 spec section 9 step 4 |
 | TC1 layout, GDS tag, DRC/LVS clean | Pending | — |
 | Mechanical coupons measured | Pending | — |
-| Test plan pre-registered and approved | Template ready, not approved | `OPGPU_TC1_E1_E2_TEST_PLAN_TEMPLATE.md` |
+| Test plan pre-registered and approved | Run draft ready, not approved | [`OPGPU_TC1_E1_E2_TEST_PLAN_RUN_DRAFT.md`](OPGPU_TC1_E1_E2_TEST_PLAN_RUN_DRAFT.md) |
 | Safety review passed | Pending | — |
 | Independent design review passed | Pending | — |
 
@@ -33,7 +33,7 @@ Do not order the foundry run, post-process, or assembly until every entry item i
 | Heater driver PCB and sensor readout board | [ ] | [ ] | [ ] | [ ] |
 | Safe enclosure and fixture build | [ ] | [ ] | [ ] | [ ] |
 | Fixture verification checklist | [ ] | [ ] | `OPGPU_TC1_TEST_FIXTURE_SPEC.md` section 7 | [ ] |
-| E1 measurements (passives, rings, MZI-PCM, thermal, process) | [ ] | Blocked | `OPGPU_TC1_E1_E2_TEST_PLAN_TEMPLATE.md` | [ ] |
+| E1 measurements (passives, rings, MZI-PCM, thermal, process) | [ ] | Blocked | [`OPGPU_TC1_E1_E2_TEST_PLAN_RUN_DRAFT.md`](OPGPU_TC1_E1_E2_TEST_PLAN_RUN_DRAFT.md) | [ ] |
 | E2 thermal-control checks (E2.1–E2.6) | [ ] | Blocked | Test-plan template section 6 | [ ] |
 | E3 electronics work in parallel | [ ] | Can start | [ ] | [ ] |
 | Measurement data and provenance | [ ] | Structure ready | `data/measurements/tc1/README.md` | [ ] |
@@ -43,7 +43,8 @@ Do not order the foundry run, post-process, or assembly until every entry item i
 
 ## 3. E1 measurement readiness
 
-- [ ] Copy the test-plan template to a run plan and fill sample counts, fixture details, and calibration.
+- [x] Run-specific plan draft: [`OPGPU_TC1_E1_E2_TEST_PLAN_RUN_DRAFT.md`](OPGPU_TC1_E1_E2_TEST_PLAN_RUN_DRAFT.md) (sample counts and fixture details filled).
+- [ ] Approve the run plan at design review and fill calibration and operator details at run start.
 - [ ] Confirm every pass/fail limit in TC1 spec sections 6.1–6.3; freeze them before the first measurement.
 - [ ] Calibrate the laser source, power meter, OSA, source-measure units, stage, IR camera, and ellipsometer.
 - [ ] Prepare the sample map: chip serial, test structure, channel, and optical port for each measurement.
