@@ -2,6 +2,7 @@
 """Validate the TC1 mock run layout, metadata fields, and results columns.
 
 This is a format check only. Every value in the mock run is a placeholder.
+Run with --write-manifest to rebuild manifest.sha256 from raw/ and cal/.
 """
 from __future__ import annotations
 
@@ -54,12 +55,30 @@ RESULT_COLUMNS = [
 
 
 def sha256(path: pathlib.Path) -> str:
-    digest = hashlib.sha256()
-    digest.update(path.read_bytes())
-    return digest.hexdigest()
+    """Hash text content with LF line endings so CRLF checkouts match."""
+    data = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(data).hexdigest()
+
+
+def write_manifest() -> None:
+    lines = []
+    for folder in ("raw", "cal"):
+        for path in sorted((RUN_DIR / folder).glob("*")):
+            if path.is_file():
+                rel = path.relative_to(RUN_DIR).as_posix()
+                lines.append(f"{sha256(path)}  {rel}")
+    with (RUN_DIR / "manifest.sha256").open(
+        "w", encoding="utf-8", newline="\n"
+    ) as handle:
+        handle.write("\n".join(lines) + "\n")
 
 
 def main() -> int:
+    if "--write-manifest" in sys.argv[1:]:
+        write_manifest()
+        print("manifest.sha256 written with LF-normalized hashes")
+        return 0
+
     errors: list[str] = []
 
     for name in EXPECTED_DIRS:

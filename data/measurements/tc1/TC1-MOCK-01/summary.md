@@ -26,7 +26,13 @@ Run the format check:
 python data/measurements/tc1/TC1-MOCK-01/scripts/validate_mock_run.py
 ```
 
-It checks the required folders and files, metadata keys, mock markers, `results.csv` columns and raw links, and the manifest checksums.
+It checks the required folders and files, metadata keys, mock markers, `results.csv` columns and raw links, and the manifest checksums. The manifest hashes LF-normalized file bytes, so LF and CRLF checkouts both pass.
+
+To rebuild the manifest after editing raw or calibration files:
+
+```bash
+python data/measurements/tc1/TC1-MOCK-01/scripts/validate_mock_run.py --write-manifest
+```
 
 ## Pass/fail
 
