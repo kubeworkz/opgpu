@@ -15,6 +15,7 @@
 | Link model updated with cited values | [ ] | [ ] | [ ] | [ ] |
 | RTL bring-up on FPGA board | [ ] | [ ] | [ ] | [ ] |
 | TC1 ICD released | [ ] | Draft v0.1 started | [`OPGPU_TC1_INTERFACE_CONTROL_DOCUMENT.md`](OPGPU_TC1_INTERFACE_CONTROL_DOCUMENT.md) | [ ] |
+| Test fixture specification released | [ ] | Draft v0.1 started | [`OPGPU_TC1_TEST_FIXTURE_SPEC.md`](OPGPU_TC1_TEST_FIXTURE_SPEC.md) | [ ] |
 | PCM post-process route approved | [ ] | [ ] | TC1 spec section 9 step 4 | [ ] |
 | TC1 layout, GDS tag, DRC/LVS clean | [ ] | [ ] | [ ] | [ ] |
 | Mechanical coupons measured | [ ] | [ ] | [ ] | [ ] |
@@ -51,6 +52,8 @@ Tool access: [ ] external FDTD/FEM tool or partner. If no tool is available, rec
 ## 4. Interface control document
 
 The TC1 ICD draft is [`OPGPU_TC1_INTERFACE_CONTROL_DOCUMENT.md`](OPGPU_TC1_INTERFACE_CONTROL_DOCUMENT.md).
+
+The TC1 test-fixture specification is [`OPGPU_TC1_TEST_FIXTURE_SPEC.md`](OPGPU_TC1_TEST_FIXTURE_SPEC.md). It covers the 3 fiber-array holders, the 100-pad breakout, the controller interface, and the independent over-temperature cut-off.
 
 Open items to close before design review: fiber-array connector and angle, pad access method, fixture connector, controller board and register map, PDK layer map, GDS revision, die package and attach.
 
