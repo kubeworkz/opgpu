@@ -57,7 +57,7 @@ Close the simulation gaps listed in `FEASIBILITY_SIMULATION_ROADMAP.md` and `MAX
   - Process route: choose foundry multi-project wafer (MPW) passive photonics plus cleanroom post-processing, or a partner cleanroom process. Check contamination rules before sending non-CMOS materials (Sb₂S₃, VO₂, polymers) into any line. Never put them in a shared CMOS line without approval.
   - Layout: layer map, port names, DRC/LVS checks, and revision tag. Use the PhotonForge/GDS steps in section 9 of `TRANSLATION_PLAN_EN.md`. Keep generation scripts in the repository.
 - Refine mechanical parts: test coupons for the OpenSCAD tank, comb, and V-groove coupler. Measure dimensional accuracy, watertightness, and material compatibility. Use machined or suitable plastic parts for real testing; use 3D prints for mockups only if they meet tolerances.
-- Prepare the test plan with **pre-registered** limits and procedures based on `E1_MEASUREMENT_MATRIX.md`. Include calibration, sample counts, and uncertainty.
+- Prepare the test plan with **pre-registered** limits and procedures based on `E1_MEASUREMENT_MATRIX.md`, using [`OPGPU_TC1_E1_E2_TEST_PLAN_TEMPLATE.md`](OPGPU_TC1_E1_E2_TEST_PLAN_TEMPLATE.md). Include calibration, sample counts, and uncertainty.
 - Exit gate: independent design review; simulation margins positive; DRC/LVS clean; safety review; approved quotes; accepted test plan.
 
 ### Phase 2 — Test cells and measurements (M8–M16)
@@ -143,6 +143,6 @@ Confirm all items and their exact scope with an accredited laboratory and legal 
 1. Approve this plan and assign owners, including a laser safety officer and an independent reviewer.
 2. Write the requirements baseline and compliance matrix. Contact an accredited lab and the local EHS office. Get quotes for test-chip fabrication, post-processing, and packaging.
 3. Pick the TC1 test-chip layout and process route. Run the missing 3D thermal FEM and FDTD/EM checks. Replace illustrative material data with cited values.
-4. Produce the TC1 GDS, DRC/LVS report, and the E1/E2 test plan with pass/fail limits. Fabricate mechanical test coupons.
+4. Produce the TC1 GDS, DRC/LVS report, and the E1/E2 test plan with pass/fail limits, using [`OPGPU_TC1_E1_E2_TEST_PLAN_TEMPLATE.md`](OPGPU_TC1_E1_E2_TEST_PLAN_TEMPLATE.md). Fabricate mechanical test coupons.
 5. Bring up the ODD controller and thermal compensation RTL on an FPGA board. Define the optical/electrical test fixture.
 6. Set up the measurement data folder structure and provenance rules before the first measurement.

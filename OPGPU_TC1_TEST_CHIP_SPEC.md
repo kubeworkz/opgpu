@@ -2,6 +2,7 @@
 
 > **Status:** draft v0.1 for review (2026-12-25). Not fabrication-ready. No GDS layout exists yet.
 > **Scope:** first test chip for the H3 Open WDM-PCM path (A1 + G1 + B3) from `FABRICATION_AND_CERTIFICATION_PLAN.md`.
+> **Test plan:** see [`OPGPU_TC1_E1_E2_TEST_PLAN_TEMPLATE.md`](OPGPU_TC1_E1_E2_TEST_PLAN_TEMPLATE.md) for the E1/E2 test-plan template.
 > **Notice:** all numbers here are starter targets for design review. Confirm them with the chosen foundry/PDK, process engineer, packaging vendor, laser safety officer, and test lab before layout or fabrication. This is not a certified design and not safety advice.
 
 ## 1. Purpose
@@ -263,5 +264,5 @@ Complete these steps in order before layout freeze. Replace the starter values i
 3. **Run the 3D thermal FEM.** Model the M1/T1/T2 heater, PCM, and trench layout with the real layer stack. Check neighbor temperature at 20 µm pitch, trench effect, heater power at 300 °C, and duty 0.12 ≤ 68 °C. Set the final heater gap and trench rules from this result.
 4. **Agree the PCM post-process.** Confirm Sb₂S₃ deposition, patterning, 20 nm SiO₂ interface, cap process at ≤ 150 °C, and contamination rules with the partner cleanroom. Keep Sb₂S₃ out of the shared foundry line.
 5. **Confirm packaging.** Check 127 µm fiber-array availability, grating-coupler angle, and pad/fiber keepouts. Update the OpenSCAD V-groove coupler pitch if needed. Edge couplers stay deferred to TC2.
-6. **Freeze the test plan.** Confirm every pass/fail limit in sections 6.1–6.3, sample counts, uncertainty method, safety rules, and data storage with the design review. Pre-register the E1/E2 test plan.
+6. **Freeze the test plan.** Confirm every pass/fail limit in sections 6.1–6.3, sample counts, uncertainty method, safety rules, and data storage with the design review. Pre-register the E1/E2 test plan with [`OPGPU_TC1_E1_E2_TEST_PLAN_TEMPLATE.md`](OPGPU_TC1_E1_E2_TEST_PLAN_TEMPLATE.md).
 7. **Run the design review and freeze the layout.** Get an independent review, update this document with the PDK, FDTD, and FEM results, tag the layout revision, and complete DRC/LVS and the exit-gate check.
