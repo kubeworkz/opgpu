@@ -1,0 +1,31 @@
+Open Photonic GPU (OPGPU) — Brush-Voxel Photonic Accelerator (H4 candidate)
+Version: 0.8 (conceptual)
+
+Public domain (declared intent): this strategy/design/documentation is intended to be
+dedicated to the public domain (CC0 1.0) for universal free use and published as
+defensive prior art to hinder third-party registration/appropriation (no absolute guarantee).
+See PUBLIC_DOMAIN_DEDICATION.md in the monorepo. Effective dedication requires rights holders
+to apply the CC0 legal code and licensing adjustments.
+
+Copyright (c) 2026 contributors to the Open Photonic GPU project (to the extent applicable
+prior to/alongside dedication). No warranty. Patents/FTO not guaranteed. Trademarks nominal.
+
+Authorship and provenance
+- The specifications, diagrams (textual), and written descriptions in this
+  repository were authored originally for this project unless otherwise noted.
+- Material properties (Sb2S3, VO2, azobenzene, spiropyran) and optical/physical
+  principles referenced are scientific facts/public-domain knowledge; primary
+  sources should be cited when added in future revisions.
+- No third-party copyrighted figures, datasheet excerpts, proprietary schematics,
+  or trademarks are included. Trademarks (e.g. PCIe/PCI Express) are used only
+  nominatively.
+
+Before publication/release
+- Ensure all contributors have agreed to the stated licenses.
+- Do not add third-party materials without a compatible license and attribution.
+- Perform an independent freedom-to-operate (patent) review if pursuing
+  fabrication or commercialization (not included here).
+
+Safety notice
+- Concept involves laser sources (UV/visible/NIR) and localized high-temperature
+  processes; treat as hazardous until validated and properly engineered.
