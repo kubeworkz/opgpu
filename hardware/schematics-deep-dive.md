@@ -1,65 +1,65 @@
-# Esquemáticos y diseño detallado — OPGPU v0.8 (GPU/NPU/TPU óptico, estrategias actuales)
+# Schematics and detailed design — OPGPU v0.8 (optical GPU/NPU/TPU, current strategies)
 
-> Esquemáticos conceptuales (bloques, señales y flujos). No sustituyen netlists/GDS/PCB finales; sirven como base para simulación y prototipado.  
-> **Dominio público (objetivo declarado):** uso libre para todo el mundo, publicado como **arte previo/divulgación defensiva** para dificultar apropiación registral por terceros (ver `../PUBLIC_DOMAIN_DEDICATION.md`; sin garantía absoluta).  
-> **Actualización v0.8 (estrategias actuales):** alineado con familias **A–G**, combinaciones **H1–H5** y candidatos priorizados **H3, G2, G3, H1, H4**; incorpora control térmico fabricable, jerarquía **M0–M3/OMCC** e interfaces modulares (aislamiento C&D). Ver documento integrador: [`current-strategies-schematics-and-instructions.md`](current-strategies-schematics-and-instructions.md), [`manufacturable-dimensions-and-ai-accelerators.md`](manufacturable-dimensions-and-ai-accelerators.md), [`optical-memory-hierarchy-l1l2l3.md`](optical-memory-hierarchy-l1l2l3.md), y [`../CANDIDATE_REPOS_STRATEGY.md`](../CANDIDATE_REPOS_STRATEGY.md).
+> Conceptual schematics (blocks, signals, and flows). They do not replace final netlists/GDS/PCB; they serve as a base for simulation and prototyping.  
+> **Public domain (stated goal):** free use for everyone, published as **prior art/defensive disclosure** to make registered ownership by third parties harder (see `../PUBLIC_DOMAIN_DEDICATION.md`; no absolute guarantee).  
+> **v0.8 update (current strategies):** aligned with families **A–G**, combinations **H1–H5**, and prioritized candidates **H3, G2, G3, H1, H4**; it includes manufacturable thermal control, **M0–M3/OMCC** hierarchy, and modular interfaces (C&D isolation). See the integrator document: [`current-strategies-schematics-and-instructions.md`](current-strategies-schematics-and-instructions.md), [`manufacturable-dimensions-and-ai-accelerators.md`](manufacturable-dimensions-and-ai-accelerators.md), [`optical-memory-hierarchy-l1l2l3.md`](optical-memory-hierarchy-l1l2l3.md), and [`../CANDIDATE_REPOS_STRATEGY.md`](../CANDIDATE_REPOS_STRATEGY.md).
 
-## 0. Selección de estrategia (plano fotónico intercambiable)
+## 0. Strategy selection (swappable photonic plane)
 
 ```text
-[OMCC + borde E/O-O/E + interfaz de módulo]
+[OMCC + E/O-O/E edge + module interface]
                  |
     +------------+------------+------------+------------+
     v            v            v            v            v
  [H3 A1+G1+B3] [G2 EO-FP] [G3 PCM+EO] [H1 3D NV] [H4 Tensor 3D]
- factible/     rápido/    NV+rápido   NV volum.  capacidad máx.
- abierto       BW alto    equilibrado  (3D/aisl.) (3D/térm. alta)
+ feasible/     fast/      NV+fast     vol. NV    max. capacity
+ open          high BW    balanced    (3D/isol.) (3D/high therm.)
 
-Módulo = {núcleo óptico, M0-M3 local, actuadores (EO/térmico/PCM), sensado, ruta térmica}
-Interfaz común: puertos λ/WDM, mapa control/telemetría, presupuesto térmico/potencia, protocolo OMCC
-Regla: candidato/bloque sustituible o retirable sin afectar a los demás (modular/C&D)
+Module = {optical core, local M0-M3, actuators (EO/thermal/PCM), sensing, thermal path}
+Common interface: λ/WDM ports, control/telemetry map, thermal/power budget, OMCC protocol
+Rule: candidate/block swappable or removable without affecting the others (modular/C&D)
 ```
 
-## 1. Vista de sistema (tarjeta PCIe + módulo fotónico)
+## 1. System view (PCIe card + photonic module)
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│ HOST: CPU + OpenCL Runtime/Driver + Memoria                                 │
+│ HOST: CPU + OpenCL Runtime/Driver + Memory                                  │
 └───────────────────────────────┬─────────────────────────────────────────────┘
-                                │ PCIe (x16, Gen4/5 objetivo)
+                                │ PCIe (x16, Gen4/5 target)
 ┌───────────────────────────────▼─────────────────────────────────────────────┐
-│ TARJETA (BORDE ELECTRÓNICO MÍNIMO)                                          │
+│ CARD (MINIMAL ELECTRONIC EDGE)                                              │
 │                                                                             │
-│  [Edge PCIe]─[Retimers/SI]─[PCIe Endpoint + DMA Engine]                     │
+│  [PCIe Edge]─[Retimers/SI]─[PCIe Endpoint + DMA Engine]                     │
 │                                   │                                         │
 │                         ┌─────────┴─────────┐                               │
-│                         │ BAR0 CSRs/DB      │  BAR1 Apertura mem óptica     │
+│                         │ BAR0 CSRs/DB      │  BAR1 Optical memory aperture │
 │                         │ IRQ/MSI-X         │                               │
 │                         └─────────┬─────────┘                               │
 │                                   │                                         │
 │                         [Command Processor / Scheduler]                     │
 │                                   │                                         │
-│                         [Micro-secuenciador de pulsos]                      │
+│                         [Pulse micro-sequencer]                             │
 │                           │    │    │    │    │                             │
 │                        [TX λs][TX650][TX800][TX365/450/520]  [RX PD/TIA/ADC]│
 │                           │    │    │    │    │                 ▲           │
 └───────────────────────────┼────┼────┼────┼────┼─────────────────┼───────────┘
-                            │    │    │    │    │    acoplador/fibra/interposer
+                            │    │    │    │    │    coupler/fiber/interposer
 ┌───────────────────────────▼────▼────▼────▼────▼─────────────────┴───────────┐
-│ MÓDULO FOTÓNICO (PLANO BASE + CEPILLO EXTRUIDO)                             │
-│  [Distribución WDM/guías] -> [Red de control óptico] -> [Tiles/CU ópticos]  │
+│ PHOTONIC MODULE (BASE PLANE + EXTRUDED BRUSH)                               │
+│  [WDM/waveguide distribution] -> [Optical control network] -> [Optical tiles/CU]  │
 │                                      │                        │             │
-│                               [M0 Espiropirano]        [M1 Sb2S3 pesos]    │
+│                               [M0 Spiropyran]          [M1 Sb2S3 weights]   │
 │                                      │                        │             │
 │                               [VO2 switches] <--------> [M2 VO2 buffers]    │
 │                                      │                        │             │
-│                               [M3 retardos/Azobenceno] -> [Array MVM/MAC]  │
+│                               [M3 delays/Azobenzene] -> [MVM/MAC array]    │
 │                                                               │             │
-│                                                        [Salida O/E borde]   │
+│                                                        [Edge O/E output]    │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-## 2. Esquemático del borde PCIe/transductor (detalle lógico)
+## 2. PCIe/transducer edge schematic (logical detail)
 
 ```text
 PCIe lanes <==> [PHY/SerDes] <==> [Controller/Endpoint]
@@ -84,94 +84,94 @@ PCIe lanes <==> [PHY/SerDes] <==> [Controller/Endpoint]
             [DAC/Drv]  [DAC/Drv] [DAC/Drv] [DAC/Drv]   [ADC/TIA]
                  |          |         |         |          ^
              Laser λs   Laser 650  Laser 800  UV/Vis    Photodiodes
-           (datos E/O)  (Sb2S3)     (VO2)    365/450/520  (O/E datos)
+           (E/O data)   (Sb2S3)     (VO2)    365/450/520  (O/E data)
                  \          \         \         /          /
                   \          \         \       /          /
-                   +------ [Multiplexor/Acoplador Óptico] --+
+                   +------ [Optical Multiplexer/Coupler] --+
                                       |
-                               al plano fotónico
+                               to the photonic plane
 ```
 
-**Funciones clave:**
-- **Doorbell → ejecución:** la escritura MMIO despierta al CP; no hay interpretación de instrucciones en el plano óptico, solo microsecuencias deterministas.
-- **Aislamiento de dominios:** el dominio eléctrico maneja protocolo/fiabilidad (TLPs, retries, CRC a nivel PCIe); el dominio óptico maneja transporte de datos/señales de control con su propio esquema de integridad (tramas, CRC óptico opcional en borde, verificación por lectura).
-- **Reloj/temporización:** referencia común (PLL) para secuenciador y muestreo ADC; la alineación fina en dominio óptico se ajusta con M3/Azobenceno.
+**Key functions:**
+- **Doorbell → execution:** the MMIO write wakes the CP; there is no instruction interpretation in the photonic plane, only deterministic micro-sequences.
+- **Domain isolation:** the electrical domain handles protocol/reliability (TLPs, retries, PCIe-level CRC); the optical domain handles data/control-signal transport with its own integrity scheme (frames, optional optical CRC at the edge, read verification).
+- **Clock/timing:** common reference (PLL) for the sequencer and ADC sampling; fine alignment in the optical domain is adjusted with M3/Azobenzene.
 
-## 3. Esquemático de un Compute Unit (tile) óptico
+## 3. Schematic of an optical Compute Unit (tile)
 
 ```text
-                 +------------------- M0 (Espiropirano) -------------------+
-                 |  registro de ruta | máscara de banco | modo GPU/NPU/TPU  |
-                 +------------------------------+--------------------------+
-                                                | configura
-   Entrada λs (vector/bloque)                   v
-        |                         [Conmutadores VO2 / crossbar de ruta]
+                 +------------------- M0 (Spiropyran) -------------------+
+                 |  route register | bank mask | GPU/NPU/TPU mode         |
+                 +------------------------------+-------------------------+
+                                                | configures
+   λs input (vector/block)                      v
+        |                         [VO2 switches / routing crossbar]
         v                                     |
- [Pre-buffer M3/Azobenceno]                   +--> a banco seleccionado
+ [M3/Azobenzene pre-buffer]                   +--> to selected bank
         |                                     |
         v                                     v
- [Inyector de filas/columnas] ----λs----> [Núcleo MVM/MAC]
+ [Row/column injector] ----λs----> [MVM/MAC core]
                                               |   \
-                                              |    \ pesos (lectura evanescente)
-                                       parciales     [Banco M1: matriz Sb2S3]
-                                          |                 (no volátil)
+                                              |    \ weights (evanescent readout)
+                                       partials     [M1 bank: Sb2S3 matrix]
+                                          |                 (non-volatile)
                                           v
-                                   [Acumulador M2: VO2]
+                                   [M2 accumulator: VO2]
                                           |
-                                   (opcional) [No lineal VO2]
+                                   (optional) [VO2 nonlinearity]
                                           |
-                                   [Salida tile] -> red de retorno -> O/E
+                                   [Tile output] -> return network -> O/E
 ```
 
-**Parámetros de tile (ejemplo conceptual):** tamaño de bloque MVM (p. ej. 64×64 o 256×256 celdas efectivas), profundidad de M2 para $k$ acumulaciones, canales WDM por tile, y latencia de tubería (propagación + conmutación + conversión).
+**Tile parameters (conceptual example):** MVM block size (e.g. 64×64 or 256×256 effective cells), M2 depth for $k$ accumulations, WDM channels per tile, and pipeline latency (propagation + switching + conversion).
 
-## 4. Cerda del "cepillo extruido" (canal/vóxel)
+## 4. "Extruded brush" bristle (channel/voxel)
 
 ```text
-Sección longitudinal de una cerda (canal aislado):
+Longitudinal section of a bristle (isolated channel):
 
-   Plano base ======┓  (guía horizontal, distribución λs/λc)
+   Base plane ======┓  (horizontal waveguide, λs/λc distribution)
                     ╲ 45°
-                     ╲  microespejo/faceta
+                     ╲  micro-mirror/facet
                       ▼
-                    ┌───┐  z3  [Vóxel VO2]      (latch/conmutación, 800 nm)
-                    ├───┤  z2  [Vóxel Sb2S3]    (peso/memoria NV, 650 nm)
-                    ├───┤  z1  [Vóxel Espirop.] (máscara/config, 365/520 nm)
-                    ├───┤  z0  [Vóxel Azobenc.] (trim/retardo, 365/450 nm)
+                    ┌───┐  z3  [VO2 voxel]      (latch/switching, 800 nm)
+                    ├───┤  z2  [Sb2S3 voxel]    (NV weight/memory, 650 nm)
+                    ├───┤  z1  [Spiropyran voxel] (mask/config, 365/520 nm)
+                    ├───┤  z0  [Azobenzene voxel] (trim/delay, 365/450 nm)
                     └─┬─┘
-                      │ retorno/lectura (reflexión 45° o guía de bajada)
+                      │ return/readout (45° reflection or drop waveguide)
                       ▼
-   Plano base <======┛
+   Base plane <======┛
 
-Aislamiento lateral: recubrimiento de bajo índice / barrera absorbente (anti-crosstalk).
-Confinamiento térmico: micro-barreras alrededor de regiones de 300 °C (escritura Sb2S3).
+Lateral isolation: low-index cladding / absorbing barrier (anti-crosstalk).
+Thermal confinement: micro-barriers around 300 °C regions (Sb2S3 write).
 ```
 
-## 5. Mapa de señales y longitudes de onda
+## 5. Signal and wavelength map
 
-| Señal | λ / estímulo | Dirección | Función |
+| Signal | λ / stimulus | Direction | Function |
 |---|---|---|---|
-| Datos $\lambda_s$ | Banda de operación (p. ej. NIR, estable) | Host→módulo→host (loop) | Vectores/activaciones/resultados |
-| Prog. Sb₂S₃ | 650 nm (óptico) / 300 °C (térmico) | Control → M1 | Escritura de pesos/memoria NV |
-| Control VO₂ | 800 nm / 68 °C | Control → M2/conmutadores | Conmutación, latches, umbral |
-| Control Espiropirano | 365 nm (abrir) / 520 nm (cerrar) | Control → M0 | Rutas, máscaras, configuración |
-| Control Azobenceno | 365 nm (t→c) / 450 nm (c→t) | Control → M3/trim | Calibración de fase/retardo |
+| Data $\lambda_s$ | Operating band (e.g. NIR, stable) | Host→module→host (loop) | Vectors/activations/results |
+| Sb₂S₃ prog. | 650 nm (optical) / 300 °C (thermal) | Control → M1 | NV weight/memory write |
+| VO₂ control | 800 nm / 68 °C | Control → M2/switches | Switching, latches, threshold |
+| Spiropyran control | 365 nm (open) / 520 nm (close) | Control → M0 | Routes, masks, configuration |
+| Azobenzene control | 365 nm (t→c) / 450 nm (c→t) | Control → M3/trim | Phase/delay calibration |
 
-## 6. Pipeline temporal (ejecución de un kernel)
+## 6. Temporal pipeline (kernel execution)
 
 ```text
-Tiempo →
-[DMA in / fetch desc] [cfg M0/M1] [inyectar λs] [propagar+MAC] [acumular M2] [O/E + DMA out] [IRQ]
+Time →
+[DMA in / fetch desc] [cfg M0/M1] [inject λs] [propagate+MAC] [accumulate M2] [O/E + DMA out] [IRQ]
         |                  |            |              |              |             |
-      borde             control       datos         óptico         óptico        borde
-                         (pulsos)       in                             out
+      edge              control       data         optical         optical        edge
+                         (pulses)       in                             out
 
-Solapamiento: doble buffer (mientras tile A computa, tile B carga datos/pesos siguientes).
+Overlap: double buffering (while tile A computes, tile B loads the next data/weights).
 ```
 
-## 7. Consideraciones para implementación óptima
-- **Particionado:** maximizar localidad en M1/M2 para reducir reprogramaciones de Sb₂S₃ y conversiones O/E.
-- **WDM:** multiplexar canales $\lambda_s$ para aumentar throughput por cerda/tile.
-- **Térmica:** calendarizar escrituras de 300 °C y operación de VO₂ para evitar deriva; sensores térmicos en borde con realimentación al scheduler.
-- **Calibración:** rutina de arranque que barre Azobenceno/ganancias y almacena coeficientes de corrección por tile.
-- **Fiabilidad:** detección de errores (CRC en tramas, lecturas de verificación post-escritura en Sb₂S₃/Espiropirano) y reporte vía registros de estado.
+## 7. Considerations for optimal implementation
+- **Partitioning:** maximize locality in M1/M2 to reduce Sb₂S₃ reprogramming and O/E conversions.
+- **WDM:** multiplex $\lambda_s$ channels to increase throughput per bristle/tile.
+- **Thermal:** schedule 300 °C writes and VO₂ operation to avoid drift; thermal sensors at the edge with feedback to the scheduler.
+- **Calibration:** startup routine that sweeps Azobenzene/gains and stores correction coefficients per tile.
+- **Reliability:** error detection (CRC in frames, post-write verification reads in Sb₂S₃/Spiropyran) and reporting via status registers.

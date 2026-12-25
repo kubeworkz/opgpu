@@ -1,28 +1,28 @@
-# Coprocesador óptico, RAM óptica compartida y mejoras de diseño (v0.8, investigación)
+# Optical coprocessor, shared optical RAM, and design improvements (v0.8, research)
 
-> Documento de extensión conceptual para OPGPU. Integra un **coprocesador con acceso directo a RAM óptica** y sintetiza mejoras basadas en investigación reciente en fotónica integrada, memorias de cambio de fase (PCM), conmutación VO₂ y arquitecturas de aceleración óptica. Estado: investigación/diseño conceptual (no validado experimentalmente).  
-> **Dominio público (objetivo declarado):** uso libre para todo el mundo; publicado como **arte previo/divulgación defensiva** (ver `../PUBLIC_DOMAIN_DEDICATION.md`; sin garantía absoluta).
+> Conceptual extension document for OPGPU. It integrates a **coprocessor with direct access to optical RAM** and synthesizes improvements based on recent research in integrated photonics, phase-change memories (PCM), VO₂ switching, and optical acceleration architectures. Status: research/conceptual design (not experimentally validated).  
+> **Public domain (stated goal):** free use for everyone; published as **prior art/defensive disclosure** (see `../PUBLIC_DOMAIN_DEDICATION.md`; no absolute guarantee).
 
-## 1. Motivación
+## 1. Motivation
 
-Las versiones v0.1–v0.4 definen cómputo, memoria y enrutamiento mayoritariamente ópticos con interfaz PCIe/OpenCL y modos GPU/NPU/TPU. Sin embargo, el rendimiento y la viabilidad dependen de: (a) latencia y contención en el acceso a memoria óptica, (b) coste de programación de PCM, (c) orquestación de datos (DMA, formato, tiling), (d) calibración/fiabilidad y (e) escalabilidad (pérdidas, diafonía, térmica, endurance). Un **coprocesador dedicado** con acceso a la RAM óptica reduce la carga del host/Command Processor y habilita funciones de gestión y aceleración cercanas a los datos.
+Versions v0.1–v0.4 define mostly optical compute, memory, and routing with a PCIe/OpenCL interface and GPU/NPU/TPU modes. However, performance and viability depend on: (a) latency and contention in optical memory access, (b) PCM programming cost, (c) data orchestration (DMA, format, tiling), (d) calibration/reliability, and (e) scalability (losses, crosstalk, thermal, endurance). A **dedicated coprocessor** with access to the optical RAM reduces the host/Command Processor load and enables management and acceleration functions close to the data.
 
-## 2. Coprocesador OMCC (Optical Memory & Control Coprocessor)
+## 2. OMCC coprocessor (Optical Memory & Control Coprocessor)
 
-### 2.1 Rol y funciones
-El OMCC es un subsistema (RTL/firmware sobre FPGA/ASIC ligero en el borde, con interfaces fotónicas de control) que opera como **agente de memoria y control** del plano fotónico:
+### 2.1 Role and functions
+The OMCC is a subsystem (RTL/firmware on a light FPGA/ASIC at the edge, with photonic control interfaces) that operates as the **memory and control agent** of the photonic plane:
 
-| Función | Descripción | Beneficio |
+| Function | Description | Benefit |
 |---|---|---|
-| **Gestión de memoria óptica** | Asignación/liberación de regiones en M0–M3, traducción de direcciones lógicas (OpenCL buffers) a direcciones físicas de celdas/cerdas/tiles, protección y particionado | Aísla al host del mapa físico; permite multitarea/subdispositivos |
-| **DMA y movimiento de datos** | Orquestación de transferencias host↔borde↔óptico, gather/scatter, empaquetado WDM, *double buffering* y *prefetch* hacia M2 | Oculta latencia PCIe/E-O-O-E (cuello de botella identificado en simulación v0.4) |
-| **Formato y pre/post-procesado** | `im2col`/`col2im`, transposición, reordenamiento, cuantización/descuantización, escalado de bloques, empaquetado de vectores para $\lambda_s$ | Mejora utilización de tiles NPU/TPU y reduce tráfico |
-| **Planificación de pulsos y térmica** | Calendariza escrituras de Sb₂S₃ (650 nm / 300 °C) y conmutaciones VO₂ (800 nm / 68 °C) evitando solapamientos térmicos; aplica límites de potencia y *duty cycle* | Mitiga crosstalk térmico y deriva |
-| **Calibración y control adaptativo** | Barridos de trim (Azobenceno), ajuste de ganancias por tile, compensación de deriva, lectura de verificación post-escritura | Mejora precisión analógica efectiva |
-| **Fiabilidad y RAS** | ECC/códigos de detección en tramas O/E, lecturas de verificación, *scrubbing* de estados, contabilización de ciclos (*wear*), reasignación de celdas degradadas | Aumenta endurance útil y detecta fallos |
-| **Sincronización** | Barreras, fences, señales de evento/completion, arbitraje entre colas | Cumple semántica de colas/eventos OpenCL |
+| **Optical memory management** | Allocation/freeing of regions in M0–M3, translation of logical addresses (OpenCL buffers) to physical cell/bristle/tile addresses, protection, and partitioning | Isolates the host from the physical map; allows multitasking/subdevices |
+| **DMA and data movement** | Orchestration of host↔edge↔optical transfers, gather/scatter, WDM packing, *double buffering*, and *prefetch* to M2 | Hides PCIe/E-O-O-E latency (bottleneck identified in v0.4 simulation) |
+| **Formatting and pre/post-processing** | `im2col`/`col2im`, transpose, reordering, quantization/dequantization, block scaling, vector packing for $\lambda_s$ | Improves NPU/TPU tile utilization and reduces traffic |
+| **Pulse and thermal scheduling** | Schedules Sb₂S₃ writes (650 nm / 300 °C) and VO₂ switching (800 nm / 68 °C) avoiding thermal overlap; applies power and *duty cycle* limits | Mitigates thermal crosstalk and drift |
+| **Calibration and adaptive control** | Trim sweeps (azobenzene), per-tile gain adjustment, drift compensation, post-write verification readout | Improves effective analog precision |
+| **Reliability and RAS** | ECC/detection codes in O/E frames, verification reads, state *scrubbing*, cycle (*wear*) counting, reassignment of degraded cells | Increases useful endurance and detects failures |
+| **Synchronization** | Barriers, fences, event/completion signals, arbitration between queues | Satisfies OpenCL queue/event semantics |
 
-### 2.2 Arquitectura y acceso a RAM óptica
+### 2.2 Architecture and optical RAM access
 
 ```text
                          ┌──────────────────────────────────────────┐
@@ -30,104 +30,104 @@ El OMCC es un subsistema (RTL/firmware sobre FPGA/ASIC ligero en el borde, con i
                          └──────────────────┬───────────────────────┘
                                             │ TLP/DMA + MMIO
 ┌───────────────────────────────────────────▼──────────────────────────────────┐
-│  BORDE (SoC de control)                                                      │
+│  EDGE (control SoC)                                                          │
 │  ┌──────────────┐   ┌──────────────┐   ┌──────────────┐   ┌───────────────┐ │
 │  │ PCIe EP/DMA  │◄─►│ Command Proc │◄─►│    OMCC      │◄─►│ E/O-O/E + μSeq│ │
-│  └──────────────┘   └──────────────┘   │ (coprocesador│   └───────┬───────┘ │
+│  └──────────────┘   └──────────────┘   │ (coprocessor │   └───────┬───────┘ │
 │                                        │  mem/ctrl)   │           │         │
 │                                        └──────┬───────┘           │         │
 │                         ┌─────────────────────┼───────────────────┘         │
-│                         │ tabla de páginas/    │ μórdenes + direcciones     │
-│                         │ regiones ópticas     │                            │
+│                         │ page/optical-region  │ μ-orders + addresses       │
+│                         │ table                │                            │
 └─────────────────────────┼─────────────────────┼────────────────────────────┘
-                          │                     │  buses de control/datos ópticos
+                          │                     │  optical control/data buses
                           ▼                     ▼
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  PLANO FOTÓNICO (RAM óptica compartida + cómputo)                            │
+│  PHOTONIC PLANE (shared optical RAM + compute)                               │
 │                                                                              │
-│  [M0 Espiropirano: config/mapas]  <── acceso R/W de control (OMCC/CP)        │
-│  [M1 Sb2S3: RAM NV / pesos]       <── acceso R/W (programación) + R (datos)  │
-│  [M2 VO2: RAM volátil/buffers]    <── acceso R/W alta frecuencia (tiles)     │
-│  [M3 retardos/Azobenceno: sync]   <── acceso de ajuste (OMCC)                │
+│  [M0 Spiropyran: config/maps]     <── control R/W access (OMCC/CP)           │
+│  [M1 Sb2S3: NV RAM / weights]     <── R/W access (programming) + R (data)    │
+│  [M2 VO2: volatile RAM/buffers]   <── high-frequency R/W access (tiles)      │
+│  [M3 delays/Azobenzene: sync]     <── adjustment access (OMCC)               │
 │         ^              ^                    ^                                │
 │         └──────────────┴────────┬───────────┘                                │
-│                                 │ red de interconexión óptica conmutada    │
+│                                 │ switched optical interconnect network      │
 │                                 ▼                                            │
-│                    [Tiles GPU/NPU/TPU: núcleos MVM/MAC]                      │
+│                    [GPU/NPU/TPU tiles: MVM/MAC cores]                        │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Modelo de acceso compartido:**
-- **Espacio de direcciones óptico unificado:** el OMCC mantiene una tabla de mapeo `{buffer_id, offset} → {banco, cerda(x,y), nivel z, canal λ, tile}`. Los tiles acceden a M1/M2 mediante rutas establecidas en M0; el OMCC arbitra y serializa escritores en regiones compartidas.
-- **Puertos:** (1) puerto de *programación* (baja frecuencia, alta energía, a 650/365/450/520/800 nm) controlado por OMCC; (2) puerto de *lectura/datos* ($\lambda_s$, alta frecuencia) usado por tiles; (3) puerto de *lectura de verificación* O/E hacia OMCC para calibración/RAS.
-- **Coherencia:** modelo explícito (no caché coherente por hardware óptico): el OMCC hace *flush/commit* de buffers (asegura fin de escrituras en M1/M2) antes de exponer resultados/eventos al host o a tiles dependientes.
+**Shared access model:**
+- **Unified optical address space:** the OMCC keeps a mapping table `{buffer_id, offset} → {bank, bristle(x,y), z level, λ channel, tile}`. Tiles access M1/M2 through paths established in M0; the OMCC arbitrates and serializes writers in shared regions.
+- **Ports:** (1) *programming* port (low frequency, high energy, at 650/365/450/520/800 nm) controlled by the OMCC; (2) *read/data* port ($\lambda_s$, high frequency) used by tiles; (3) *verification read* port O/E to the OMCC for calibration/RAS.
+- **Coherence:** explicit model (no hardware-coherent cache for optical): the OMCC does *flush/commit* of buffers (ensures end of writes in M1/M2) before exposing results/events to the host or dependent tiles.
 
-### 2.3 Microarquitectura del OMCC (conceptual)
-- **Núcleos/engines:** motor DMA, motor de comandos, unidad de traducción de direcciones (OATU), programador de pulsos, monitor térmico/óptico, controlador de interrupciones/eventos.
-- **Memoria local del OMCC (electrónica, SRAM pequeña en borde):** descriptores, tablas de mapeo, colas, contadores de desgaste, perfiles de calibración por tile.
-- **Interfaz de programación:** API interna (registros + colas) expuesta al driver OpenCL; extensiones para prefetch, persistencia de pesos en M1 y consultas de salud/RAS.
+### 2.3 OMCC microarchitecture (conceptual)
+- **Cores/engines:** DMA engine, command engine, address translation unit (OATU), pulse scheduler, thermal/optical monitor, interrupt/event controller.
+- **OMCC local memory (electronics, small edge SRAM):** descriptors, mapping tables, queues, wear counters, per-tile calibration profiles.
+- **Programming interface:** internal API (registers + queues) exposed to the OpenCL driver; extensions for prefetch, weight persistence in M1, and health/RAS queries.
 
-### 2.4 Impacto esperado
-- Reducción de *stalls* por transferencia/control (desacopla host); mejor solapamiento cómputo↔comunicación.
-- Mayor vida útil efectiva de M1 mediante *wear-aware allocation* y verificación.
-- Base para ejecución concurrente de múltiples kernels/subdispositivos con aislamiento.
+### 2.4 Expected impact
+- Reduction of transfer/control *stalls* (decouples the host); better compute↔communication overlap.
+- Longer effective M1 lifetime through *wear-aware allocation* and verification.
+- Basis for concurrent execution of multiple kernels/subdevices with isolation.
 
-## 3. Investigación en profundidad: mejoras propuestas
+## 3. In-depth research: proposed improvements
 
-Las siguientes mejoras se derivan de resultados reportados en fotónica integrada y memorias ópticas (PCM/VO₂) y se mapean al diseño OPGPU. Las cifras citadas son valores reportados en la literatura; su aplicabilidad a este sistema requiere validación específica.
+The following improvements come from results reported in integrated photonics and optical memories (PCM/VO₂) and map to the OPGPU design. The cited figures are values reported in the literature; their applicability to this system requires specific validation.
 
-### 3.1 Memoria PCM (M1, Sb₂S₃ y alternativas)
+### 3.1 PCM memory (M1, Sb₂S₃, and alternatives)
 
-| Mejora | Evidencia / base técnica | Aplicación en OPGPU | Impacto |
+| Improvement | Evidence / technical basis | Application in OPGPU | Impact |
 |---|---|---|---|
-| **Multinivel de alta densidad (≥5–7+ bits/celda)** | Sb₂S₃ con control dinámico de pulsos ha demostrado operación de 5 bits (32 niveles) eléctricamente; optimización geométrica en PCM fotónicos ha mostrado >7.6 bits (209 estados) en condiciones específicas | Usar programación por trenes de pulsos idénticos/ajustados y calibración cerrada (OMCC) para celdas Sb₂S₃ en M1; almacenar escala por bloque | ↑ densidad efectiva y capacidad de pesos cuantizados sin aumentar $N_{x,y,z}$ |
-| **Nanoestructuración/segmentación y tapering** | Segmentación y extremos en taper en PCM sobre guía reducen pérdidas y han mostrado endurance muy alta (≥10⁸ ciclos en reportes con Sb₂Se₃) y menor IL | Segmentar parches Sb₂S₃ en celdas/cerdas y aplicar transiciones adiabáticas (tapers) en interfaces guía↔PCM | ↓ pérdidas, ↑ cyclability, mejor cascadabilidad |
-| **Optimización de espesor/geometría y microestructuras** | Ajuste de espesor para maximizar contraste y estructuras (p. ej. arreglos micro-cilíndricos) han mejorado contraste y endurance (hasta ~2×10⁶ ciclos reportados) con baja energía de programación | Co-diseño geométrico de celdas M1 por simulación (FDTD/FEM) y bibliotecas de celdas estándar | ↑ relación señal/contraste, ↓ energía por escritura |
-| **Materiales de banda prohibida ancha / baja pérdida** | Sb₂S₃/Sb₂Se₃ presentan baja pérdida en telecomunicaciones frente a GST; selección de PCM según banda $\lambda_s$ reduce absorción en lectura | Mantener Sb₂S₃ como base (especificado) y evaluar Sb₂Se₃/GSST en variantes para $\lambda_s$ NIR con menor IL (documentar como opción compatible) | ↓ pérdidas de inserción, ↑ SNR de lectura |
-| **Programación híbrida (óptica y térmica localizada)** | Escritura óptica en guía y calentadores integrados; pulsos cortos reducen energía y zona afectada | Priorizar escritura óptica (650 nm) guiada; usar microcalentadores solo donde sea necesario, con confinamiento térmico | ↓ crosstalk térmico y energía media |
+| **High-density multilevel (≥5–7+ bits/cell)** | Sb₂S₃ with dynamic pulse control has demonstrated 5-bit (32-level) electrical operation; geometric optimization in photonic PCM has shown >7.6 bits (209 states) under specific conditions | Use programming by trains of identical/tailored pulses and closed calibration (OMCC) for Sb₂S₃ cells in M1; store scale per block | ↑ effective density and quantized-weight capacity without increasing $N_{x,y,z}$ |
+| **Nanostructuring/segmentation and tapering** | Segmentation and tapered ends in waveguide PCM reduce losses and have shown very high endurance (≥10⁸ cycles in reports with Sb₂Se₃) and lower IL | Segment Sb₂S₃ patches in cells/bristles and apply adiabatic transitions (tapers) at waveguide↔PCM interfaces | ↓ losses, ↑ cyclability, better cascadability |
+| **Thickness/geometry optimization and microstructures** | Thickness tuning to maximize contrast and structures (e.g. micro-cylindrical arrays) have improved contrast and endurance (up to ~2×10⁶ cycles reported) with low programming energy | Geometric co-design of M1 cells by simulation (FDTD/FEM) and standard cell libraries | ↑ signal/contrast ratio, ↓ energy per write |
+| **Wide-bandgap / low-loss materials** | Sb₂S₃/Sb₂Se₃ show low loss in telecom compared with GST; selecting PCM by $\lambda_s$ band reduces read absorption | Keep Sb₂S₃ as the base (specified) and evaluate Sb₂Se₃/GSST in variants for NIR $\lambda_s$ with lower IL (document as a compatible option) | ↓ insertion losses, ↑ read SNR |
+| **Hybrid programming (optical and localized thermal)** | Optical waveguide writing and integrated heaters; short pulses reduce energy and affected zone | Prioritize guided optical writing (650 nm); use microheaters only where needed, with thermal confinement | ↓ thermal crosstalk and average energy |
 
-### 3.2 Conmutación y memoria volátil (M2, VO₂)
+### 3.2 Switching and volatile memory (M2, VO₂)
 
-| Mejora | Evidencia / base técnica | Aplicación en OPGPU | Impacto |
+| Improvement | Evidence / technical basis | Application in OPGPU | Impact |
 |---|---|---|---|
-| **Endurance ultra-alta en conmutación volátil** | Memorias fotónicas VO₂/Si han demostrado ciclado muy alto (≥10⁷ ciclos) con footprint compacto y operación rápida | Usar VO₂ para M2 (latches/buffers) y conmutadores de ruta de alta frecuencia, reservando Sb₂S₃ para escrituras infrecuentes | ↑ fiabilidad en operaciones runtime |
-| **Ingeniería de umbral y retención** | Control de histéresis térmica y sesgo óptico/térmico para estados estables temporales | Definir ventanas de mantenimiento (*hold*) y refresco para M2 gestionadas por OMCC | Latches volátiles predecibles |
-| **Aislamiento térmico selectivo** | Diferencia de umbrales (68 °C VO₂ vs 300 °C Sb₂S₃) exige barreras y pulsos confinados | Trench/aislantes, separación espacial y *time-multiplexing* de eventos térmicos | ↓ disturb entre M1 y M2 |
+| **Ultra-high endurance in volatile switching** | VO₂/Si photonic memories have demonstrated very high cycling (≥10⁷ cycles) with compact footprint and fast operation | Use VO₂ for M2 (latches/buffers) and high-frequency route switches, reserving Sb₂S₃ for infrequent writes | ↑ reliability in runtime operations |
+| **Threshold and retention engineering** | Control of thermal hysteresis and optical/thermal bias for temporarily stable states | Define *hold* maintenance windows and refresh for M2 managed by the OMCC | Predictable volatile latches |
+| **Selective thermal isolation** | Threshold difference (68 °C VO₂ vs 300 °C Sb₂S₃) requires barriers and confined pulses | Trench/insulators, spatial separation, and *time-multiplexing* of thermal events | ↓ disturb between M1 and M2 |
 
-### 3.3 Interconexión, cómputo y escalado
+### 3.3 Interconnect, compute, and scaling
 
-| Mejora | Evidencia / base técnica | Aplicación en OPGPU | Impacto |
+| Improvement | Evidence / technical basis | Application in OPGPU | Impact |
 |---|---|---|---|
-| **WDM y particionado espectral estricto** | Separación de canales de datos/control reduce escritura espuria; WDM escala ancho de banda por guía | Plan de $\lambda$ por función (datos, 365/450/520/650/800) con filtros y guardas espectrales | ↑ throughput y ↓ crosstalk |
-| **Tiles especializados y pipelining profundo** | TPUs/NPUs se benefician de datos estacionarios y tuberías; *photonic tensor cores* explotan paralelismo en longitud de onda | Mantener modos GPU/NPU/TPU con tiles configurables, *double buffering* M2 y solapamiento DMA↔cómputo (OMCC) | ↑ utilización sostenida |
-| **Reducción de cuellos de botella host↔dispositivo** | Simulación v0.4 mostró transferencias como limitante en baja intensidad/reuso | Prefetch, persistencia de pesos en M1, batching, y ejecución de operadores compuestos en dispositivo | ↓ latencia efectiva, ↑ TOPS runtime |
-| **Calibración en lazo cerrado** | Deriva termo-óptica y variabilidad analógica requieren corrección | Sensores (térmicos/ópticos) + ajuste fino con Azobenceno y tablas de corrección en OMCC | ↑ precisión y estabilidad |
-| **Variantes de materiales fotoquímicos (M0/M3)** | Azobenceno/espiropirano ofrecen reconfiguración no volátil/biestable pero con Δn menor y fatiga fotoquímica; útiles en control y trim | Limitar a roles de baja frecuencia (config/trim) y evaluar encapsulado/aislamiento espectral para prolongar vida | Balance entre reconfigurabilidad y durabilidad |
+| **WDM and strict spectral partitioning** | Separation of data/control channels reduces spurious writing; WDM scales bandwidth per waveguide | $\lambda$ plan per function (data, 365/450/520/650/800) with filters and spectral guards | ↑ throughput and ↓ crosstalk |
+| **Specialized tiles and deep pipelining** | TPUs/NPUs benefit from stationary data and pipelines; *photonic tensor cores* exploit wavelength parallelism | Keep GPU/NPU/TPU modes with configurable tiles, M2 *double buffering*, and DMA↔compute overlap (OMCC) | ↑ sustained utilization |
+| **Reduction of host↔device bottlenecks** | v0.4 simulation showed transfers as the limiting factor at low intensity/reuse | Prefetch, weight persistence in M1, batching, and execution of composite operators on device | ↓ effective latency, ↑ runtime TOPS |
+| **Closed-loop calibration** | Thermo-optic drift and analog variability require correction | Sensors (thermal/optical) + fine tuning with azobenzene and correction tables in the OMCC | ↑ accuracy and stability |
+| **Photochemical material variants (M0/M3)** | Azobenzene/spiropyran offer non-volatile/bistable reconfiguration but with lower Δn and photochemical fatigue; useful in control and trim | Limit to low-frequency roles (config/trim) and evaluate encapsulation/spectral isolation to extend life | Balance between reconfigurability and durability |
 
-### 3.4 Fiabilidad, fabricación y sistema
+### 3.4 Reliability, manufacturing, and system
 
-| Área | Mejora | Detalle |
+| Area | Improvement | Detail |
 |---|---|---|
-| **Endurance y gestión de desgaste** | *Wear leveling* y limitación de escrituras | OMCC contabiliza ciclos por región M1; prioriza reuso de pesos estacionarios (NPU/TPU) y reubica regiones calientes |
-| **Integridad de datos** | ECC/CRC y verificación | CRC en tramas DMA/O-E y lectura-verificación tras programar celdas críticas |
-| **Pérdidas y presupuesto de enlace** | Diseño de enlace fotónico | Presupuesto de potencia (fuentes, acoplamiento, IL por elemento, sensibilidad PD) y márgenes por WDM |
-| **Empaquetado y térmica** | Co-integración | Interposer óptico, disipación para zonas de 68–300 °C, y sensores distribuidos |
-| **Software** | Runtime/driver consciente de óptica | Exposición de persistencia M1, costes de reprogramación, perfiles de precisión y telemetría (OpenCL extensions/vendor queries) |
+| **Endurance and wear management** | *Wear leveling* and write limiting | The OMCC counts cycles per M1 region; prioritizes reuse of stationary weights (NPU/TPU) and relocates hot regions |
+| **Data integrity** | ECC/CRC and verification | CRC in DMA/O-E frames and verification reads after programming critical cells |
+| **Losses and link budget** | Photonic link design | Power budget (sources, coupling, IL per element, PD sensitivity) and margins per WDM |
+| **Packaging and thermal** | Co-integration | Optical interposer, dissipation for 68–300 °C zones, and distributed sensors |
+| **Software** | Optics-aware runtime/driver | Exposure of M1 persistence, reprogramming costs, precision profiles, and telemetry (OpenCL extensions/vendor queries) |
 
-## 4. Hoja de ruta de mejoras (priorizada)
+## 4. Improvement roadmap (prioritized)
 
-1. **P0 (arquitectura):** especificar OMCC (ISA/colas internas, mapa de direcciones óptico, arbitraje M1/M2) y su integración con el Command Processor/PCIe.
-2. **P0 (simulación):** extender `simulate_opgpu_system.py` con parámetros de OMCC (prefetch, overlap DMA, latencia de arbitraje) y modelos de coste de programación/verificación.
-3. **P1 (memoria):** prototipar celdas Sb₂S₃ segmentadas/tapered con multinivel controlado y caracterizar IL, energía, retención y ciclos.
-4. **P1 (térmica/crosstalk):** simulación térmica transitoria de escrituras 300 °C vs operación VO₂ 68 °C en el arreglo cepillo.
-5. **P2 (sistema):** calibración en lazo cerrado, RAS (*wear leveling*, verificación) y perfiles NPU/TPU con pesos persistentes.
-6. **P2 (exploración):** variantes de PCM (p. ej. Sb₂Se₃/GSST) y optimizaciones de enlace WDM según resultados experimentales.
+1. **P0 (architecture):** specify the OMCC (ISA/internal queues, optical address map, M1/M2 arbitration) and its integration with the Command Processor/PCIe.
+2. **P0 (simulation):** extend `simulate_opgpu_system.py` with OMCC parameters (prefetch, DMA overlap, arbitration latency) and programming/verification cost models.
+3. **P1 (memory):** prototype segmented/tapered Sb₂S₃ cells with controlled multilevel operation and characterize IL, energy, retention, and cycles.
+4. **P1 (thermal/crosstalk):** transient thermal simulation of 300 °C writes vs 68 °C VO₂ operation in the brush array.
+5. **P2 (system):** closed-loop calibration, RAS (*wear leveling*, verification), and NPU/TPU profiles with persistent weights.
+6. **P2 (exploration):** PCM variants (e.g. Sb₂Se₃/GSST) and WDM link optimizations based on experimental results.
 
-## 5. Referencias de investigación (base consultada)
+## 5. Research references (basis consulted)
 
-- **PCM fotónico y Sb₂S₃/Sb₂Se₃:** operación multinivel y programación eléctrica/óptica en Sb₂S₃ (p. ej. Nature Communications 2023, DOI: 10.1038/s41467-023-39180-3); memorias fotónicas optimizadas en estructura con alta densidad/contraste (Photonics/MDPI 2025, DOI: 10.3390/photonics12111130); nanoestructuración/tapering para baja pérdida y alta endurance en dispositivos PCM (arXiv 2026, 2604.08637).
-- **VO₂ en fotónica de silicio:** memoria fotónica volátil de alta endurance (npj Nanophotonics 2024, DOI: 10.1038/s44310-024-00038-1).
-- **CAM/arquitecturas ópticas y aceleración:** CAM óptica y búsqueda de similitud con PCM (APL Photonics/DOI: 10.1063/5.0288417; Photonics/MDPI 2026, DOI: 10.3390/photonics13030249); *photonic tensor cores* y aceleración tensorial óptica (literatura de fotónica computacional, p. ej. trabajos sobre PTC/TPU fotónica).
-- **Sistemas/TPU:** organización de memoria, interconexiones y conmutación óptica a escala de sistema (documentación/arquitecturas TPU y OCS como referencia de integración sistema, uso nominativo).
+- **Photonic PCM and Sb₂S₃/Sb₂Se₃:** multilevel operation and electrical/optical programming in Sb₂S₃ (e.g. Nature Communications 2023, DOI: 10.1038/s41467-023-39180-3); photonic memories optimized in structure with high density/contrast (Photonics/MDPI 2025, DOI: 10.3390/photonics12111130); nanostructuring/tapering for low loss and high endurance in PCM devices (arXiv 2026, 2604.08637).
+- **VO₂ in silicon photonics:** high-endurance volatile photonic memory (npj Nanophotonics 2024, DOI: 10.1038/s44310-024-00038-1).
+- **CAM/optical architectures and acceleration:** optical CAM and similarity search with PCM (APL Photonics/DOI: 10.1063/5.0288417; Photonics/MDPI 2026, DOI: 10.3390/photonics13030249); *photonic tensor cores* and optical tensor acceleration (computational photonics literature, e.g. works on PTC/photonic TPU).
+- **Systems/TPU:** memory organization, interconnects, and system-scale optical switching (TPU documentation/architectures and OCS as system integration reference, nominative use).
 
-> Nota: las referencias anteriores respaldan direcciones de mejora; los parámetros numéricos finales deben derivarse de caracterización del proceso y materiales específicos de OPGPU.
+> Note: the references above support improvement directions; the final numerical parameters must be derived from characterization of OPGPU-specific processes and materials.

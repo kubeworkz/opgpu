@@ -1,166 +1,166 @@
-# OPGPU-TX-V1 — Transductor Electro-Óptico PCIe (Nivel 1, FPGA + QSFP28/QSFP-DD)
+# OPGPU-TX-V1 — PCIe Electro-Optical Transducer (Level 1, FPGA + QSFP28/QSFP-DD)
 
-> **Versión:** 1.0 — 2026-11-19
-> **Estado:** especificación conceptual. No es diseño listo para fabricación.
-> **Licencia del proyecto:** CC0 1.0 — arte previo defensivo.
-> **Estatus:** conponentes accesibles, BOM ~$280–590 USD (fácil de replicar: FPGA + transceptores estándar de telecomunicaciones).
+> **Version:** 1.0 — 2026-11-19
+> **Status:** conceptual specification. Not a design ready for fabrication.
+> **Project license:** CC0 1.0 — defensive prior art.
+> **Status:** accessible components, BOM ~$280–590 USD (easy to replicate: FPGA + standard telecommunications transceivers).
 
-Arquitectura accesible y económica: FPGA de gama media + transceptores ópticos estándar (QSFP28/QSFP-DD). Permite emular/acelerar RAM, GPU, TPU y NPU con OpenCL 3.0 + OpenVINO (Apache 2.0).
-
----
-
-## 1. Arquitectura interna del transductor (OPGPU-TX-v1)
-
-Diseño interno en 4 bloques lógicos dentro de la FPGA:
-
-### 1.1 Interfaz Host y Virtualización PCIe (Camaleón)
-- Controlador PCIe 4.0 x16 o PCIe 5.0 x8 expone **múltiples funciones virtuales (SR-IOV)**:
-  - Función 0 (CXL / BAR de Memoria): mapea el módulo óptico remoto como un bloque de **RAM extendida direccionable por bytes** (CXL sobre PCIe).
-  - Función 1 (Acelerador OpenCL / GPU): expone colas de comandos paralelos (SIMT) para gráficos y cómputo general.
-  - Función 2 (Dispositivo OpenVINO / NPU-TPU): expone un motor sistólico para inferencia de redes neuronales y multiplicación de tensores.
-
-### 1.2 Motor de Microsecuencias Ópticas (OMCC) + Bit-Slicing
-- Traduce los tipos de datos (FP16, INT8, INT4 de OpenVINO/OpenCL) en trenes de pulsos ópticos (PAM-4 o NRZ) divididos por longitudes de onda (WDM).
-- Lazo de calibración dinámica (PID digital): lee la potencia de retorno de la fibra óptica y ajusta automáticamente los sesgos para compensar ruido analógico (ver `hardware/OPGPU_BITSLICING_WDM_OPTICO.md`).
-
-### 1.3 Buffer Caché Local (SRAM / DDR4-DDR5 Económica)
-- Memoria electrónica estándar en la tarjeta (ej. 4 GB u 8 GB de DDR4/DDR5 barata): buffer L1/L2 para absorber ráfagas antes de enviar por fibra, ocultando latencia del enlace.
-
-### 1.4 Front-End Óptico Modular (Jaulas QSFP28 / QSFP-DD)
--puertos estándar QSFP28 (100 Gbps c/u) o QSFP-DD (400 Gbps) en lugar de soldar láseres/fotodetectores caros.
-- Módulos ópticos comerciales de telecomunicaciones (CWDM4 / LR4, 1550 nm) fabricados por millones ($30–80 c/u).
-- Transceptores ópticos E/O-O/E en la jaula (láseres + fotodetectores integrados).
+Accessible, low-cost architecture: mid-range FPGA + standard optical transceivers (QSFP28/QSFP-DD). It allows emulating/accelerating RAM, GPU, TPU, and NPU with OpenCL 3.0 + OpenVINO (Apache 2.0).
 
 ---
 
-## 2. Soporte OpenCL y OpenVINO sin monopolios
+## 1. Internal transducer architecture (OPGPU-TX-v1)
 
-### OpenCL 3.0 (GPU y Cómputo General)
-- Compilador: PoCL (Portable Computing Language) o Rusticl (de Mesa 3D), código abierto.
-- Flujo: OpenCL C/C++ → LLVM → SPIR-V → backend personalizado OPGPU (comandos binarios a la FPGA).
+Internal design in 4 logical blocks inside the FPGA:
 
-### OpenVINO (NPU y TPU)
-- OpenVINO (Apache 2.0): plugin de hardware de terceros via OpenVINO Extensibility API / Plugin Interface.
-- Plugin OPGPU: intercepta capas pesadas (convoluciones, MatMul), cuantiza a INT8/INT4 y las envía por fibra a las membranas interferométricas; capas ligeras (ReLU/Softmax) quedan en la FPGA o CPU.
+### 1.1 Host Interface and PCIe Virtualization (Chameleon)
+- PCIe 4.0 x16 or PCIe 5.0 x8 controller exposes **multiple virtual functions (SR-IOV)**:
+  - Function 0 (CXL / Memory BAR): maps the remote optical module as a **byte-addressable extended RAM** block (CXL over PCIe).
+  - Function 1 (OpenCL / GPU accelerator): exposes parallel command queues (SIMT) for graphics and general compute.
+  - Function 2 (OpenVINO / NPU-TPU device): exposes a systolic engine for neural network inference and tensor multiplication.
+
+### 1.2 Optical Micro-sequence Engine (OMCC) + Bit-Slicing
+- Translates data types (FP16, INT8, INT4 from OpenVINO/OpenCL) into optical pulse trains (PAM-4 or NRZ) split by wavelengths (WDM).
+- Dynamic calibration loop (digital PID): reads the optical fiber return power and automatically adjusts biases to compensate for analog noise (see `hardware/OPGPU_BITSLICING_WDM_OPTICO.md`).
+
+### 1.3 Local Cache Buffer (low-cost SRAM / DDR4-DDR5)
+- Standard electronic memory on the card (e.g. 4 GB or 8 GB of cheap DDR4/DDR5): L1/L2 buffer to absorb bursts before sending over fiber, hiding link latency.
+
+### 1.4 Modular Optical Front-End (QSFP28 / QSFP-DD cages)
+-Standard QSFP28 ports (100 Gbps each) or QSFP-DD (400 Gbps) instead of soldering expensive lasers/photodetectors.
+- Commercial telecommunications optical modules (CWDM4 / LR4, 1550 nm) manufactured by the millions ($30–80 each).
+- E/O-O/E optical transceivers in the cage (integrated lasers + photodetectors).
 
 ---
 
-## 3. Lista de Materiales (BOM) Estimada (Prototipo Accesible)
+## 2. OpenCL and OpenVINO support without monopolies
 
-| Componente | Especificación recomendada (Accesible) | Rol en el Transductor | Costo estimado (USD) |
+### OpenCL 3.0 (GPU and General Compute)
+- Compiler: PoCL (Portable Computing Language) or Rusticl (from Mesa 3D), open source.
+- Flow: OpenCL C/C++ → LLVM → SPIR-V → custom OPGPU backend (binary commands to the FPGA).
+
+### OpenVINO (NPU and TPU)
+- OpenVINO (Apache 2.0): third-party hardware plugin via the OpenVINO Extensibility API / Plugin Interface.
+- OPGPU plugin: intercepts heavy layers (convolutions, MatMul), quantizes to INT8/INT4, and sends them over fiber to the interferometric membranes; light layers (ReLU/Softmax) stay in the FPGA or CPU.
+
+---
+
+## 3. Estimated Bill of Materials (BOM) (Accessible Prototype)
+
+| Component | Recommended specification (Accessible) | Role in the Transducer | Estimated cost (USD) |
 |---|---|---|---|
-| Chip Principal (FPGA) | AMD Xilinx Kintex UltraScale+ o Intel Agilex / Stratix (o Lattice Avant para gama baja) | Control PCIe, motor OMCC, DSPs y calibración | $150 – $350 |
-| Memoria Caché Local | 2x Chips DDR4 (4 GB – 8 GB total) | Buffer rápido para modo RAM / GPU | $20 – $35 |
-| Puertos Ópticos | 2x Jaulas QSFP28 (200 Gbps agregados) | Interfaz mecánica/eléctrica hacia fibra | $10 – $15 |
-| Transceptores Ópticos | 2x Módulos QSFP28 100G CWDM4 / LR4 (1310–1550 nm) | Conversión E/O y O/E | $60 – $120 (el par) |
-| PCB y Alimentación | PCB de 10–12 capas, impedancia controlada + VRM | Tarjeta PCIe estándar | $40 – $70 |
-| **Total BOM (Producción lote)** | — | **Tarjeta completa lista para conectar fibra** | **~$280 – $590 USD** |
+| Main Chip (FPGA) | AMD Xilinx Kintex UltraScale+ or Intel Agilex / Stratix (or Lattice Avant for low end) | PCIe control, OMCC engine, DSPs, and calibration | $150 – $350 |
+| Local Cache Memory | 2x DDR4 chips (4 GB – 8 GB total) | Fast buffer for RAM / GPU mode | $20 – $35 |
+| Optical Ports | 2x QSFP28 cages (200 Gbps aggregate) | Mechanical/electrical interface to fiber | $10 – $15 |
+| Optical Transceivers | 2x QSFP28 100G CWDM4 / LR4 modules (1310–1550 nm) | E/O and O/E conversion | $60 – $120 (the pair) |
+| PCB and Power | 10–12 layer PCB, controlled impedance + VRM | Standard PCIe card | $40 – $70 |
+| **Total BOM (Batch production)** | — | **Complete card ready to connect fiber** | **~$280 – $590 USD** |
 
-> **Nota:** Rango $400–$600 originalmente proyectado; ahora construible 100% con piezas comerciales accesibles.
-
----
-
-## 4. Diagnóstico de Fabricación y Uso
-
-- **No se fabrica un ASIC desde cero:** el costo de un chip ASIC suele ser millones; la FPGA reduce a pocos cientos.
-- **Replanetarabilidad:** la misma tarjeta actúa como RAM, GPU, TPU o NPU según lo que pida el software.
-- **Transceptor comercial:** Jaulas QSFP28/QSFP-DD están diseñadas para redes de internet; reutilizarlas para tensores analógicos/cuantizados es parte del diseño (ver sección 4.1).
+> **Note:** Range originally projected at $400–$600; now buildable 100% with accessible commercial parts.
 
 ---
 
-## 5. Blindaje en la documentación defensiva (Prior Art)
+## 4. Manufacturing and Use Diagnostics
 
-1. **Jaulas estándar QSFP28/QSFP-DD desacopladas de su protocolo Ethernet original:** usar transceptores ópticos de telecomunicaciones para transmitir tensores matemáticos analógicos/cuantizados y direcciones de memoria CXL directamente hacia un procesador pasivo de láminas poliméricas.
-2. **Virtualización multifunción PCIe (SR-IOV + CXL):** partición dinámica del ancho de banda óptico para que el sistema operativo vea simultáneamente un dispositivo de memoria (RAM), un dispositivo OpenCL (GPU) y un dispositivo OpenVINO (NPU/TPU).
-3. **Puente de software libre (SPIR-V → OMCC y plugin OpenVINO):** arquitectura del compilador abierto que traduce grafos de redes neuronales en secuencias de modulación óptica.
+- **No ASIC is fabricated from scratch:** the cost of an ASIC chip is usually millions; the FPGA reduces it to a few hundred.
+- **Replanetary capability:** the same card acts as RAM, GPU, TPU, or NPU according to what the software requests.
+- **Commercial transceiver:** QSFP28/QSFP-DD cages are designed for internet networks; repurposing them for analog/quantized tensors is part of the design (see section 4.1).
 
 ---
 
-## 6. Datos de sistema
-- Transceptor: PCIe 5.0 x8/x16, 800 Gbps agregados (ver `ARQUITECTURA_DISAGGREGATED.md`).
-- Módulo remoto: máquinas OEM Brush (H1) + Láminas Continuas Plegadas; banda C-band 1530–1565 nm.
-- Software: OpenCL 3.0 base; OpenVINO como complemento para IA.
+## 5. Shielding in the defensive documentation (Prior Art)
 
-## 4. Esquem\u00e1tico de Bloques del Transductor (OPGPU-TX-v1)
+1. **Standard QSFP28/QSFP-DD cages decoupled from their original Ethernet protocol:** use telecommunications optical transceivers to transmit analog/quantized mathematical tensors and CXL memory addresses directly to a passive polymer-sheet processor.
+2. **Multi-function PCIe virtualization (SR-IOV + CXL):** dynamic partitioning of optical bandwidth so the operating system simultaneously sees a memory device (RAM), an OpenCL device (GPU), and an OpenVINO device (NPU/TPU).
+3. **Free-software bridge (SPIR-V → OMCC and OpenVINO plugin):** open compiler architecture that translates neural network graphs into optical modulation sequences.
+
+---
+
+## 6. System data
+- Transceiver: PCIe 5.0 x8/x16, 800 Gbps aggregate (see `ARQUITECTURA_DISAGGREGATED.md`).
+- Remote module: OEM Brush machines (H1) + Continuous Folded Sheets; C-band 1530–1565 nm.
+- Software: OpenCL 3.0 base; OpenVINO as an AI complement.
+
+## 4. Transducer Block Diagram (OPGPU-TX-v1)
 
 ```text
 ====================================================================================================
-                                    HOST PC / SERVIDOR (CPU + RAM)
+                                    HOST PC / SERVER (CPU + RAM)
 ====================================================================================================
                                                  \u25b2
-                                                 \u2502  Bus PCIe 4.0 x16 / 5.0 x8 (CXL + SR-IOV)
+                                                 \u2502  PCIe 4.0 x16 / 5.0 x8 bus (CXL + SR-IOV)
                                                  \u25bc
 +--------------------------------------------------------------------------------------------------+
-|  TARJETA TRANSDUCTORA ELECTRO-\u00d3PTICA (OPGPU-TX-v1)                                               |
+|  ELECTRO-OPTICAL TRANSDUCER CARD (OPGPU-TX-v1)                                               |
 |                                                                                                  |
 |  +--------------------------------------------------------------------------------------------+  |
-|  | BLOQUE A: VIRTUALIZACI\u00d3N Y MEMORIA LOCAL                                                   |  |
-|  |  [ Controlador PCIe / CXL ] \u2500\u2500\u25b2\u2500\u2500\u2500\u2500\u2500\u2500\u25b6 Funci\u00f3n 0: RAM Extendida (CXL.mem)                      |  |
-|  |                               \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25b6 Funci\u00f3n 1: GPU OpenCL 3.0 (SPIR-V -> OMCC)              |  |
-|  |                               \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25b6 Funci\u00f3n 2: NPU/TPU OpenVINO (Plugin Extensibility)      |  |
+|  | BLOCK A: VIRTUALIZATION AND LOCAL MEMORY                                                   |  |
+|  |  [ PCIe / CXL Controller ] \u2500\u2500\u25b2\u2500\u2500\u2500\u2500\u2500\u2500\u25b6 Function 0: Extended RAM (CXL.mem)                      |  |
+|  |                               \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25b6 Function 1: OpenCL 3.0 GPU (SPIR-V -> OMCC)              |  |
+|  |                               \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25b6 Function 2: OpenVINO NPU/TPU (Plugin Extensibility)      |  |
 |  |                                        \u2502                                                   |  |
-|  |  [ Cach\u00e9 Local DDR4 (4-8 GB) ] \u25c4\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25b6 [ Motor DMA & \u00c1rbitro de Colas ]               |  |
+|  |  [ Local DDR4 Cache (4-8 GB) ] \u25c4\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25b6 [ DMA Engine & Queue Arbiter ]               |  |
 |  +--------------------------------------------------------------------------------------------+  |
 |                                                 \u2502                                                |
-|                                                 \u25bc (Bus Interno AXI-Stream)                       |
+|                                                 \u25bc (Internal AXI-Stream Bus)                       |  |
 |  +--------------------------------------------------------------------------------------------+  |
-|  | BLOQUE B: PROCESAMIENTO DE SE\u00d1AL \u00d3PTICA (FPGA)                                             |  |
-|  |  [ Secuenciador OMCC ] \u2500\u2500\u25b6 [ Codificador Bit-Slicing WDM ] \u2500\u2500\u25b6 [ SerDes 25G/50G PAM-4 ]    |  |
+|  | BLOCK B: OPTICAL SIGNAL PROCESSING (FPGA)                                                  |  |
+|  |  [ OMCC Sequencer ] \u2500\u2500\u25b6 [ WDM Bit-Slicing Encoder ] \u2500\u2500\u25b6 [ 25G/50G PAM-4 SerDes ]    |  |
 |  |         \u25b2                                                                                    \u2502            |  |
-|  |         \u2502 (Lazo de Calibraci\u00f3n PID y Autodiagn\u00f3stico)                                             |  |
-|  |  [ Decodificador & Correcci\u00f3n de Error ] \u25c4\u2500\u2500 [ Comparador Anal\u00f3gico/ADC ] \u25c4\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25b6 \u2502  |  |
-|  +----------------------------------------------------------------------------------------\u2500\u2500\u2500\u2500\u25b6          |
+|  |         \u2502 (PID Calibration Loop and Self-Test)                                             |  |
+|  |  [ Decoder & Error Correction ] \u25c4\u2500\u2500 [ Analog Comparator/ADC ] \u25c4\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u25b6 \u2502  |  |
+|  +----------------------------------------------------------------------------------------\u2500\u2500\u2500\u2500\u25b6          |  |
 |                                                                                                  |
-|                                    (Carriles de Alta Velocidad - PAM-4)                          |
+|                                    (High-Speed Lanes - PAM-4)                                    |
 |  +--------------------------------------------------------------------------------------------+  |
-|  | BLOQUE C: FRONT-END \u00d3PTICO MODULAR (Jaulas Est\u00e1ndar)                                       |  |
+|  | BLOCK C: MODULAR OPTICAL FRONT-END (Standard Cages)                                        |  |
 |  |                                                                                            |  |
-|  |   [ Puerto QSFP28 #1 ] (TX1 / RX1)                  [ Puerto QSFP28 #2 ] (TX2 / RX2)       |  |
+|  |   [ QSFP28 Port #1 ] (TX1 / RX1)                  [ QSFP28 Port #2 ] (TX2 / RX2)           |  |
 |  +--------------------------------------------------------------------------------------------+  |
 |                                                                                                  |
-|  BLOQUE D: MATRIZ DE CONMUTACI\u00d3N \u00d3PTICA INTERNA (Cross-Connect & Loopback)                     |
+|  BLOCK D: INTERNAL OPTICAL SWITCH MATRIX (Cross-Connect & Loopback)                             |
 |                                                                                                  |
-|     \u25b6\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510 (Atenuaci\u00f3n Muestra Interna x10%)                                            |
+|     \u25b6\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510 (Internal Sample Attenuation x10%)                                            |
 |     \u2502           \u25bc                                                                            |
-|     \u2502 \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510                                                    |
-|     \u2502 \u2502  CONMUTADOR \u00d3PTICO 2x2 (Modo Normal vs Modo Prueba)     \u2502                                               |
+|     \u2502 \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510                                                    |
+|     \u2502 \u2502  2x2 OPTICAL SWITCH (Normal Mode vs Test Mode)          \u2502                                               |
 |     \u2502 \u2502  \u2502                                                         \u2502                                               |
-|     \u2502 \u2502  \u2502  * ESTADO NORMAL (M\u00f3dulo Externo Detectado):       \u2502                                               |
-|     \u2502 \u2502  \u2502    TX1 \u2500\u2500\u2500\u2500\u25b6 Puerto Externo A | Puerto Externo B \u2500\u2500\u2500\u2500\u25b6 RX1    \u2502                                               |
-|     \u2502 \u2502  \u2502    TX2 \u2500\u2500\u2500\u2500\u25b6 Puerto Externo C | Puerto Externo D \u2500\u2500\u2500\u2500\u25b6 RX2    \u2502                                               |
+|     \u2502 \u2502  \u2502  * NORMAL STATE (External Module Detected):            \u2502                                               |
+|     \u2502 \u2502  \u2502    TX1 \u2500\u2500\u2500\u2500\u25b6 External Port A | External Port B \u2500\u2500\u2500\u2500\u25b6 RX1    \u2502                                               |
+|     \u2502 \u2502  \u2502    TX2 \u2500\u2500\u2500\u2500\u25b6 External Port C | External Port D \u2500\u2500\u2500\u2500\u25b6 RX2    \u2502                                               |
 |     \u2502 \u2502  \u2502                                                         \u2502                                               |
-|     \u2502 \u2502  \u2502  * ESTADO PRUEBA (Sin M\u00f3dulo / Autodiagn\u00f3stico):       \u2502                                               |
-|     \u2502 \u2502  \u2502    TX1 \u2550\u2550(Bucle Cruzado Interno + Atenuador)\u2550\u2550\u25b6 RX2     \u2502                                               |
-|     \u2502 \u2502  \u2502    TX2 \u2550\u2550(Bucle Cruzado Interno + Atenuador)\u2550\u2550\u25b6 RX1     \u2502                                               |
-|     \u2502 \u2502  \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518                                               |
-|     \u2502 \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518  |
-|     \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518  |
+|     \u2502 \u2502  \u2502  * TEST STATE (No Module / Self-Test):                 \u2502                                               |
+|     \u2502 \u2502  \u2502    TX1 \u2550\u2550(Internal Cross-Loopback + Attenuator)\u2550\u2550\u25b6 RX2     \u2502                                               |
+|     \u2502 \u2502  \u2502    TX2 \u2550\u2550(Internal Cross-Loopback + Attenuator)\u2550\u2550\u25b6 RX1     \u2502                                               |
+|     \u2502 \u2502  \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518                                               |
+|     \u2502 \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518  |
+|     \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518  |
 |                                                                                                  |
-|            (Fibra SMF-28 hacia/desde OEM Brush - Nivel 3, acorde\u00f3n de l\u00e1minas plegadas)      |
+|            (SMF-28 fiber to/from OEM Brush - Level 3, accordion of folded sheets)              |
 +--------------------------------------------------------------------------------------------------+
 ```
 
 
-## 5. Funcionamiento del Modo de Prueba por Interconexión Cruzada Interna (Cross-Loopback)
+## 5. How the Internal Cross-Loopback Test Mode Works
 
-Esta característica convierte a la tarjeta en una herramienta de desarrollo autónoma y facilita el control de calidad en fábrica o laboratorio sin necesitar el tanque de líquido:
+This feature turns the card into a standalone development tool and facilitates quality control in the factory or lab without needing the liquid tank:
 
-**A. Detección Automática de Presencia (Optical Link Sense):**
-1. Al encender, el Secuenciador OMCC envía un pulso piloto de baja potencia por TX1 y TX2.
-2. Si el tanque externo (Nivel 3) está conectado, la luz viaja por fibra externa, atraviesa las láminas poliméricas y regresa por RX1/RX2. La FPGA detecta la firma de retorno y activa el Modo de Operación Normal.
-3. Si los puertos externos están desconectados (o no hay retorno en 5 ms), la FPGA activa automáticamente el Modo de Prueba por Interconexión Cruzada.
+**A. Automatic Presence Detection (Optical Link Sense):**
+1. At power-up, the OMCC Sequencer sends a low-power pilot pulse on TX1 and TX2.
+2. If the external tank (Level 3) is connected, light travels over external fiber, passes through the polymer sheets, and returns on RX1/RX2. The FPGA detects the return signature and activates Normal Operating Mode.
+3. If the external ports are disconnected (or there is no return within 5 ms), the FPGA automatically activates Cross-Loopback Test Mode.
 
-**B. Cómo se realiza el Bucle Cruzado Interno (dos opciones económicas):**
-- **Opción 1 — Cable Puente Pasivo (Loopback Plug):** Conector plástico que se enchufa en los puertos frontales, cruzando físicamente TX1 → RX2 y TX2 → RX1, con un tramo de fibra enrollada con atenuación fija ($5 USD).
-- **Opción 2 — Conmutador Óptico Interno 2x2 (On-Board):** Interruptor óptico MEMS o sólido (de dominio público) entre salidas QSFP28 y panel trasero; cruza TX1 → RX2 y TX2 → RX1 con atenuación integrada fija de 12–15 dB.
+**B. How the Internal Cross-Loopback is done (two low-cost options):**
+- **Option 1 — Passive Loopback Plug:** plastic connector that plugs into the front ports, physically crossing TX1 → RX2 and TX2 → RX1, with a coiled fiber section with fixed attenuation ($5 USD).
+- **Option 2 — Internal 2x2 Optical Switch (On-Board):** MEMS or solid-state optical switch (public domain) between QSFP28 outputs and rear panel; crosses TX1 → RX2 and TX2 → RX1 with fixed integrated attenuation of 12–15 dB.
 
-**C. ¿Qué permite validar este Modo de Prueba?**
-1. **Integridad de láseres y fotodetectores (BER Test):** BER a 50/100 Gbps para verificar transceptores QSFP28 y canales ópticos-eléctricos de la PCB.
-2. **Calibración del Lazo PID y Bit-Slicing:** Ajustar niveles de potencia de los láseres WDM antes de conectar módulos de láminas; guardar perfiles de calibración.
-3. **Emulación de Hardware (HIL):** Ejecutar OpenCL/OpenVINO con datos reales al dominio óptico, sin núcleo fotónico aún.
+**C. What does this Test Mode allow validating?**
+1. **Laser and photodetector integrity (BER Test):** BER at 50/100 Gbps to verify QSFP28 transceivers and the PCB's optical-electrical channels.
+2. **PID Loop and Bit-Slicing Calibration:** adjust WDM laser power levels before connecting sheet modules; save calibration profiles.
+3. **Hardware Emulation (HIL):** run OpenCL/OpenVINO with real data going to the optical domain, without a photonic core yet.
 
-## 6. Blindaje Defensivo de esta Arquitectura (Prior Art)
+## 6. Defensive Shielding of this Architecture (Prior Art)
 
-1. **Topología de Conmutación Cruzada (Cross-Loopback) con Atenuación Simulada:** Bucle óptico cruzado interno (TX_A → RX_B) con atenuación calibrada para emular la pérdida de inserción de un coprocesador fotónico pasivo remoto durante pruebas sin carga.
-2. **Desacoplamiento de Protocolo en Transceptores QSFP:** Transceptores ópticos estándar de telecomunicaciones operando fuera de la capa MAC Ethernet, inyectando tramas analógicas/multinivel (PAM-4) generadas por OMCC.
-3. **Multiplexación de Roles PCIe (CXL + OpenCL + OpenVINO):** Exposición simultánea de un mismo enlace óptico como memoria direccionable (RAM/CXL) y acelerador vectorial/matricial (GPU/NPU) mediante arbitraje dinámico de colas en FPGA.
+1. **Cross-Loopback Switching Topology with Simulated Attenuation:** internal cross-loopback optical loop (TX_A → RX_B) with calibrated attenuation to emulate the insertion loss of a remote passive photonic coprocessor during tests without load.
+2. **Protocol Decoupling in QSFP Transceivers:** standard telecommunications optical transceivers operating outside the Ethernet MAC layer, injecting analog/multilevel frames (PAM-4) generated by OMCC.
+3. **PCIe Role Multiplexing (CXL + OpenCL + OpenVINO):** simultaneous exposure of the same optical link as addressable memory (RAM/CXL) and a vector/matrix accelerator (GPU/NPU) via dynamic queue arbitration in the FPGA.

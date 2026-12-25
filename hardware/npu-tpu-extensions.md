@@ -1,82 +1,82 @@
-# Extensiones NPU y TPU — OPGPU v0.8 (concepto)
+# NPU and TPU extensions — OPGPU v0.8 (concept)
 
-> Este documento extiende la arquitectura OPGPU para operar como **NPU** (inferencia/redes neuronales) y **TPU-like** (aceleración tensorial/sistólica en dominio óptico), reutilizando el mismo plano fotónico, jerarquía de memoria óptica y interfaz PCIe/OpenCL.  
-> **Dominio público (objetivo declarado):** uso libre para todo el mundo; publicado como **arte previo/divulgación defensiva** (ver `../PUBLIC_DOMAIN_DEDICATION.md`; sin garantía absoluta).
+> This document extends the OPGPU architecture to operate as an **NPU** (inference/neural networks) and **TPU-like** (tensor/systolic acceleration in the optical domain), reusing the same photonic plane, optical memory hierarchy, and PCIe/OpenCL interface.  
+> **Public domain (stated goal):** free use for everyone; published as **prior art/defensive disclosure** (see `../PUBLIC_DOMAIN_DEDICATION.md`; no absolute guarantee).
 
-## 1. Visión común: modos de configuración
+## 1. Common view: configuration modes
 
-| Modo | Objetivo principal | Mapeo dominante | Materiales clave |
+| Mode | Main goal | Dominant mapping | Key materials |
 |---|---|---|---|
-| **GPU (general)** | Álgebra lineal general, kernels paralelos | MVM/crossbar reconfigurable por work-group | Sb₂S₃ (pesos), VO₂ (control), Espiropirano (rutas) |
-| **NPU (inferencia)** | Capas NN: conv/dense, activaciones, normalización, pooling, atención (bloques) | Tiles especializados con pesos estacionarios y tuberías de activación | Sb₂S₃ (pesos persistentes), VO₂ (umbral/activación, gating), Azobenceno (calibración) |
-| **TPU-like (tensor)** | GEMM/matmul de alto rendimiento, acumulación en bloques | Arreglo sistólico/weight-stationary óptico o MVM por bloques con acumulación en M2 | Sb₂S₃ (matrices), VO₂ (buffers/latches de parciales), M3 (alineación temporal) |
+| **GPU (general)** | General linear algebra, parallel kernels | MVM/crossbar reconfigurable per work-group | Sb₂S₃ (weights), VO₂ (control), spiropyran (paths) |
+| **NPU (inference)** | NN layers: conv/dense, activations, normalization, pooling, attention (blocks) | Specialized tiles with stationary weights and activation pipelines | Sb₂S₃ (persistent weights), VO₂ (threshold/activation, gating), azobenzene (calibration) |
+| **TPU-like (tensor)** | High-performance GEMM/matmul, block accumulation | Optical systolic/weight-stationary array or block MVM with accumulation in M2 | Sb₂S₃ (matrices), VO₂ (partial buffers/latches), M3 (time alignment) |
 
-La selección de modo es una **configuración de microprograma** (M0) y de particionado de tensores, no un cambio físico del chip.
+Mode selection is a **microprogram configuration** (M0) and tensor partitioning, not a physical change of the chip.
 
-## 2. NPU: aceleración de inferencia neuronal
+## 2. NPU: neural network inference acceleration
 
-### 2.1 Bloques funcionales
-- **Tiles de capas densas/conv:** núcleos MVM con pesos en M1 (Sb₂S₃). Las convoluciones se mapean como GEMM (im2col óptico/digital en borde) o mediante desplazamiento/retardo óptico (M3) para reutilización espacial.
-- **Unidad de activación no lineal:** 
-  - *Óptica:* respuesta de transmisión dependiente de intensidad y conmutación por umbral mediante **VO₂** (transición aislante↔metal) configurada en regiones de operación casi-saturada; aproxima ReLU/step y funciones sigmoideas por tramos.
-  - *Híbrida de borde:* para activaciones de alta precisión o no soportadas, conversión O/E → LUT/ALU en el borde → E/O (ruta de fallback declarada por el compilador).
-- **Cuantización y formatos:** pesos/activaciones en INT8/INT4/FP16 (o escalas analógicas discretizadas por niveles multinivel de Sb₂S₃, $N_m$). Parámetros de escala/zero-point almacenados en M1 o registros de borde.
-- **Pooling y normalización:** pooling por conmutación/selección (VO₂/Espiropirano) y reducción óptica; normalización típicamente en borde por requerir estadísticas globales, con soporte de acumuladores en M2.
-- **Fusión de operadores:** el compilador fusiona secuencias (p. ej. GEMM + bias + activación) en un único microprograma para minimizar conversiones O/E y accesos.
+### 2.1 Functional blocks
+- **Dense/conv layer tiles:** MVM cores with weights in M1 (Sb₂S₃). Convolutions map as GEMM (optical/digital im2col at the edge) or by optical shift/delay (M3) for spatial reuse.
+- **Nonlinear activation unit:** 
+  - *Optical:* intensity-dependent transmission response and threshold switching via **VO₂** (insulator↔metal transition) configured in near-saturated operating regions; approximates ReLU/step and sigmoid functions piecewise.
+  - *Edge hybrid:* for high-precision or unsupported activations, O/E conversion → LUT/ALU at the edge → E/O (fallback path declared by the compiler).
+- **Quantization and formats:** weights/activations in INT8/INT4/FP16 (or analog scales discretized by Sb₂S₃ multilevel stages, $N_m$). Scale/zero-point parameters stored in M1 or edge registers.
+- **Pooling and normalization:** pooling by switching/selection (VO₂/spiropyran) and optical reduction; normalization typically at the edge because it needs global statistics, with accumulator support in M2.
+- **Operator fusion:** the compiler fuses sequences (e.g. GEMM + bias + activation) into a single microprogram to minimize O/E conversions and accesses.
 
-### 2.2 Flujo de inferencia
-1. Carga única (o infrecuente) de pesos a M1 (no volátil).
-2. Streaming de activaciones de entrada por $\lambda_s$ (posible WDM para lotes/canales).
-3. Ejecución por capas en pipeline a través de tiles, con parciales en M2/M3.
-4. Salida final O/E al host o a buffer de siguiente etapa.
+### 2.2 Inference flow
+1. Single (or infrequent) weight load to M1 (non-volatile).
+2. Streaming of input activations via $\lambda_s$ (possible WDM for batches/channels).
+3. Layer-by-layer execution pipelined through tiles, with partials in M2/M3.
+4. Final O/E output to the host or to the next-stage buffer.
 
-### 2.3 Métricas objetivo (conceptuales)
-- Alta eficiencia energética (pJ/MAC) al mantener pesos estacionarios en Sb₂S₃ y minimizar tráfico electrónico.
-- Latencia determinista por pipeline óptico; throughput escalable por replicación de tiles y WDM.
+### 2.3 Target metrics (conceptual)
+- High energy efficiency (pJ/MAC) by keeping weights stationary in Sb₂S₃ and minimizing electronic traffic.
+- Deterministic latency per optical pipeline; throughput scalable by tile replication and WDM.
 
-## 3. TPU-like: aceleración tensorial sistólica óptica
+## 3. TPU-like: optical systolic tensor acceleration
 
-### 3.1 Organización
-- **Arreglo sistólico óptico:** matriz de celdas MAC donde los datos fluyen temporalmente sincronizados (M3/retardos + Azobenceno para alineación) entre celdas adyacentes, análogo a un systolic array pero con propagación de ondas ópticas.
-- **Weight-stationary:** una matriz (o bloque) de pesos reside fija en M1 (Sb₂S₃) mientras flujos de activaciones atraviesan el arreglo; adecuada para GEMM recurrentes con pesos constantes.
-- **Output-stationary (alternativa):** los acumuladores parciales permanecen en M2 (VO₂) mientras pesos/activaciones se inyectan secuencialmente.
-- **Tiling:** matrices grandes se descomponen en bloques; el CP orquesta doble buffering óptico/electrónico en borde para solapar carga y cómputo.
+### 3.1 Organization
+- **Optical systolic array:** matrix of MAC cells where data flows time-synchronized (M3/delays + azobenzene for alignment) between adjacent cells, analogous to a systolic array but with optical wave propagation.
+- **Weight-stationary:** a matrix (or block) of weights stays fixed in M1 (Sb₂S₃) while activation streams pass through the array; suitable for recurring GEMM with constant weights.
+- **Output-stationary (alternative):** partial accumulators remain in M2 (VO₂) while weights/activations are injected sequentially.
+- **Tiling:** large matrices are split into blocks; the CP orchestrates optical/electronic double buffering at the edge to overlap loading and compute.
 
-### 3.2 Operaciones soportadas
-- **GEMM / batched matmul:** núcleo primario ($C = A\times B$).
-- **Convoluciones:** como GEMM o por mapeo espacial directo en tiles.
-- **Atención (bloques):** $QK^T$ y $AV$ como secuencias de matmul con manejo de softmax en borde (o aproximación), sujeto a precisión.
-- **Acumulación:** suma óptica por acoplamiento/interferencia y acumulación temporal en M2; reducción final O/E.
+### 3.2 Supported operations
+- **GEMM / batched matmul:** primary core ($C = A\times B$).
+- **Convolutions:** as GEMM or by direct spatial mapping in tiles.
+- **Attention (blocks):** $QK^T$ and $AV$ as matmul sequences with softmax handling at the edge (or approximation), subject to precision.
+- **Accumulation:** optical sum by coupling/interference and temporal accumulation in M2; final O/E reduction.
 
-### 3.3 Control de precisión y acumulación
-- Calibración por tile (Azobenceno) para igualar ganancias.
-- Acumulación parcial digital opcional en borde para mitigar ruido en sumas largas (modo mixto).
-- Representación por bloques con reescalado (análoga a técnicas de cuantización por bloque).
+### 3.3 Precision and accumulation control
+- Per-tile calibration (azobenzene) to equalize gains.
+- Optional digital partial accumulation at the edge to mitigate noise in long sums (mixed mode).
+- Block representation with rescaling (analogous to block quantization techniques).
 
-## 4. Integración con OpenCL y con el host
+## 4. Integration with OpenCL and the host
 
-- **Dispositivo unificado:** GPU/NPU/TPU se exponen como el mismo dispositivo OpenCL con **perfiles/capacidades** (kernels tensoriales, formatos soportados, tamaño de tile, precisión efectiva).
-- **Colas:** colas de cómputo (kernels) y colas de transferencia (DMA) independientes, sincronizadas por eventos/barreras.
-- **Subdispositivos:** particionado en tiles para ejecución concurrente de múltiples inferencias o kernels.
-- **Runtime:** selecciona modo (NPU/TPU) según el grafo de operadores; reporta particiones que requieren fallback a host/borde.
+- **Unified device:** GPU/NPU/TPU are exposed as the same OpenCL device with **profiles/capabilities** (tensor kernels, supported formats, tile size, effective precision).
+- **Queues:** independent compute (kernel) and transfer (DMA) queues, synchronized by events/barriers.
+- **Sub-devices:** partitioning into tiles for concurrent execution of multiple inferences or kernels.
+- **Runtime:** selects the mode (NPU/TPU) from the operator graph; reports partitions that need fallback to host/edge.
 
-## 5. Esquemático lógico de un tile NPU/TPU
+## 5. Logic schematic of an NPU/TPU tile
 
 ```text
-                  (control M0: rutas/máscaras, Espiropirano)
+                  (M0 control: paths/masks, spiropyran)
                                    |
-        λs (activaciones/entradas) v
-  [Inyección + WDM] -> [Buffers M3/Azobenceno (alineación)] -> [Malla/Array MAC]
+        λs (activations/inputs) v
+  [Injection + WDM] -> [M3/azobenzene buffers (alignment)] -> [MAC mesh/array]
                                                                 |  ^  |
-                                                     pesos M1   |  | parciales M2
+                                                     M1 weights |  | M2 partials
                                                      (Sb2S3)    |  (VO2)
                                                                 |  |
-                                                     [Unidad no lineal VO2]
+                                                     [VO2 nonlinear unit]
                                                                 |
-                                                         [Salida / O-E]
+                                                         [Output / O-E]
 ```
 
-## 6. Consideraciones de diseño
-- **Reutilización de pesos:** crítica en NPU/TPU; favorece Sb₂S₃ no volátil para minimizar reprogramaciones (costo energético/temporal alto a 300 °C o pulsos 650 nm).
-- **Gestión térmica:** operación sostenida de VO₂ (68 °C) y escrituras ocasionales de Sb₂S₃ requieren aislamiento y planificación de pulsos.
-- **Verificación:** comparar salidas contra referencia digital (tolerancias por cuantización/ruido analógico) en el simulador y en pruebas de bring-up.
+## 6. Design considerations
+- **Weight reuse:** critical in NPU/TPU; favors non-volatile Sb₂S₃ to minimize reprogramming (high energy/time cost at 300 °C or 650 nm pulses).
+- **Thermal management:** sustained VO₂ operation (68 °C) and occasional Sb₂S₃ writes require isolation and pulse planning.
+- **Verification:** compare outputs against a digital reference (tolerances for quantization/analog noise) in the simulator and in bring-up tests.

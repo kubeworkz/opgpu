@@ -1,60 +1,60 @@
-# Compatibilidad OpenCL — OPGPU v0.8 (concepto)
+# OpenCL compatibility — OPGPU v0.8 (concept)
 
-> Objetivo: permitir que los núcleos/celdas ópticas y el puerto PCIe/transductor se expongan a un host como un dispositivo acelerador compatible con el modelo de ejecución y memoria de **OpenCL** (uso nominativo; la conformidad requiere pasar los CTS y cumplir la especificación). Este documento define el mapeo arquitectónico y el contrato de hardware/software.  
-> **Dominio público (objetivo declarado):** uso libre para todo el mundo; publicado como **arte previo/divulgación defensiva** (ver `../PUBLIC_DOMAIN_DEDICATION.md`; sin garantía absoluta).  
-> **Actualización v0.8:** ver [`pcie-bridge-opencl-openvino.md`](pcie-bridge-opencl-openvino.md) para el diseño electrónico de borde (PCIe EP/DMA/BAR/CSRs, cadena E/O-O/E, potencia/SI-PI/térmica), stack de software (KMD/ICD/compilador) y **camino de compatibilidad con OpenVINO** (plugin nativo, vía backend OpenCL, heterogéneo/fallback). Ver [`current-strategies-schematics-and-instructions.md`](current-strategies-schematics-and-instructions.md) para módulos/candidatos intercambiables.
+> Goal: let the optical cores/cells and the PCIe/transducer port be exposed to a host as an accelerator device compatible with the **OpenCL** execution and memory model (nominative use; conformance requires passing the CTS and meeting the specification). This document defines the architectural mapping and the hardware/software contract.  
+> **Public domain (stated goal):** free use for everyone; published as **prior art/defensive disclosure** (see `../PUBLIC_DOMAIN_DEDICATION.md`; no absolute guarantee).  
+> **v0.8 update:** see [`pcie-bridge-opencl-openvino.md`](pcie-bridge-opencl-openvino.md) for the edge electronics design (PCIe EP/DMA/BAR/CSRs, E/O-O/E chain, power/SI-PI/thermal), software stack (KMD/ICD/compiler), and **OpenVINO compatibility path** (native plugin, via OpenCL backend, heterogeneous/fallback). See [`current-strategies-schematics-and-instructions.md`](current-strategies-schematics-and-instructions.md) for interchangeable modules/candidates.
 
-## 1. Modelo de plataforma OpenCL mapeado al hardware
+## 1. OpenCL platform model mapped to hardware
 
-| Concepto OpenCL | Mapeo en OPGPU |
+| OpenCL concept | Mapping in OPGPU |
 |---|---|
-| **Platform / Device** | Tarjeta PCIe con puente E/O y plano fotónico. Se expone como un único dispositivo de tipo acelerador (con capacidades de cómputo y memoria óptica). |
-| **Compute Unit (CU)** | Bloque de cómputo óptico (tile): submalla MVM/crossbar + bancos de memoria óptica locales + red de enrutamiento asociada. Un dispositivo integra $N_{CU}$ tiles direccionables. |
-| **Processing Element (PE)** | Celda/vóxel óptico activo dentro de un tile (elemento de peso Sb₂S₃, compuerta/latch VO₂, o celda de cómputo en la malla). Un work-item se ejecuta sobre uno o un grupo de PEs según el kernel. |
-| **Work-item / Work-group** | Un work-item corresponde a una operación elemental (p. ej. un MAC o una activación) asignada a PEs; un work-group se asigna a uno o más CUs con acceso compartido a memoria local óptica (M2/M3). |
-| **Command Queue** | Cola de comandos en memoria del host/borde, consumida por el Command Processor (CP) del borde vía DMA/doorbell; los comandos se traducen a secuencias de pulsos/configuración óptica. |
-| **Kernel** | Programa compilado a un **microprograma óptico**: (a) configuración de rutas/máscaras (M0, Espiropirano), (b) mapa de pesos (M1, Sb₂S₃), (c) secuencia temporal de inyección, conmutación y lectura. |
-| **Event** | Señalización de finalización: interrupción MSI-X desde el borde cuando el fotodetector/ADC valida el resultado o cuando el CP marca completado un comando. |
+| **Platform / Device** | PCIe card with E/O bridge and photonic plane. Exposed as a single accelerator-type device (with optical compute and memory capabilities). |
+| **Compute Unit (CU)** | Optical compute block (tile): MVM/crossbar submesh + local optical memory banks + associated routing network. A device integrates $N_{CU}$ addressable tiles. |
+| **Processing Element (PE)** | Active optical cell/voxel inside a tile (Sb₂S₃ weight element, VO₂ gate/latch, or compute cell in the mesh). A work-item runs on one or a group of PEs depending on the kernel. |
+| **Work-item / Work-group** | A work-item corresponds to an elementary operation (e.g. a MAC or an activation) assigned to PEs; a work-group is assigned to one or more CUs with shared access to local optical memory (M2/M3). |
+| **Command Queue** | Command queue in host/edge memory, consumed by the edge Command Processor (CP) via DMA/doorbell; commands are translated into optical pulse/configuration sequences. |
+| **Kernel** | Program compiled to an **optical microprogram**: (a) path/mask configuration (M0, spiropyran), (b) weight map (M1, Sb₂S₃), (c) temporal sequence of injection, switching, and readout. |
+| **Event** | Completion signaling: MSI-X interrupt from the edge when the photodetector/ADC validates the result or when the CP marks a command complete. |
 
-## 2. Modelo de memoria OpenCL ↔ jerarquía óptica
+## 2. OpenCL memory model ↔ optical hierarchy
 
-| Memoria OpenCL | Mapeo físico | Material/mecanismo | Características |
+| OpenCL memory | Physical mapping | Material/mechanism | Characteristics |
 |---|---|---|---|
-| **Global** | Banco de memoria óptica no volátil direccionable + buffers de staging en el borde (solo tránsito) | M1: Sb₂S₃ (pesos/constantes/ tensores persistentes), direccionado por red óptica | Gran capacidad, alta latencia relativa, accesible por todos los CUs; persistente entre kernels |
-| **Constant** | Región de M1 programada como solo-lectura durante la ejecución | Sb₂S₃ (estado fijado) | Cacheable en registros ópticos de configuración por CU |
-| **Local** | Memoria de trabajo compartida por work-group dentro de un CU/tile | M2: VO₂ (latches/buffers volátiles) + M3 (líneas de retardo/ajuste Azobenceno) | Baja latencia, sincronización por barreras ópticas/temporización |
-| **Private** | Registros/latches ópticos por PE o por lane de ejecución | VO₂ (biestables) y estado local de fase/intensidad en la celda | Ámbito de work-item, no visible externamente |
-| **Host** | Memoria sistema del host | DDR del host, accedida por DMA sobre PCIe | Transferencias explícitas (buffers) o mapeo SVM según implementación |
+| **Global** | Addressable non-volatile optical memory bank + staging buffers at the edge (transit only) | M1: Sb₂S₃ (weights/constants/persistent tensors), addressed by optical network | Large capacity, relatively high latency, accessible by all CUs; persistent between kernels |
+| **Constant** | M1 region programmed as read-only during execution | Sb₂S₃ (fixed state) | Cacheable in per-CU optical configuration registers |
+| **Local** | Working memory shared by a work-group within a CU/tile | M2: VO₂ (volatile latches/buffers) + M3 (delay/trim lines, azobenzene) | Low latency, synchronization by optical barriers/timing |
+| **Private** | Optical registers/latches per PE or per execution lane | VO₂ (bistables) and local phase/intensity state in the cell | Work-item scope, not externally visible |
+| **Host** | Host system memory | Host DDR, accessed by DMA over PCIe | Explicit transfers (buffers) or SVM mapping depending on implementation |
 
-**Coherencia:** el modelo base es de **memoria explícita** (copias host↔global, barreras local/global). La consistencia entre estado óptico y lecturas electrónicas se garantiza por puntos de commit: un resultado es visible al host solo tras conversión O/E y señalización de evento completado.
+**Coherence:** the base model is **explicit memory** (host↔global copies, local/global barriers). Consistency between optical state and electronic reads is guaranteed by commit points: a result is visible to the host only after O/E conversion and completed-event signaling.
 
-## 3. Interfaz PCIe y protocolo de comunicación
+## 3. PCIe interface and communication protocol
 
-### 3.1 Componentes del borde (electrónico mínimo)
-- **PCIe Endpoint/PHY:** enlace Gen4/5 x16 (objetivo) con soporte DMA, BARs y MSI/MSI-X.
-- **Command Processor (CP):** microcontrolador/RTL que parsea colas OpenCL (AQL/descriptor ring propio compatible) y emite microórdenes.
-- **Motor DMA:** lectura/escritura de buffers, descriptores y completion records en memoria host.
-- **Puente de transducción (E/O y O/E):** convierte descriptores de datos en flujos ópticos y resultados ópticos en palabras DMA/eventos.
-- **Micro-secuenciador óptico:** traduce microórdenes a trenes de pulsos por canal ($\lambda_s$, 650/800/365/450/520 nm), temporización y selección de rutas.
+### 3.1 Edge components (minimum electronics)
+- **PCIe Endpoint/PHY:** Gen4/5 x16 link (target) with DMA, BARs, and MSI/MSI-X support.
+- **Command Processor (CP):** microcontroller/RTL that parses OpenCL queues (AQL/compatible own descriptor ring) and issues micro-orders.
+- **DMA engine:** reads/writes buffers, descriptors, and completion records in host memory.
+- **Transduction bridge (E/O and O/E):** converts data descriptors into optical streams and optical results into DMA words/events.
+- **Optical micro-sequencer:** translates micro-orders into pulse trains per channel ($\lambda_s$, 650/800/365/450/520 nm), timing, and path selection.
 
-### 3.2 Espacios expuestos (BAR/MMIO)
-| Región | Función |
+### 3.2 Exposed spaces (BAR/MMIO)
+| Region | Function |
 |---|---|
-| **BAR0 (Control/Status)** | Registros: doorbells de cola, punteros head/tail, estado del dispositivo, identificación, capacidades, interrupciones, control de reloj/energía/térmica. |
-| **BAR1 (Memoria de ventana / aperturas)** | Ventana de acceso a memoria óptica direccionable (M0/M1/M2) mediante operaciones de lectura/escritura traducidas a transacciones ópticas (para depuración y configuración). |
-| **BAR2 (opcional, doorbells rápidos)** | Registros de envío de bajo retardo para kernels pequeños. |
+| **BAR0 (Control/Status)** | Registers: queue doorbells, head/tail pointers, device status, identification, capabilities, interrupts, clock/power/thermal control. |
+| **BAR1 (Window memory / apertures)** | Access window to addressable optical memory (M0/M1/M2) through read/write operations translated into optical transactions (for debugging and configuration). |
+| **BAR2 (optional, fast doorbells)** | Low-latency submit registers for small kernels. |
 
-### 3.3 Flujo de ejecución (Command → Óptico → Completion)
-1. **Encolado:** el runtime/driver escribe un descriptor de comando (transferencia, programación de pesos M1, lanzamiento de kernel, barrera) en la cola en memoria host y actualiza el doorbell (MMIO).
-2. **Captura:** el CP obtiene el descriptor por DMA y lo valida.
-3. **Configuración:** se programan M0 (máscaras/rutas, Espiropirano) y, si aplica, M1 (pesos/kernels, Sb₂S₃) mediante pulsos de control.
-4. **Ejecución:** los datos de entrada se inyectan como $\lambda_s$ modulada; la malla óptica realiza el cómputo; resultados parciales se retienen en M2/M3 según el microprograma.
-5. **Lectura:** fotodetectores + TIA + ADC convierten la salida; el CP escribe el resultado en el buffer host por DMA.
-6. **Señalización:** se genera un completion record y una interrupción MSI-X/evento OpenCL.
+### 3.3 Execution flow (Command → Optical → Completion)
+1. **Enqueue:** the runtime/driver writes a command descriptor (transfer, M1 weight programming, kernel launch, barrier) into the queue in host memory and updates the doorbell (MMIO).
+2. **Capture:** the CP fetches the descriptor by DMA and validates it.
+3. **Configuration:** M0 (masks/paths, spiropyran) and, if applicable, M1 (weights/kernels, Sb₂S₃) are programmed by control pulses.
+4. **Execution:** input data is injected as modulated $\lambda_s$; the optical mesh performs the compute; partial results are retained in M2/M3 per the microprogram.
+5. **Readout:** photodetectors + TIA + ADC convert the output; the CP writes the result to the host buffer by DMA.
+6. **Signaling:** a completion record and an MSI-X interrupt/OpenCL event are generated.
 
 ```text
 Host (OpenCL Runtime/Driver)
-  | 1) escribe buffer + descriptor en RAM        4) lee resultado / evento
+  | 1) writes buffer + descriptor to RAM       4) reads result / event
   v                                                ^
 [PCIe fabric] <---- DMA R/W ----> [BAR/MMIO doorbell/CSRs]
                                         |
@@ -62,32 +62,32 @@ Host (OpenCL Runtime/Driver)
                               [Command Processor + DMA]
                                         |
                                         v
-                         [Micro-secuenciador / E-O bridge]
+                         [Micro-sequencer / E-O bridge]
                            |      |       |       |
                         λs(data) 650nm  800nm  365/450/520
                            |      |       |       |
                            v      v       v       v
-                    [Plano fotónico: M0/M1/M2/M3 + núcleos MVM + enrutamiento VO2]
+                    [Photonic plane: M0/M1/M2/M3 + MVM cores + VO2 routing]
                                         |
                                     O/E readout
                                         v
                               [Completion + MSI-X]
 ```
 
-## 4. Compilación y mapeo de kernels
+## 4. Kernel compilation and mapping
 
-- **Frontend:** Clang/LLVM para OpenCL C/SPIR-V (uso de ecosistema estándar; no se reclama conformidad).
-- **Backend OPGPU (conceptual):**
-  1. **Análisis:** extrae operaciones lineales (GEMM/GEMV, convoluciones expresables como im2col+GEMM), reducciones y operaciones punto a punto.
-  2. **Particionado:** asigna tiles (CUs) y particiona tensores en bloques que caben en M1/M2.
-  3. **Colocación y ruteo:** mapea pesos a celdas Sb₂S₃ y rutas a conmutadores VO₂/máscaras Espiropirano.
-  4. **Plan de pulsos:** genera la secuencia temporal (programación, cómputo, lectura) respetando restricciones térmicas/espectrales.
-  5. **Empaquetado:** produce un binario de dispositivo con metadatos (uso de M1/M2, tamaño de work-group, latencia estimada).
-- **Restricciones del modelo:** las operaciones no lineales arbitrarias se implementan como (a) aproximaciones ópticas por umbral/VO₂ cuando sea viable, (b) LUTs en M1, o (c) fallback en el borde/host; el compilador debe declarar la partición host/dispositivo.
+- **Frontend:** Clang/LLVM for OpenCL C/SPIR-V (use of the standard ecosystem; conformance is not claimed).
+- **OPGPU backend (conceptual):**
+  1. **Analysis:** extracts linear operations (GEMM/GEMV, convolutions expressible as im2col+GEMM), reductions, and pointwise operations.
+  2. **Partitioning:** assigns tiles (CUs) and partitions tensors into blocks that fit in M1/M2.
+  3. **Placement and routing:** maps weights to Sb₂S₃ cells and paths to VO₂ switches/spiropyran masks.
+  4. **Pulse plan:** generates the temporal sequence (programming, compute, readout) respecting thermal/spectral constraints.
+  5. **Packaging:** produces a device binary with metadata (M1/M2 usage, work-group size, estimated latency).
+- **Model constraints:** arbitrary nonlinear operations are implemented as (a) optical threshold/VO₂ approximations where viable, (b) LUTs in M1, or (c) fallback at the edge/host; the compiler must declare the host/device partition.
 
-## 5. Extensiones y capacidades del dispositivo
+## 5. Device extensions and capabilities
 
-- Tipos: soporte preferente para `float16`/`bfloat16` y formatos enteros cuantizados (INT8/INT4) acordes a la precisión analógica efectiva de la celda.
-- Atomics/barreras: barreras de work-group implementadas por sincronización temporal y latches M2; atomics globales mediante serialización en CP o regiones reservadas.
-- Perfil: métricas expuestas (utilización de tiles, energía de pulsos, temperatura, errores de lectura) vía consultas de dispositivo.
-- **Limitaciones:** precisión analógica dependiente de ruido/deriva; no determinismo ciclo a ciclo idéntico al digital; la "compatibilidad OpenCL" aquí es de modelo de programación/interfaz y requiere una capa de runtime/driver específica.
+- Types: preferred support for `float16`/`bfloat16` and quantized integer formats (INT8/INT4) matching the effective analog precision of the cell.
+- Atomics/barriers: work-group barriers implemented by temporal synchronization and M2 latches; global atomics through serialization in the CP or reserved regions.
+- Profile: exposed metrics (tile utilization, pulse energy, temperature, readout errors) via device queries.
+- **Limitations:** analog precision depends on noise/drift; no cycle-by-cycle determinism identical to digital; "OpenCL compatibility" here refers to the programming/interface model and requires a specific runtime/driver layer.

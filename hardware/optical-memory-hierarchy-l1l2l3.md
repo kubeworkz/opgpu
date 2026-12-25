@@ -1,75 +1,75 @@
-# Jerarquía de memoria óptica (RAM / L3 / L2 / L1) y “capacitores ópticos” (v0.8, conceptual)
+# Optical memory hierarchy (RAM / L3 / L2 / L1) and "optical capacitors" (v0.8, conceptual)
 
-> Análisis conceptual que mapea la jerarquía de memoria de la OPGPU a niveles tipo **RAM–L3–L2–L1–registros**, incorporando mecanismos fotónicos de almacenamiento/retención temporal de luz (cavidades resonantes, anillos, película delgada/F–P, luz lenta) y aclarando el término “capacitor óptico”. Estado: simulación/diseño de referencia abierto (no validado experimentalmente).  
-> **Dominio público (objetivo declarado):** uso libre para todo el mundo; publicado como **arte previo/divulgación defensiva** para dificultar apropiación registral por terceros (ver `../PUBLIC_DOMAIN_DEDICATION.md`; sin garantía absoluta).
+> Conceptual analysis that maps the OPGPU memory hierarchy to **RAM–L3–L2–L1–registers** levels, incorporating photonic mechanisms for temporary light storage/retention (resonant cavities, rings, thin film/F–P, slow light) and clarifying the term "optical capacitor". Status: open reference simulation/design (not experimentally validated).  
+> **Public domain (stated goal):** free use for everyone; published as **prior art/defensive disclosure** to make registered ownership by third parties harder (see `../PUBLIC_DOMAIN_DEDICATION.md`; no absolute guarantee).
 
-## 1. Aclaración: “capacitor óptico” y fenómenos relacionados
+## 1. Clarification: "optical capacitor" and related phenomena
 
-| Concepto | Qué es realmente | ¿Almacena “datos/luz” como memoria? | Relevancia para OPGPU |
+| Concept | What it really is | Does it store "data/light" as memory? | Relevance to OPGPU |
 |---|---|---|---|
-| **“Capacitor óptico” optoelectrónico** (carga inducida por luz) | Dispositivo dieléctrico que separa carga y genera voltaje al iluminarse (efecto fotoeléctrico/ desplazamiento) | Almacena **energía/carga eléctrica** transitoriamente, no bits ópticos direccionables por contenido de señal | Potencial en sensado, autoalimentación de nodos o umbrales, pero **no** como celda de RAM/L1; distinto de almacenar fotones |
-| **Condensador óptico (óptica clásica)** | Lente/sistema de lentes que concentra y colima luz (microscopio/proyector) | No almacena; condiciona el haz | Útil para acoplamiento/iluminación, no para jerarquía de memoria |
-| **Cavidad resonante / Fabry–Pérot (etalon)** | Dos reflectores (o película delgada/membrana) atrapan luz por rebotes e **interferencia constructiva** a resonancias; la energía permanece un tiempo de vida fotónico $\tau \approx Q/\omega$ | **Retención temporal de fotones/energía óptica** (buffer volátil muy rápido, capacidad limitada por modos/energía) | Excelente como buffer L0/L1, línea de retardo resonante o celda de selección por $n d$ (familias B/G) |
-| **Resonador de anillo (micro-ring)** | Guía cerrada; la luz circula por reflexión interna total/acoplamiento resonante | Retención temporal (ns típicos según $Q$), sintonizable | Buffers/colas cortas, conmutación y almacenamiento WDM denso (familia B), útil en L1/L2 local |
-| **Luz lenta / EIT (almacenamiento coherente)** | Reduce velocidad de grupo en medios atómicos/controlados para “detener” pulsos | Retiene información del pulso brevemente (ms en condiciones específicas) con alta complejidad | Interés a largo plazo para buffers; hoy baja factibilidad en chip de computación general (criogenia/átomos/coherencia) |
-| **Memoria material no volátil (PCM, fotoquímica)** | Cambia estado del material ($n$, fase, isómero) que modula señales futuras | Almacena **estado/pesos/bits** persistentes (no fotones en vuelo) | Base de M1/M0 (RAM óptica NV / configuración) |
+| **Optoelectronic "optical capacitor"** (light-induced charge) | Dielectric device that separates charge and generates voltage when illuminated (photoelectric/displacement effect) | Transiently stores **electrical energy/charge**, not optical bits addressable by signal content | Potential in sensing, self-powering of nodes, or thresholds, but **not** as a RAM/L1 cell; different from storing photons |
+| **Optical condenser (classical optics)** | Lens/lens system that concentrates and collimates light (microscope/projector) | Does not store; it conditions the beam | Useful for coupling/illumination, not for a memory hierarchy |
+| **Resonant cavity / Fabry–Pérot (etalon)** | Two reflectors (or thin film/membrane) trap light by bounces and **constructive interference** at resonances; energy remains for a photonic lifetime $\tau \approx Q/\omega$ | **Temporary retention of photons/optical energy** (very fast volatile buffer, capacity limited by modes/energy) | Excellent as L0/L1 buffer, resonant delay line, or selection cell by $n d$ (families B/G) |
+| **Ring resonator (micro-ring)** | Closed waveguide; light circulates by total internal reflection/resonant coupling | Temporary retention (typically ns depending on $Q$), tunable | Short buffers/queues, switching, and dense WDM storage (family B), useful in local L1/L2 |
+| **Slow light / EIT (coherent storage)** | Reduces group velocity in atomic/controlled media to "stop" pulses | Retains pulse information briefly (ms under specific conditions) with high complexity | Long-term interest for buffers; today low feasibility in an on-chip general compute accelerator (cryogenics/atoms/coherence) |
+| **Non-volatile material memory (PCM, photochemical)** | Changes material state ($n$, phase, isomer) that modulates future signals | Stores persistent **state/weights/bits** (not photons in flight) | Base of M1/M0 (NV optical RAM / configuration) |
 
-**Conclusión práctica:** para una jerarquía tipo RAM/caché en OPGPU, los “equivalentes” útiles al *almacenamiento temporal de luz* son **cavidades/anillos/F–P/membranas** (buffers volátiles ultrarrápidos) y, para *almacenamiento de datos*, las memorias materiales (**PCM Sb₂S₃, VO₂, fotoquímicos**) ya definidas.
+**Practical conclusion:** for a RAM/cache-type hierarchy in OPGPU, the useful equivalents for *temporary light storage* are **cavities/rings/F–P/membranes** (ultrafast volatile buffers) and, for *data storage*, the material memories (**Sb₂S₃ PCM, VO₂, photochromics**) already defined.
 
-## 2. Jerarquía propuesta (mapeo a RAM / L3 / L2 / L1)
+## 2. Proposed hierarchy (mapping to RAM / L3 / L2 / L1)
 
-La jerarquía combina **estado en material** (pesos/datos direccionables) y **fotones en tránsito/retención** (latencia, buffering), gestionada por el **OMCC** (arbitraje, DMA/prefetch, coherencia explícita, RAS).
+The hierarchy combines **material state** (addressable weights/data) and **photons in transit/retention** (latency, buffering), managed by the **OMCC** (arbitration, DMA/prefetch, explicit coherence, RAS).
 
-| Nivel (análogo) | Rol en OPGPU | Mecanismo físico (familias) | Volatilidad / retención | Capacidad típica (conceptual) | Latencia / acceso | Observaciones |
+| Level (analogue) | Role in OPGPU | Physical mechanism (families) | Volatility / retention | Typical capacity (conceptual) | Latency / access | Observations |
 |---|---|---|---|---|---:|---|
-| **Registros / PE-private** | Operandos inmediatos, acumuladores locales, estado de celda/MAC | Latches/bistables **VO₂** (M2), estado de fase/intensidad en MZI/celda, microcavidades integradas | Volátil (ns–µs, hold/refresco) | muy baja (bits–KB por tile) | ps–ns | Máxima cercanía al cómputo (A/B/C/G) |
-| **L1 (por tile/core/cerda)** | Buffers de trabajo, colas cortas, reuse inmediato, alineación fina | **Micro-rings** (B), cavidades **F–P/membranas apiladas** (G), líneas de retardo + **Azobenceno** (M3), VO₂ local | Volátil, retención por $\tau$ fotónico o estado mantenido | KB–MB por tile | ns (propagación/vida de cavidad) | Interferencia constructiva/destructiva en resonancia/espesor $n d$ para retener/seleccionar; alta velocidad en espacio reducido |
-| **L2 (compartida en módulo/tile-cluster)** | Búfer compartido de work-group, staging, *double buffering* | Bancos **VO₂** (M2), matrices de anillos/cavidades, buffers WDM | Volátil | MB–decenas de MB | ns–decenas de ns | Gestionada por OMCC (prefetch, solapamiento DMA↔cómputo) |
-| **L3 / RAM óptica en chip (NV o cuasi-estática)** | Pesos, tensores persistentes, tablas, memoria global del dispositivo | **PCM Sb₂S₃** (M1) en celdas/membranas/cerdas; opcional PCM en membranas G3; configuración **Espiropirano** (M0) | **No volátil** (M1/M0), reprog. µs–ms (PCM) | decenas de MB–GB+ (según escala/3D, p. ej. H1/H4/A1-3D) | lectura rápida (óptica) / escritura lenta-cara | “RAM óptica” principal de pesos/datos persistentes; wear-leveling y verificación por OMCC |
-| **RAM de host (sistema)** | Buffers host, datasets grandes, SO/runtime | DDR/HBM del host vía **PCIe + DMA** y transducción E/O-O/E | Volátil (host) | GB–TB (host) | µs+ (PCIe y conversiones) | Cuello de botella si hay poco reuso; mitigar con persistencia en M1 y batching |
+| **Registers / PE-private** | Immediate operands, local accumulators, cell/MAC state | **VO₂** latches/bistables (M2), phase/intensity state in MZI/cell, integrated microcavities | Volatile (ns–µs, hold/refresh) | very small (bits–KB per tile) | ps–ns | Closest to compute (A/B/C/G) |
+| **L1 (per tile/core/bristle)** | Working buffers, short queues, immediate reuse, fine alignment | **Micro-rings** (B), **F–P/stacked membranes** cavities (G), delay lines + **azobenzene** (M3), local VO₂ | Volatile, retention by photonic $\tau$ or maintained state | KB–MB per tile | ns (propagation/cavity lifetime) | Constructive/destructive interference at resonance/thickness $n d$ to retain/select; high speed in a small space |
+| **L2 (shared in module/tile-cluster)** | Shared work-group buffer, staging, *double buffering* | **VO₂** banks (M2), ring/cavity matrices, WDM buffers | Volatile | MB–tens of MB | ns–tens of ns | Managed by the OMCC (prefetch, DMA↔compute overlap) |
+| **L3 / on-chip optical RAM (NV or quasi-static)** | Weights, persistent tensors, tables, device global memory | **Sb₂S₃ PCM** (M1) in cells/membranes/bristles; optional PCM in G3 membranes; **spiropyran** configuration (M0) | **Non-volatile** (M1/M0), reprog. µs–ms (PCM) | tens of MB–GB+ (by scale/3D, e.g. H1/H4/A1-3D) | fast read (optical) / slow-expensive write | Main "optical RAM" for persistent weights/data; wear leveling and verification by OMCC |
+| **Host RAM (system)** | Host buffers, large datasets, OS/runtime | Host DDR/HBM via **PCIe + DMA** and E/O-O/E transduction | Volatile (host) | GB–TB (host) | µs+ (PCIe and conversions) | Bottleneck if reuse is low; mitigate with M1 persistence and batching |
 
-> Nota: los rangos son orientativos y dependen de $Q$, pérdidas, escala, tecnología y diseño; no son especificaciones garantizadas.
+> Note: the ranges are indicative and depend on $Q$, losses, scale, technology, and design; they are not guaranteed specifications.
 
-## 3. Rol de cada mecanismo fotónico en la jerarquía
+## 3. Role of each photonic mechanism in the hierarchy
 
-### 3.1 Cavidades Fabry–Pérot y membranas apiladas (familia G)
-- **Como buffer (L1):** el tiempo de confinamiento $\tau$ actúa como retardo/almacenamiento temporal de energía óptica (análogo a un “capacitor” de fotones). Apilados en cerdas/cores dan múltiples “celdas” de retención por longitud de onda en **volumen muy reducido**.
-- **Como memoria de estado (L3/M1 cuando hay PCM):** el mismo apilado con capas PCM fija estados por $n d$ (constructivo/destructivo por $\lambda$), almacenando pesos/canales de forma **no volátil** con alta densidad.
-- **Ventaja:** combina almacenamiento temporal (resonancia) y de estado (espesor/índice) en la misma geometría compacta.
+### 3.1 Fabry–Pérot cavities and stacked membranes (family G)
+- **As a buffer (L1):** the confinement time $\tau$ acts as a delay/temporary storage of optical energy (analogous to a photon "capacitor"). Stacked in bristles/cores they give multiple retention "cells" per wavelength in a **very small volume**.
+- **As state memory (L3/M1 when PCM is present):** the same stack with PCM layers sets states by $n d$ (constructive/destructive per $\lambda$), storing weights/channels in a **non-volatile** way with high density.
+- **Advantage:** combines temporary storage (resonance) and state storage (thickness/index) in the same compact geometry.
 
-### 3.2 Micro-anillos resonantes (familia B)
-- **L1/L2:** buffers y conmutación WDM densa; retención temporal por resonancia y sintonía (EO/termo/PCM) para dirigir o mantener señales.
-- **Integración:** bancos de anillos por cerda/tile para colas locales y *reuse* de datos.
+### 3.2 Resonant micro-rings (family B)
+- **L1/L2:** buffers and dense WDM switching; temporary retention by resonance and tuning (EO/thermo/PCM) to direct or hold signals.
+- **Integration:** ring banks per bristle/tile for local queues and data *reuse*.
 
-### 3.3 PCM Sb₂S₃ (M1) y VO₂ (M2)
-- **M1/L3-RAM NV:** alta densidad (multinivel) y retención para pesos/constantes; escritura costosa → usar para datos estacionarios (NPU/TPU) y persistencia.
-- **M2/L1-L2 volátil:** conmutación rápida y latches para resultados intermedios; requiere *hold*/gestión térmica.
+### 3.3 Sb₂S₃ PCM (M1) and VO₂ (M2)
+- **M1/L3-NV RAM:** high density (multilevel) and retention for weights/constants; expensive write → use for stationary data (NPU/TPU) and persistence.
+- **M2/L1-L2 volatile:** fast switching and latches for intermediate results; requires *hold*/thermal management.
 
-### 3.4 Líneas de retardo y ajuste (M3, Azobenceno)
-- **L1/sincronización:** alineación temporal (FIFO óptico), compensación de skew y trim de fase; capacidad pequeña, crítica para coherencia de cómputo interferométrico.
+### 3.4 Delay and tuning lines (M3, azobenzene)
+- **L1/synchronization:** time alignment (optical FIFO), skew compensation, and phase trim; small capacity, critical for interferometric compute coherence.
 
-### 3.5 Luz lenta / EIT
-- **Perspectiva:** mayor retención controlable, pero exigencias de medio/coherencia limitan su factibilidad actual como L1/L2 en un acelerador integrado; se considera **exploratoria** frente a cavidades/anillos/membranas.
+### 3.5 Slow light / EIT
+- **Perspective:** greater controllable retention, but medium/coherence requirements limit its current feasibility as L1/L2 in an integrated accelerator; it is considered **exploratory** compared with cavities/rings/membranes.
 
-## 4. Implicaciones por eje (precio, factibilidad, velocidad, fiabilidad, dimensiones, capacidad)
+## 4. Implications by axis (price, feasibility, speed, reliability, dimensions, capacity)
 
-| Elección de jerarquía | Velocidad | Capacidad | Dimensiones | Fiabilidad | Factibilidad | Precio |
+| Hierarchy choice | Speed | Capacity | Dimensions | Reliability | Feasibility | Price |
 |---|---|---|---|---|---|---|
-| L1 basado en **anillos/F–P/membranas EO** (B/G2) | muy alta | media (buffer) | muy compacta | media (térmica/fase) | media-baja | medio-alto |
-| L1/L2 en **VO₂ + retardos** (M2/M3) | alta | media | compacta | media (endurance/hold) | media | medio |
-| L3/RAM NV en **PCM Sb₂S₃** (M1, A1/G3/H1) | lectura alta / escritura lenta | **alta–muy alta** (3D/multinivel) | eficiente en volumen | media (ciclos/retención) | media | medio |
-| **H3 (pasivos G1 + A1 + B3)** | media | media-alta | buena | media | **alta** | **bajo-medio** |
-| **H1/H4 (3D membrana+PCM)** | media-alta | **máxima** | muy alta densidad vol. | media | baja-media | alto |
+| L1 based on **EO rings/F–P/membranes** (B/G2) | very high | medium (buffer) | very compact | medium (thermal/phase) | medium-low | medium-high |
+| L1/L2 in **VO₂ + delays** (M2/M3) | high | medium | compact | medium (endurance/hold) | medium | medium |
+| L3/NV RAM in **Sb₂S₃ PCM** (M1, A1/G3/H1) | high read / slow write | **high–very high** (3D/multilevel) | volume-efficient | medium (cycles/retention) | medium | medium |
+| **H3 (passives G1 + A1 + B3)** | medium | medium-high | good | medium | **high** | **low-medium** |
+| **H1/H4 (3D membrane+PCM)** | medium-high | **maximum** | very high vol. density | medium | low-medium | high |
 
-## 5. Recomendaciones de diseño (abiertas)
-- **Jerarquía explícita y gestionada por OMCC:** exponer L1/L2/L3 como regiones con políticas de *placement/prefetch/evict/persist* (análogo a scratchpad + caché gestionada), evitando suposiciones de coherencia hardware opaca.
-- **Maximizar reuso en L1/L2 fotónica:** tiling y kernels fusionados para reducir tráfico a M1/host (principal ahorro de latencia/energía).
-- **Combinar retención de fotones y estado material:** cavidades/anillos/membranas para buffering rápido (L1) y PCM/membranas PCM para capacidad NV (L3) en la misma cerda (H1/G3).
-- **Ruta incremental:** L3/M1 PCM + L1/L2 VO₂/anillos (base A1/B3/H3) → añadir membranas F–P apiladas (G) para densidad/velocidad → sintonía EO (G2/H2) según madurez.
-- **Documentación abierta:** modelos de $\tau$, $Q$, IL, energía de escritura y capacidad por nivel para que implementadores dimensionen su jerarquía (ver `simulate_opgpu_system.py`, `model_families_development.py` y salidas en `outputs/`).
+## 5. Design recommendations (open)
+- **Explicit hierarchy managed by the OMCC:** expose L1/L2/L3 as regions with *placement/prefetch/evict/persist* policies (analogous to scratchpad + managed cache), avoiding opaque hardware coherence assumptions.
+- **Maximize reuse in photonic L1/L2:** tiling and fused kernels to reduce traffic to M1/host (main latency/energy saving).
+- **Combine photon retention and material state:** cavities/rings/membranes for fast buffering (L1) and PCM/PCM membranes for NV capacity (L3) in the same bristle (H1/G3).
+- **Incremental path:** L3/M1 PCM + L1/L2 VO₂/rings (base A1/B3/H3) → add stacked F–P membranes (G) for density/speed → EO tuning (G2/H2) as maturity allows.
+- **Open documentation:** models of $\tau$, $Q$, IL, write energy, and capacity per level so that implementers can size their hierarchy (see `simulate_opgpu_system.py`, `model_families_development.py`, and outputs in `outputs/`).
 
-## 6. Relación con documentos del proyecto
-- Arquitectura base y niveles M0–M3: `open-photonic-gpu-v1.md`, `opencl-compatibility.md`.
-- Gestión/arbitraje de memoria óptica: `coprocessor-and-improvements.md` (OMCC).
-- Familias/variantes y combinaciones (incl. G membranas, B anillos, H1–H5): `families-and-variants.md`, `family-combinations-openhw.md`.
-- Modelado: `model_reliability_p2.py`, `model_variability_p3.py`, `simulate_opgpu_system.py`, `model_families_development.py`.
+## 6. Relation to project documents
+- Base architecture and M0–M3 levels: `open-photonic-gpu-v1.md`, `opencl-compatibility.md`.
+- Optical memory management/arbitration: `coprocessor-and-improvements.md` (OMCC).
+- Families/variants and combinations (incl. G membranes, B rings, H1–H5): `families-and-variants.md`, `family-combinations-openhw.md`.
+- Modeling: `model_reliability_p2.py`, `model_variability_p3.py`, `simulate_opgpu_system.py`, `model_families_development.py`.

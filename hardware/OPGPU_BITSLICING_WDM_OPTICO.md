@@ -1,67 +1,67 @@
-# OPGPU Bit-Slicing Óptico WDM — Precisión IA con Memorias Ternarias (CC0 1.0, dominio público)
+# OPGPU Optical Bit-Slicing WDM — AI Precision with Ternary Memories (CC0 1.0, public domain)
 
-> **Versión:** 1.0 — 2026-11-19
-> **Estado:** especificación conceptual. No es diseño listo para fabricación.
-> **Dominio público:** arte previo defensivo (disclosure defensivo): mapeo de bits a canales WDM con ganancias calibradas y memorias ternarias (Sb₂S₃ PCM).
+> **Version:** 1.0 — 2026-11-19
+> **Status:** conceptual specification. Not a design ready for fabrication.
+> **Public domain:** defensive prior art (defensive disclosure): mapping of bits to WDM channels with calibrated gains and ternary memories (Sb₂S₃ PCM).
 
-## 1. Objetivo
+## 1. Goal
 
-Permitir ejecutar operaciones de IA de alta precisión (INT8/FP16-like) usando memorias ópticas ternarias (MZI + PCM Sb₂S₃: estados de alta (~+), bajo (~0), sin arribo/Z), mediante descomposición de pesos en bits distribuidos por canales WDM — "bit-slicing óptico". La celda ternaria individual puede no ser precisa; la suma ponderada por canales WDM (cada bit con su ganancia calibrada β_i = 2^i·β_0) recupera pesos de IA de precisión nivelada con ADC 12 bits.
+Enable high-precision AI operations (INT8/FP16-like) using ternary optical memories (MZI + Sb₂S₃ PCM: high states (~+), low (~0), no arrival/Z), by decomposing weights into bits distributed over WDM channels — "optical bit-slicing". The individual ternary cell may not be accurate; the weighted sum over WDM channels (each bit with its calibrated gain β_i = 2^i·β_0) recovers AI weights of precision on par with a 12-bit ADC.
 
-## 2. Fundamento matemático
+## 2. Mathematical basis
 
-Cálculo óptico base (MVM):
+Base optical computation (MVM):
 
 ```
 y = W · x
 ```
 
-donde W es la matriz de pesos y x los vectores de activación. Cada entrada w_ij se descompone en bits:
+where W is the weight matrix and x the activation vectors. Each entry w_ij is decomposed into bits:
 
 ```
 w = Σ_k b_k · β_k        (b_k ∈ {0,1}; β_k = 2^k · β_0)
 ```
 
-La celda óptica del bit k (celda ternaria MZI+PCM) suma al haz de entrada:
+The optical cell of bit k (ternary MZI+PCM cell) adds to the input beam:
 
-- b_k = 1: transmite β_k × x
-- b_k = 0: no transmite (estado Z)
-- (estado 1 alternativo para doble planta de bits)
+- b_k = 1: transmits β_k × x
+- b_k = 0: does not transmit (state Z)
+- (alternative state 1 for dual bit plane)
 
-El fotodetector recibe:
+The photodetector receives:
 
 ```
 y ≈ Σ_k b_k · β_k · x
 ```
 
-Recuperando w = Σ b_k·2^k: con ADC 12 bits y margen SNR ≥ 13 bits por bit.
+Recovering w = Σ b_k·2^k: with a 12-bit ADC and SNR margin ≥ 13 bits per bit.
 
-## 3. Codificación de valores (número entero efectivo)
+## 3. Value encoding (effective integer number)
 
-### 3.1 Celdas ternarias
-Estados de la celda (MZI + PCM Sb₂S₃):
-- **1 (alta):** transmisión calibrada T_i ≈ β_i (Referencia óptica per channel).
-- **0 (bajo/absento):** sin arribo (Z).
-- **Z (intermedio):** doble ausencia/estado para redundancia (diseño abierto).
+### 3.1 Ternary cells
+Cell states (MZI + Sb₂S₃ PCM):
+- **1 (high):** calibrated transmission T_i ≈ β_i (per-channel optical reference).
+- **0 (low/absent):** no arrival (Z).
+- **Z (intermediate):** double absence/state for redundancy (open design).
 
-### 3.2 Bit-slicing WDM
-- N bits: N canales WDM λ_0..λ_{N-1} en C-band (1530–1565 nm), espaciado WDM estándar (100/200 GHz).
-- Canales para bits: λ_0..λ_{N-2}; canal λ_sign para signo/ruido (design opcional).
-- Ganancias calibradas: β_i = 2^i·β_0 (β_0 ≈ unidad de eficiencia del ADC).
-- Señales de control: escritura óptica (650 nm, Arrhenius) + tuning térmico por OMCC para alinear β_i.
+### 3.2 WDM bit-slicing
+- N bits: N WDM channels λ_0..λ_{N-1} in C-band (1530–1565 nm), standard WDM spacing (100/200 GHz).
+- Channels for bits: λ_0..λ_{N-2}; λ_sign channel for sign/noise (optional design).
+- Calibrated gains: β_i = 2^i·β_0 (β_0 ≈ ADC efficiency unit).
+- Control signals: optical writing (650 nm, Arrhenius) + thermal tuning by OMCC to align β_i.
 
-### 3.3 Ejemplo: INT8 weight
+### 3.3 Example: INT8 weight
 ```
 w = b7·128 + b6·64 + b5·32 + b4·16 + b3·8 + b2·4 + b1·2 + b0·1
 ```
-- Celda i: MZI tile i, PCM Sb2S3, λ_i = 1530 + i·0.04 nm (200 GHz spacing)
+- Cell i: MZI tile i, Sb2S3 PCM, λ_i = 1530 + i·0.04 nm (200 GHz spacing)
 - β_i = 2^i · β_0
-- Resultado: ADC mide Σ b_i·2^i·β_0 → w.
+- Result: ADC measures Σ b_i·2^i·β_0 → w.
 
-## 4. Pseudocódigo abierto (referencia abierta, CC0 1.0)
+## 4. Open pseudocode (open reference, CC0 1.0)
 
 ```python
-# Pseudocode — referencia abierta, public domain (CC0 1.0)
+# Pseudocode — open reference, public domain (CC0 1.0)
 def encode_weight(w, bits=8, wdm_base=1530, wdm_sp=0.04, beta0=1.0):
     cells = []
     for i in range(bits):
@@ -78,54 +78,54 @@ def decode_result(measurements, cells):
     for m, c in zip(measurements, cells):
         if c["state"] == 0:
             continue
-        d = round(m / c["gain"])  # T_i medido; d ∈ {0,1}
+        d = round(m / c["gain"])  # measured T_i; d ∈ {0,1}
         total += d * c["gain"]
     return total
 
 def calibrate_cell(cell, optical_ref, temp, wdm_chan, ppm):
-    # Determinar ganancia beta_i y dependencia T(T): Arrhenius
-    # Ejemplo: escribir ópticamente (650 nm) + ajuste por OMCC
-    # Devuelve (T_i(T), ppm_drift)
+    # Determine gain beta_i and dependence T(T): Arrhenius
+    # Example: optical write (650 nm) + OMCC adjustment
+    # Returns (T_i(T), ppm_drift)
     pass
 ```
 
-Pseudocódigo de la celda (mapeo MZI → estado):
+Cell pseudocode (MZI → state mapping):
 ```
 write_state(cell, state):
     # OMCC command: set MZI bar/through via PCM programming (650 nm)
-    # OMCC: telemetría de T_i por ADC; corrección por Arrhenius
+    # OMCC: T_i telemetry via ADC; Arrhenius correction
     pass
 ```
 
-## 5. Precisión y tolerancia
+## 5. Precision and tolerance
 
-- ADC 12 bits (≥ 13 bits margen por bit más significativo).
-- β_i tolerancia: ±10% de la ganancia del bit menos significativo.
-- Redundancia opcional: 2 celdas por bit MSB (Z-state reusado como redundancia) → corrección de errores.
-- Validación de ancho de banda: β_i distribuido 20–30% sobre valor nominal (salvaguarda).
+- 12-bit ADC (≥ 13 bits margin per most significant bit).
+- β_i tolerance: ±10% of the least significant bit gain.
+- Optional redundancy: 2 cells per MSB bit (Z-state reused as redundancy) → error correction.
+- Bandwidth validation: β_i distributed 20–30% above nominal value (safeguard).
 
-## 6. Integración con la arquitectura OPGPU
+## 6. Integration with the OPGPU architecture
 
-- Celdas bit-slicing: MZI tiles (sección 4.2 de ARQUITECTURA_DISAGGREGATED.md).
-- Canales WDM: β_i usa 16 λs (8–12 bits de precisión).
-- Control OMCC: comandos ópticos por celda (ARQUITECTURA/TRANCEPTOR spec).
-- Flujo óptico: 2 nodos suman λ_i → ADC en RX O/E.
-- Compute: acción términica según Sb₂S₃ (diaryleténico/spiropirano, Δn grande).
+- Bit-slicing cells: MZI tiles (section 4.2 of ARQUITECTURA_DISAGGREGATED.md).
+- WDM channels: β_i uses 16 λs (8–12 bits of precision).
+- OMCC control: optical commands per cell (ARQUITECTURA/TRANCEPTOR spec).
+- Optical flow: 2 nodes sum λ_i → ADC at RX O/E.
+- Compute: thermal action according to Sb₂S₃ (diarylethene/spiropyran, large Δn).
 
-## 7. Verificación y herramientas abiertas (estado conceptual)
+## 7. Verification and open tools (conceptual status)
 
-- **Simulación de precisión:** pseudocódigo + modelos Monte Carlo de β_i con distribución de ruido + drift Arrhenius; estimar SNR per bit.
-- **Referencia abierta:** pseudocódigo + diagramas de flujo (cómputo óptico y calibración).
-- **Estado:** conceptual/simulado (S1–S4); sin prototipo físico por validar.
+- **Precision simulation:** pseudocode + Monte Carlo models of β_i with noise distribution + Arrhenius drift; estimate SNR per bit.
+- **Open reference:** pseudocode + flow diagrams (optical compute and calibration).
+- **Status:** conceptual/simulated (S1–S4); no physical prototype to validate yet.
 
-## 8. Licencia
+## 8. License
 
-**CC0 1.0 — dominio público.** Divulgación defensiva: mapeo de bits a canales WDM con ganancias calibradas (2^i·β_0) y memorias ternarias Sb₂S₃ es publicado como arte previo para dificultar patentes "alrededor" del diseño.
+**CC0 1.0 — public domain.** Defensive disclosure: mapping of bits to WDM channels with calibrated gains (2^i·β_0) and Sb₂S₃ ternary memories is published as prior art to make "around" patents on the design harder.
 
-## 9. Referencias útiles
+## 9. Useful references
 
-- Róos et al. (2015) — *Nature Photonics* 9, 725-732, DOI:10.1038/nphoton.2015.182 (memoria fotónica integrada, PCM multinivel).
-- Feldmann et al. (2019) — *Nature* 569, 208-214, DOI:10.1038/s41586-019-1157-8 (pesos ópticos integrados).
-- Arbabi & Goddard (2013) — *Optics Letters* 38(19), 3878-3881, DOI:10.1364/OL.38.003878 (dn/dT en SiN/SiOx).
-- Meep (GPL-2.0) — EM/FDTD para guías; gdstk (BSL-1.0) — GDSII.
+- Róos et al. (2015) — *Nature Photonics* 9, 725-732, DOI:10.1038/nphoton.2015.182 (integrated photonic memory, multilevel PCM).
+- Feldmann et al. (2019) — *Nature* 569, 208-214, DOI:10.1038/s41586-019-1157-8 (integrated optical weights).
+- Arbabi & Goddard (2013) — *Optics Letters* 38(19), 3878-3881, DOI:10.1364/OL.38.003878 (dn/dT in SiN/SiOx).
+- Meep (GPL-2.0) — EM/FDTD for waveguides; gdstk (BSL-1.0) — GDSII.
 - Zenodo: DOI 10.5281/zenodo.24323250 (v0.3.0).

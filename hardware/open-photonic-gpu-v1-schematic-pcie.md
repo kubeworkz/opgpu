@@ -1,185 +1,185 @@
-# Open Photonic GPU v0.8 — Esquemático conceptual, acoplamiento PCIe y arquitectura "cepillo extruido" (estrategias actuales)
+# Open Photonic GPU v0.8 — Conceptual schematic, PCIe coupling, and "extruded brush" architecture (current strategies)
 
-> **Estado:** Borrador conceptual (v0.8). No es un diseño eléctrico/mecánico/fotónico listo para fabricación ni para certificación PCIe. Requiere simulación (óptica, térmica, SI/PI en la interfaz eléctrica), validación de materiales y prototipado.  
-> **Dominio público (objetivo declarado):** esquemático de uso libre para todo el mundo, publicado como **arte previo/divulgación defensiva** para dificultar apropiación registral por terceros (ver `../PUBLIC_DOMAIN_DEDICATION.md`; sin garantía absoluta).  
-> **Licencias (vigentes / transición):** CERN-OHL-S v2 (hardware/diseños), CC BY-SA 4.0 (documentación), Apache-2.0 (software/firmware) en esta versión; ver plan de transición a dominio público (CC0 1.0).  
-> **Actualización v0.8:** integra estrategias actuales (familias **A–G**, combinaciones **H1–H5**, priorización **H3,G2,G3,H1,H4**), control térmico fabricable, jerarquía **M0–M3/OMCC** y modularidad/aislamiento C&D. Ver [`current-strategies-schematics-and-instructions.md`](current-strategies-schematics-and-instructions.md).
+> **Status:** Conceptual draft (v0.8). Not an electrical/mechanical/photonic design ready for fabrication or PCIe certification. Requires simulation (optical, thermal, SI/PI at the electrical interface), material validation, and prototyping.  
+> **Public domain (stated goal):** schematic for free use by everyone, published as **prior art/defensive disclosure** to make registered ownership by third parties harder (see `../PUBLIC_DOMAIN_DEDICATION.md`; no absolute guarantee).  
+> **Licenses (current / transition):** CERN-OHL-S v2 (hardware/designs), CC BY-SA 4.0 (documentation), Apache-2.0 (software/firmware) in this version; see the transition plan to the public domain (CC0 1.0).  
+> **v0.8 update:** integrates current strategies (families **A–G**, combinations **H1–H5**, prioritization **H3,G2,G3,H1,H4**), manufacturable thermal control, **M0–M3/OMCC** hierarchy, and C&D modularity/isolation. See [`current-strategies-schematics-and-instructions.md`](current-strategies-schematics-and-instructions.md).
 
-## 1. Revisión de derechos de autor y procedencia (IP)
+## 1. Copyright and provenance (IP) review
 
-| Elemento | Origen | Estado de IP | Acción |
+| Element | Origin | IP status | Action |
 |---|---|---|---|
-| Especificación, texto y diagramas de este repositorio | Redacción original para este proyecto (v0.1–v0.3) | Apto para publicación abierta bajo la licencia elegida, salvo indicación contraria | Mantener autoría y licencia en cabecera de cada archivo |
-| Propiedades de materiales (Sb₂S₃, VO₂, azobenceno, espiropirano: longitudes de onda, transiciones, índices) | Datos proporcionados por el solicitante y hechos físicos publicados en literatura científica | Los hechos/datos no son objeto de copyright; la expresión aquí es original | Citar fuentes primarias al incorporarlas en futuras revisiones |
-| Ley de Beer-Lambert y principios ópticos generales | Conocimiento científico de dominio público | Sin restricciones | N/A |
-| Marcas/nombres ("PCIe", "PCI Express", "CXL", nombres comerciales de GPUs/fabricantes) | Propiedad de sus respectivos titulares | Uso nominativo/referencial únicamente | Evitar uso como marca del proyecto; cumplir especificaciones mediante implementaciones compatibles |
-| Logotipos, imágenes, textos o esquemáticos de terceros | No incluidos | N/A | No incorporar sin licencia compatible y atribución |
+| Specification, text, and diagrams of this repository | Original writing for this project (v0.1–v0.3) | Suitable for open publication under the chosen license, unless otherwise stated | Keep authorship and license in each file header |
+| Material properties (Sb₂S₃, VO₂, azobenzene, spiropyran: wavelengths, transitions, indices) | Data provided by the requester and physical facts published in scientific literature | Facts/data are not subject to copyright; the expression here is original | Cite primary sources when incorporating them in future revisions |
+| Beer-Lambert law and general optical principles | Public-domain scientific knowledge | No restrictions | N/A |
+| Trademarks/names ("PCIe", "PCI Express", "CXL", commercial names of GPUs/manufacturers) | Property of their respective owners | Nominative/referential use only | Avoid use as a project trademark; comply with specifications through compatible implementations |
+| Third-party logos, images, text, or schematics | Not included | N/A | Do not incorporate without a compatible license and attribution |
 
-**Conclusión de la revisión (v0.3):** no se ha identificado contenido de terceros copiado en estos documentos. Antes de cualquier publicación/upload, se debe: (a) confirmar que todos los colaboradores ceden/licencian sus aportes, (b) adjuntar archivos `LICENSE` y `NOTICE`, (c) no subir material datasheet/figuras propietarias sin permiso, y (d) ejecutar una revisión de patentes (FTO) por separado si se busca fabricación/comercialización (fuera del alcance de esta revisión de copyright).
+**Review conclusion (v0.3):** no copied third-party content has been identified in these documents. Before any publication/upload, you must: (a) confirm that all contributors assign/license their contributions, (b) attach `LICENSE` and `NOTICE` files, (c) not upload proprietary datasheet/material/figures without permission, and (d) run a separate patent review (FTO) if fabrication/commercialization is sought (outside the scope of this copyright review).
 
-## 2. Objetivo del diseño v0.3
+## 2. v0.3 design objective
 
-- **Predominantemente óptico:** cómputo, enrutamiento y memoria en el dominio fotónico (ver v0.2).
-- **Acoplamiento a host por PCIe:** tarjeta adaptadora con interfaz PCIe y transducción electro-óptica/óptico-eléctrica en el borde.
-- **Topología "cepillo extruido" 3D:** arreglo de cerdas/canales ópticos extruidos, cada uno con su propio canal aislado, donde la luz es reflejada a 45° para interactuar con vóxeles ópticos.
-- **Escalabilidad:** arquitectura capaz de alcanzar un número de vóxeles comparable al de las tarjetas más avanzadas del mercado mediante alta densidad areal/volumétrica, apilamiento de capas y multiplexación (espacial, espectral y por polarización).
+- **Mostly optical:** compute, routing, and memory in the photonic domain (see v0.2).
+- **Host coupling by PCIe:** adapter card with a PCIe interface and electro-optical/optical-electrical transduction at the edge.
+- **3D "extruded brush" topology:** array of extruded optical bristles/channels, each with its own isolated channel, where light is reflected at 45° to interact with optical voxels.
+- **Scalability:** architecture able to reach a number of voxels comparable to the most advanced cards on the market through high areal/volumetric density, layer stacking, and multiplexing (spatial, spectral, and polarization).
 
-## 3. Esquemático de alto nivel (sistema)
+## 3. High-level schematic (system)
 
 ```text
                                  +-------------------------------+
-                                 |            HOST (PC/Servidor) |
-                                 |  CPU  |  Memoria  |  SW/Driver |
+                                 |            HOST (PC/Server)   |
+                                 |  CPU  |  Memory  |  SW/Driver |
                                  +---------------+---------------+
-                                                 | PCIe Gen5/6 x16 (eléctrico)
+                                                 | PCIe Gen5/6 x16 (electrical)
 +--------------------------------------------------------------------------------------+
-|  TARJETA ADAPTADORA (borde electrónico mínimo)                                       |
+|  ADAPTER CARD (minimal electronic edge)                                              |
 |                                                                                      |
-|  [Conector PCIe edge] -> [PCIe PHY/Controller/FPGA] -> [DMA + Memoria de control]   |
+|  [PCIe edge connector] -> [PCIe PHY/Controller/FPGA] -> [DMA + Control memory]       |
 |                                   |                         ^                        |
 |                                   v                         |                        |
-|                         [Puente E/O y O/E] <-------> [Telemetría/energía/térmica]   |
-|                          | TX láseres | RX PD/TIA |                                  |
+|                         [E/O and O/E Bridge] <-------> [Telemetry/power/thermal]     |
+|                          | TX lasers | RX PD/TIA |                                   |
 +--------------------------+------------+-----------+----------------------------------+
-                           | fibras/    | guías
-                           | acopladores ópticos (multicanal, MTP/MPO o interfaz óptica)
+                           | fibers/    | waveguides
+                           | optical couplers (multichannel, MTP/MPO or optical interface)
                            v
 +--------------------------------------------------------------------------------------+
-|  MÓDULO FOTÓNICO "CEPILLO EXTRUIDO" (principalmente óptico)                          |
+|  "EXTRUDED BRUSH" PHOTONIC MODULE (mainly optical)                                   |
 |                                                                                      |
-|  [Backplane óptico / interposer]                                                     |
-|      | distribuye $\lambda_s$ (datos) y $\lambda_c$ (control: 365/450/520/650/800)  |
+|  [Optical backplane / interposer]                                                    |
+|      | distributes $\lambda_s$ (data) and $\lambda_c$ (control: 365/450/520/650/800)|
 |      v                                                                               |
-|  [Plano base PIC: codificación, red de distribución, control óptico]                 |
+|  [PIC base plane: encoding, distribution network, optical control]                   |
 |      |                                                                               |
 |      v                                                                               |
-|  [Matriz de cerdas extruidas (canales verticales/3D)]  <--- ver Sección 5            |
-|      |  cada cerda: guía aislada + reflector 45° + columna de vóxeles                |
+|  [Extruded bristle matrix (vertical/3D channels)]  <--- see Section 5              |
+|      |  each bristle: isolated waveguide + 45° reflector + voxel column              |
 |      v                                                                               |
-|  [Retorno óptico / acumulación] -> [Salida O/E en borde] -> host                     |
+|  [Optical return / accumulation] -> [O/E output at edge] -> host                     |
 +--------------------------------------------------------------------------------------+
 ```
 
-## 4. Interfaz PCIe y transducción
+## 4. PCIe interface and transduction
 
-### 4.1 Cadena eléctrica (borde)
-- **Factor de forma:** tarjeta add-in (p. ej., FHFL) o módulo CEM, sujeto a restricciones mecánicas/térmicas PCIe.
-- **Conector:** edge PCIe x16. La negociación de enlace, integridad de señal, alimentación (12V/3.3V, conectores auxiliares si aplica) y cumplimiento (SI/PI, EMI) deben seguir la especificación PCIe correspondiente (uso nominativo).
-- **Controlador:** FPGA/ASIC puente con endpoint PCIe, DMA y mapas de registros para: (1) transferencia de tensores/comandos, (2) secuenciación de trenes de pulsos ópticos de control, (3) lectura de resultados convertidos, (4) calibración y monitorización.
-- **Memoria electrónica de borde (mínima):** buffers de cola/comandos y staging de DMA; no almacena pesos ni estados de cómputo persistentes (residen en memoria óptica).
+### 4.1 Electrical chain (edge)
+- **Form factor:** add-in card (e.g. FHFL) or CEM module, subject to PCIe mechanical/thermal constraints.
+- **Connector:** PCIe x16 edge. Link negotiation, signal integrity, power (12V/3.3V, auxiliary connectors if applicable), and compliance (SI/PI, EMI) must follow the corresponding PCIe specification (nominative use).
+- **Controller:** FPGA/ASIC bridge with PCIe endpoint, DMA, and register maps for: (1) tensor/command transfer, (2) sequencing of optical control pulse trains, (3) readout of converted results, (4) calibration and monitoring.
+- **Edge electronic memory (minimal):** queue/command buffers and DMA staging; it does not store weights or persistent compute state (these reside in optical memory).
 
-### 4.2 Transducción (láser / fotodetección)
-- **Canal de datos host→módulo (E/O):** arreglos de láser (VCSEL/DFB según banda $\lambda_s$) modulados en intensidad/fase + drivers. Alternativa/coexistencia: moduladores externos sobre fuentes CW para mayor estabilidad.
-- **Canal de datos módulo→host (O/E):** fotodetectores (PD) integrados en el borde + TIA + ADC.
-- **Canales de control óptico:** fuentes dedicadas a $\lambda_c = \{365, 450, 520, 650, 800\ \text{nm}\}$ (láseres o LED/láseres combinados según potencia y ancho espectral requerido) para direccionar y conmutar Sb₂S₃, VO₂, azobenceno y espiropirano.
-- **Acoplamiento:** interfaz óptica multicanal (ribbon de fibra, acopladores de rejilla/borde o interposer óptico) entre el borde y el plano fotónico. La selección del transductor concreto es un parámetro de implementación; la arquitectura fija el requisito de separar espectralmente datos y control.
+### 4.2 Transduction (laser / photodetection)
+- **Host→module data channel (E/O):** laser arrays (VCSEL/DFB depending on the $\lambda_s$ band) modulated in intensity/phase + drivers. Alternative/coexistence: external modulators on CW sources for greater stability.
+- **Module→host data channel (O/E):** photodetectors (PDs) integrated at the edge + TIA + ADC.
+- **Optical control channels:** sources dedicated to $\lambda_c = \{365, 450, 520, 650, 800\ \text{nm}\}$ (lasers or LED/lasers combined according to required power and spectral width) to address and switch Sb₂S₃, VO₂, azobenzene, and spiropyran.
+- **Coupling:** multichannel optical interface (fiber ribbon, grating/edge couplers, or optical interposer) between the edge and the photonic plane. The choice of specific transducer is an implementation parameter; the architecture fixes the requirement to spectrally separate data and control.
 
-## 5. Arquitectura "cepillo extruido" (matriz 3D de canales)
+## 5. "Extruded brush" architecture (3D channel matrix)
 
-### 5.1 Concepto mecánico-fotónico
-- **"Cepillo extruido":** cuerpo base (backplane/interposer) del que se extruyen o ensamblan verticalmente un arreglo denso de **cerdas** (pilares/guías columnares), análogas a las fibras de un cepillo.
-- **Cerda = canal óptico independiente:** cada cerda es un canal confinado (guía de onda 3D o núcleo con recubrimiento de índice bajo/reflector) que evita el acoplamiento no deseado entre cerdas adyacentes (aislamiento espacial).
-- **Reflexión a 45°:** en cada cerda, microespejos/facetas a 45° (o redes de acoplamiento integradas equivalentes) desvían la luz entre el plano base horizontal y el eje vertical de la cerda, y/o entre subniveles, permitiendo direccionar haces a posiciones específicas.
-- **Vóxel:** región direccionable dentro de una cerda donde el haz interactúa con un material funcional, realizando almacenamiento (estado de índice/fase) o cómputo (ponderación/conmutación).
+### 5.1 Mechanical-photonic concept
+- **"Extruded brush":** base body (backplane/interposer) from which a dense array of **bristles** (columnar pillars/waveguides) is extruded or vertically assembled, like the fibers of a brush.
+- **Bristle = independent optical channel:** each bristle is a confined channel (3D waveguide or core with a low-index coating/reflector) that prevents unwanted coupling between adjacent bristles (spatial isolation).
+- **45° reflection:** in each bristle, 45° micro-mirrors/facets (or equivalent integrated coupling gratings) deflect light between the horizontal base plane and the vertical bristle axis, and/or between sublevels, allowing beams to be addressed to specific positions.
+- **Voxel:** addressable region inside a bristle where the beam interacts with a functional material, performing storage (index/phase state) or compute (weighting/switching).
 
 ```text
-Vista esquemática (corte):
+Schematic view (cross-section):
 
-   $\lambda_s,\lambda_c$  ==>>  [Plano base PIC / distribución]
+   $\lambda_s,\lambda_c$  ==>>  [PIC base plane / distribution]
                                       |  \  \  \
-                                 45° /    \  \  \   (microespejos/facetas)
+                                 45° /    \  \  \   (micro-mirrors/facets)
                                     v      v  v  v
-                                  [c1]   [c2][c3][c4]   ...  cerdas extruidas (canales)
+                                  [c1]   [c2][c3][c4]   ...  extruded bristles (channels)
                                    |      |  |  |
-                                 [v]     [v][v][v]        vóxeles apilados en z
+                                 [v]     [v][v][v]        voxels stacked in z
                                  [v]     [v][v][v]
                                  [v]     [v][v][v]
                                    |      |  |  |
-                                 retorno óptico / lectura (por cerda o bus común)
+                                 optical return / readout (per bristle or common bus)
 ```
 
-### 5.2 Mapeo de materiales a vóxeles (por cerda)
+### 5.2 Material-to-voxel mapping (per bristle)
 
-| Capa/segmento de la cerda | Material | Función | Estímulo |
+| Bristle layer/segment | Material | Function | Stimulus |
 |---|---|---|---|
-| Segmento de cómputo/peso | **Sb₂S₃** | Vóxel de peso/MVM y celda de memoria no volátil (multinivel) | 650 nm / 300 °C |
-| Segmento de conmutación/buffer | **VO₂** | Vóxel de compuerta, latch volátil y enrutamiento intra-cerda | 800 nm / 68 °C |
-| Segmento de máscara/configuración | **Espiropirano** | Vóxel de selección/máscara y registro de configuración | 365 / 520 nm |
-| Segmento de ajuste | **Azobenceno** | Vóxel de trim de fase/retardo y calibración | 365 / 450 nm |
+| Compute/weight segment | **Sb₂S₃** | Weight/MVM voxel and non-volatile memory cell (multilevel) | 650 nm / 300 °C |
+| Switching/buffer segment | **VO₂** | Gate voxel, volatile latch, and intra-bristle routing | 800 nm / 68 °C |
+| Mask/configuration segment | **Spiropyran** | Selection/mask voxel and configuration register | 365 / 520 nm |
+| Trim segment | **Azobenzene** | Phase/delay trim voxel and calibration | 365 / 450 nm |
 
-Cada cerda puede ser homogénea (un tipo de vóxel a lo largo de z) o segmentada (pila funcional) para co-localizar cómputo y memoria. El direccionamiento a un vóxel $(x,y,z)$ se realiza seleccionando la cerda $(x,y)$ y el nivel $z$ mediante longitud de onda, tiempo de vuelo/retardo o conmutación por espejos 45° selectivos.
+Each bristle can be homogeneous (one type of voxel along z) or segmented (functional stack) to co-locate compute and memory. Addressing a voxel $(x,y,z)$ is done by selecting the bristle $(x,y)$ and level $z$ through wavelength, time-of-flight/delay, or selective 45° mirror switching.
 
-### 5.3 Aislamiento y conectividad
-- **Aislamiento:** recubrimiento de bajo índice, barreras absorbentes/reflectantes o separación (pitch) suficiente entre cerdas; particionado térmico para contener los 300 °C de escritura de Sb₂S₃ lejos de VO₂ (68 °C).
-- **Conectividad máxima:** el plano base actúa como red de distribución/recogida de alta densidad (crossbar óptico/WDM) que conecta todas las cerdas; las facetas a 45° maximizan el acoplamiento plano↔cerda. Conexiones laterales entre cerdas adyacentes pueden habilitarse selectivamente (ventanas de acoplamiento) cuando el algoritmo lo requiera.
+### 5.3 Isolation and connectivity
+- **Isolation:** low-index coating, absorbing/reflecting barriers, or sufficient separation (pitch) between bristles; thermal partitioning to contain the 300 °C Sb₂S₃ writing away from VO₂ (68 °C).
+- **Maximum connectivity:** the base plane acts as a high-density distribution/collection network (optical/WDM crossbar) that connects all bristles; 45° facets maximize plane↔bristle coupling. Lateral connections between adjacent bristles can be selectively enabled (coupling windows) when the algorithm requires them.
 
-## 6. Escalabilidad y presupuesto de vóxeles
+## 6. Scalability and voxel budget
 
-Las tarjetas avanzadas del mercado (2024–2026) integran del orden de ~80×10⁹ a >200×10⁹ transistores y, en configuraciones con HBM, del orden de ~10¹¹–10¹² bits/celdas de memoria. Para un diseño fotónico 3D, el conteo objetivo de vóxeles direccionables ($N_v$) se estima como:
+Advanced cards on the market (2024–2026) integrate on the order of ~80×10⁹ to >200×10⁹ transistors and, in HBM configurations, on the order of ~10¹¹–10¹² bits/memory cells. For a 3D photonic design, the target addressable voxel count ($N_v$) is estimated as:
 
 $$N_v = N_x \cdot N_y \cdot N_z \cdot N_\lambda \cdot N_m$$
 
-- $N_x, N_y$: cerdas en el plano (determinadas por pitch de cerda).
-- $N_z$: vóxeles apilados por cerda.
-- $N_\lambda$: canales por multiplexación por longitud de onda (WDM).
-- $N_m$: niveles por vóxel (p. ej., multinivel en Sb₂S₃; $N_m=1$ para binario).
+- $N_x, N_y$: bristles in the plane (set by bristle pitch).
+- $N_z$: voxels stacked per bristle.
+- $N_\lambda$: channels by wavelength-division multiplexing (WDM).
+- $N_m$: levels per voxel (e.g. multilevel in Sb₂S₃; $N_m=1$ for binary).
 
-**Ejemplo ilustrativo de escalado (objetivo de orden de magnitud):**
+**Illustrative scaling example (order-of-magnitude target):**
 
-| Parámetro | Valor conservador | Valor agresivo | Nota |
+| Parameter | Conservative value | Aggressive value | Note |
 |---|---:|---:|---|
-| Pitch de cerda | 10 µm | 2 µm | limitado por aislamiento y fabricación 3D |
-| Área activa | 30×30 mm | 50×50 mm | módulo fotónico |
-| $N_x \times N_y$ (cerdas) | $3{,}0\times10^3 \times 3{,}0\times10^3 = 9\times10^6$ | $2{,}5\times10^4 \times 2{,}5\times10^4 = 6{,}25\times10^8$ | arreglo 2D |
-| $N_z$ (vóxeles/cerda) | 64 | 512 | apilamiento vertical / segmentos |
-| $N_\lambda$ (canales WDM) | 8 | 32 | separación espectral disponible |
-| $N_m$ (niveles/vóxel) | 4 (2 bits) | 8 (3 bits) | multinivel PCM (Sb₂S₃) |
-| **$N_v$ (vóxeles-equivalente)** | **~1,8×10¹⁰** | **~8,2×10¹³** | $N_x N_y N_z N_\lambda$ sitios; capacidad efectiva × $N_m$ |
+| Bristle pitch | 10 µm | 2 µm | limited by isolation and 3D fabrication |
+| Active area | 30×30 mm | 50×50 mm | photonic module |
+| $N_x \times N_y$ (bristles) | $3.0\times10^3 \times 3.0\times10^3 = 9\times10^6$ | $2.5\times10^4 \times 2.5\times10^4 = 6.25\times10^8$ | 2D array |
+| $N_z$ (voxels/bristle) | 64 | 512 | vertical stacking / segments |
+| $N_\lambda$ (WDM channels) | 8 | 32 | available spectral separation |
+| $N_m$ (levels/voxel) | 4 (2 bits) | 8 (3 bits) | multilevel PCM (Sb₂S₃) |
+| **$N_v$ (equivalent voxels)** | **~1.8×10¹⁰** | **~8.2×10¹³** | $N_x N_y N_z N_\lambda$ sites; effective capacity × $N_m$ |
 
-> Estos valores son objetivos de arquitectura, no cifras demostradas. La viabilidad depende de pérdidas ópticas, diafonía, rendimiento de fabricación 3D, consumo energético y estabilidad térmica. El punto de diseño inicial recomendado es el escenario conservador, escalable por teselado de módulos.
+> These values are architecture targets, not demonstrated figures. Viability depends on optical loss, crosstalk, 3D fabrication yield, energy consumption, and thermal stability. The recommended initial design point is the conservative scenario, scalable by module tiling.
 
-## 7. Lista preliminar de subsistemas (BOM conceptual)
+## 7. Preliminary subsystem list (conceptual BOM)
 
-- **Borde PCIe:** PCB, conector edge, retimer/PHY, FPGA controladora, DDR de staging (cola), reloj, gestión de potencia (PMIC), conectores auxiliares, sensores térmicos.
-- **Transducción:** arreglos láser (datos + control 365/450/520/650/800 nm), drivers, aisladores, combinadores/splitters WDM, acopladores fibra/interposer, PDs + TIAs + ADCs.
-- **Plano fotónico:** oblea SiN/SiPh, guías, MZIs/crossbar, microcalentadores localizados (donde aplique), filtros.
-- **Módulo cepillo:** estructura 3D extruida/ensamblada, microespejos a 45°, recubrimientos de aislamiento, integración de Sb₂S₃, VO₂, azobenceno y espiropirano por segmentos.
-- **Térmico/mecánico:** disipador/cold plate, interfaz térmica, bastidor, barreras térmicas intramódulo.
+- **PCIe edge:** PCB, edge connector, retimer/PHY, controller FPGA, staging DDR (queue), clock, power management (PMIC), auxiliary connectors, thermal sensors.
+- **Transduction:** laser arrays (data + control 365/450/520/650/800 nm), drivers, isolators, WDM combiners/splitters, fiber/interposer couplers, PDs + TIAs + ADCs.
+- **Photonic plane:** SiN/SiPh wafer, waveguides, MZIs/crossbar, localized microheaters (where applicable), filters.
+- **Brush module:** extruded/assembled 3D structure, 45° micro-mirrors, isolation coatings, integration of Sb₂S₃, VO₂, azobenzene, and spiropyran by segments.
+- **Thermal/mechanical:** heatsink/cold plate, thermal interface, frame, intra-module thermal barriers.
 
-## 8. Publicación en Open Hardware (preparación para upload)
+## 8. Open Hardware publication (upload preparation)
 
-> **Nota:** el upload efectivo requiere una cuenta y la aceptación de términos en la plataforma elegida. A continuación se detalla el paquete de publicación y los pasos.
+> **Note:** the actual upload requires an account and acceptance of terms on the chosen platform. The publication package and steps are detailed below.
 
-### 8.1 Paquete de archivos recomendado
-- `LICENSE` (CERN-OHL-S v2) y `LICENSE-docs` (CC BY-SA 4.0) si se separa.
-- `README.md`: resumen, estado, advertencias de seguridad/láser.
-- `docs/`: `open-photonic-gpu-v1.md` (arquitectura) y este esquemático.
-- `schematics/`: esquemáticos lógicos/bloques (formatos fuente abiertos, p. ej., KiCad para el borde eléctrico; descripciones/netlists para el plano fotónico).
-- `mechanical/`: modelo 3D del cepillo extruido y tarjeta (formatos abiertos, p. ej., STEP/FreeCAD).
-- `simulation/`: scripts y parámetros de simulación.
-- `BOM.csv`: lista de materiales con referencias.
-- `NOTICE` y `CHANGELOG.md`.
+### 8.1 Recommended file package
+- `LICENSE` (CERN-OHL-S v2) and `LICENSE-docs` (CC BY-SA 4.0) if separated.
+- `README.md`: summary, status, safety/laser warnings.
+- `docs/`: `open-photonic-gpu-v1.md` (architecture) and this schematic.
+- `schematics/`: logical/block schematics (open source formats, e.g. KiCad for the electrical edge; descriptions/netlists for the photonic plane).
+- `mechanical/`: 3D model of the extruded brush and card (open formats, e.g. STEP/FreeCAD).
+- `simulation/`: simulation scripts and parameters.
+- `BOM.csv`: bill of materials with references.
+- `NOTICE` and `CHANGELOG.md`.
 
-### 8.2 Metadatos típicos (OSHWA / plataforma open hardware)
-- **Nombre:** Open Photonic GPU (OPGPU) — Brush-Voxel Photonic Accelerator
-- **Versión:** 0.3
-- **Tipo:** Electrónica/Fotónica (tarjeta de expansión conceptual)
-- **Licencia:** CERN-OHL-S v2
-- **Documentación:** URL del repositorio público
-- **Resumen:** Acelerador predominantemente óptico con memoria óptica integrada, acoplamiento PCIe por transducción láser y matriz 3D de canales tipo cepillo extruido con reflexión a 45°.
+### 8.2 Typical metadata (OSHWA / open hardware platform)
+- **Name:** Open Photonic GPU (OPGPU) — Brush-Voxel Photonic Accelerator
+- **Version:** 0.3
+- **Type:** Electronics/Photonics (conceptual expansion card)
+- **License:** CERN-OHL-S v2
+- **Documentation:** public repository URL
+- **Summary:** Mostly optical accelerator with integrated optical memory, PCIe coupling by laser transduction, and a 3D array of extruded-brush-type channels with 45° reflection.
 
-### 8.3 Pasos de upload
-1. Crear repositorio público (p. ej., GitHub/GitLab) con el paquete anterior y etiquetas de versión.
-2. Registrar el proyecto en oshwa.org (certificación open-source hardware) o en la plataforma de la comunidad objetivo (p. ej., OpenHardware.io / Hackaday.io según corresponda), enlazando el repositorio y la licencia.
-3. Adjuntar esquemáticos/fabricables en formatos fuente abiertos y la revisión de IP (`NOTICE`).
-4. Marcar claramente el estado como **conceptual/prototipo** y añadir advertencias (láser clase según fuentes, alta temperatura en zonas Sb₂S₃).
+### 8.3 Upload steps
+1. Create a public repository (e.g. GitHub/GitLab) with the package above and version tags.
+2. Register the project at oshwa.org (open-source hardware certification) or on the target community platform (e.g. OpenHardware.io / Hackaday.io as applicable), linking the repository and license.
+3. Attach schematics/fabrication files in open source formats and the IP review (`NOTICE`).
+4. Clearly mark the status as **conceptual/prototype** and add warnings (laser class according to sources, high temperature in Sb₂S₃ regions).
 
-## 9. Trabajo pendiente inmediato
+## 9. Immediate pending work
 
-- Modelar una cerda unitaria (guía + reflector 45° + 1 vóxel por material) y simular acoplamiento, pérdidas y diafonía.
-- Definir el protocolo de direccionamiento $(x,y,z,\lambda)$ y el presupuesto de enlace óptico (potencia, SNR) hasta el borde PCIe.
-- Diseñar el esquemático eléctrico del borde PCIe (KiCad) y el mapa de registros del puente E/O.
-- Seleccionar proceso de fabricación 3D para el cepillo (p. ej., litografía de dos fotones, ensamblaje de fibras, grabado profundo) y validar tolerancias del pitch.
+- Model a unit bristle (waveguide + 45° reflector + 1 voxel per material) and simulate coupling, loss, and crosstalk.
+- Define the addressing protocol $(x,y,z,\lambda)$ and the optical link budget (power, SNR) up to the PCIe edge.
+- Design the electrical schematic of the PCIe edge (KiCad) and the register map of the E/O bridge.
+- Select a 3D fabrication process for the brush (e.g. two-photon lithography, fiber assembly, deep etching) and validate pitch tolerances.
 
 ---
-*Versión 0.3 — Borrador conceptual. Requiere validación experimental y revisión de seguridad láser/térmica.*
+*Version 0.3 — Conceptual draft. Requires experimental validation and laser/thermal safety review.*

@@ -1,103 +1,103 @@
-# Combinaciones de familias (candidatos fuertes) y estrategia Open Hardware / libertad de uso
+# Family combinations (strong candidates) and Open Hardware / freedom-to-use strategy
 
-> Documento de exploración conceptual (v0.8). Propone **combinaciones entre familias A–G** para maximizar velocidad, capacidad y compacidad, indicando factibilidad, fiabilidad, dimensiones y precio relativo, junto con pautas para que los diseños se publiquen y reutilicen como **hardware libre/open hardware** minimizando riesgos de infracción de propiedad intelectual.  
-> **Dominio público (objetivo declarado):** todas las estrategias/combinaciones destinadas a uso libre para todo el mundo y publicadas como **arte previo/divulgación defensiva** para dificultar apropiación registral por terceros (ver `../PUBLIC_DOMAIN_DEDICATION.md`; sin garantía absoluta).  
-> **Aviso:** información técnica y organizativa general, **no asesoría legal**. No garantiza ausencia de patentes de terceros (FTO); la divulgación pública busca servir como arte previo.
+> Conceptual exploration document (v0.8). It proposes **combinations across families A–G** to maximize speed, capacity, and compactness, stating feasibility, reliability, dimensions, and relative price, together with guidelines so that designs are published and reused as **free/open hardware** while minimizing intellectual property infringement risks.  
+> **Public domain (stated goal):** all strategies/combinations intended for free use by everyone and published as **prior art/defensive disclosure** to make registered ownership by third parties harder (see `../PUBLIC_DOMAIN_DEDICATION.md`; no absolute guarantee).  
+> **Notice:** general technical and organizational information, **not legal advice**. It does not guarantee the absence of third-party patents (FTO); public disclosure aims to serve as prior art.
 
-## 1. Criterios de selección de combinaciones
+## 1. Criteria for selecting combinations
 
-| Criterio | Qué buscamos | Por qué |
+| Criterion | What we look for | Why |
 |---|---|---|
-| Velocidad | Reconfiguración ps–ns (EO/índice) e inferencia por propagación/interferencia | Cómputo dinámico y baja latencia |
-| Capacidad | Alta densidad de pesos/canales (TOPS, MB, TB/s), apilamiento 3D/WDM vertical | Modelos/kernels mayores en el mismo módulo |
-| Dimensiones | Alta capacidad por mm²/mm³ (cores/cerdas compactas, membranas apiladas) | Más cómputo en espacio reducido |
-| Fiabilidad | Retención/endurance adecuadas, estabilidad de fase/térmica, márgenes | Operación sostenida y calibrable |
-| Factibilidad | Plataformas/procesos disponibles, integración por etapas | Implementable por terceros con capital |
-| Precio/accesibilidad | BOM/proceso escalable, rutas sin dependencia propietaria única | Alineado con misión de acceso/competencia |
-| Apertura | Basado en principios físicos y descripciones habilitantes publicables, sin copiar material propietario | Open hardware reutilizable |
+| Speed | Reconfiguration ps–ns (EO/index) and inference by propagation/interference | Dynamic compute and low latency |
+| Capacity | High weight/channel density (TOPS, MB, TB/s), 3D stacking/vertical WDM | Larger models/kernels in the same module |
+| Dimensions | High capacity per mm²/mm³ (compact cores/bristles, stacked membranes) | More compute in a small space |
+| Reliability | Adequate retention/endurance, phase/thermal stability, margins | Sustained and calibratable operation |
+| Feasibility | Available platforms/processes, staged integration | Implementable by third parties with capital |
+| Price/accessibility | Scalable BOM/process, paths without a single proprietary dependency | Aligned with the access/competition mission |
+| Openness | Based on physical principles and publishable enabling descriptions, without copying proprietary material | Reusable open hardware |
 
-## 2. Matriz de combinaciones candidatas
+## 2. Matrix of candidate combinations
 
-### H1 — “Membrane-Brush NV” (A1 + G3 + 3D cepillo)
-- **Composición:** base interferométrica PCM no volátil (**A1**, MVM/pesos) + membranas apiladas de película delgada en cerda con **PCM+ajuste EO** (**G3**) + distribución volumétrica tipo cepillo (**F2/3D**).
-- **Mecanismo:** cómputo/pesos persistentes por MZI/PCM; selección y ponderación espectral por interferencia de espesor $n d$ (constructiva/destructiva) en capas verticales; corrección rápida por sintonía de índice (EO).
-- **Fortalezas:** muy alta **capacidad** (memoria NV + WDM vertical) y buena densidad volumétrica; velocidad de inferencia alta y reconfiguración parcial rápida (EO) con retención (PCM). Buen encaje con jerarquía M0–M3/OMCC.
-- **Compromisos:** integración 3D y apilado multicapa complejos; tolerancias de espesor/fase y gestión térmica (zonas PCM). **Factibilidad** media-baja a corto plazo, alta a medio plazo por modularidad.
-- **Perfil (conceptual):** velocidad media-alta, capacidad muy alta, dimensiones compactas en volumen, fiabilidad media, precio medio-alto, factibilidad media.
-- **Ruta open:** especificar geometrías/parámetros genéricos (mallas MZI, apilados F–P, pila de materiales funcionales) y protocolos OMCC; evitar dependencia de IP de un único proveedor de PIC/proceso.
+### H1 — "Membrane-Brush NV" (A1 + G3 + 3D brush)
+- **Composition:** non-volatile PCM interferometric base (**A1**, MVM/weights) + stacked thin-film membranes in a bristle with **PCM+EO tuning** (**G3**) + brush-type volumetric distribution (**F2/3D**).
+- **Mechanism:** persistent compute/weights by MZI/PCM; spectral selection and weighting by thickness interference $n d$ (constructive/destructive) in vertical layers; fast correction by index tuning (EO).
+- **Strengths:** very high **capacity** (NV memory + vertical WDM) and good volumetric density; high inference speed and fast partial reconfiguration (EO) with retention (PCM). Good fit with the M0–M3/OMCC hierarchy.
+- **Trade-offs:** complex 3D integration and multilayer stacking; thickness/phase tolerances and thermal management (PCM zones). **Feasibility** medium-low in the short term, high in the medium term due to modularity.
+- **Profile (conceptual):** medium-high speed, very high capacity, compact volumetric dimensions, medium reliability, medium-high price, medium feasibility.
+- **Open path:** specify generic geometries/parameters (MZI meshes, F–P stacks, functional material stack) and OMCC protocols; avoid dependency on the IP of a single PIC/process vendor.
 
-### H2 — “RT Membrane-WDM Core” (G2 + B3 + C1)
-- **Composición:** membranas/cavidades sintonizables por índice **EO** (**G2**) + banco resonante **WDM** (**B3**) + conducción/interconexión EO rápida (**C1**) para núcleos dinámicos.
-- **Mecanismo:** conmutación/ponderación por interferencia de espesor $n d$ y resonante, ambas desplazadas por EO; paralelismo espectral masivo en volumen reducido.
-- **Fortalezas:** **velocidad** y **ancho de banda** muy altos, alta capacidad de cómputo/canales en espacio reducido (núcleos “core” densos), buena escalabilidad para streaming/GPU-NPU tiempo real.
-- **Compromisos:** pesos mayormente volátiles (requiere recarga/buffers), consumo de drivers RF, sensibilidad térmica de resonadores. **Fiabilidad** dependiente de control térmico/fase.
-- **Perfil (conceptual):** velocidad muy alta, capacidad alta (cómputo/BW) y memoria NV limitada, dimensiones compactas, fiabilidad media-alta con control, precio alto, factibilidad media-baja.
-- **Ruta open:** basar en principios F–P/ring/MZI y control EO genérico; publicar calibración y mapas de control; preferir plataformas con procesos documentados.
+### H2 — "RT Membrane-WDM Core" (G2 + B3 + C1)
+- **Composition:** **EO** index-tunable membranes/cavities (**G2**) + **WDM** resonant bank (**B3**) + fast EO routing/interconnect (**C1**) for dynamic cores.
+- **Mechanism:** switching/weighting by thickness interference $n d$ and resonant interference, both shifted by EO; massive spectral parallelism in a small volume.
+- **Strengths:** very high **speed** and **bandwidth**, high compute/channel capacity in a small space (dense "core" cores), good scalability for streaming/real-time GPU-NPU.
+- **Trade-offs:** mostly volatile weights (requires reload/buffers), RF driver consumption, thermal sensitivity of resonators. **Reliability** dependent on thermal/phase control.
+- **Profile (conceptual):** very high speed, high capacity (compute/BW) and limited NV memory, compact dimensions, medium-high reliability with control, high price, medium-low feasibility.
+- **Open path:** build on F–P/ring/MZI principles and generic EO control; publish calibration and control maps; prefer platforms with documented processes.
 
-### H3 — “Open WDM-PCM” (A1 + G1 + B3) — *candidato de mayor factibilidad abierta*
-- **Composición:** pesos/compute **A1** (PCM-MZI, referencia actual) + membranas/filtros de espesor fijo **G1** para WDM vertical/filtrado pasivo + resonadores/banco **B3** donde aporte densidad.
-- **Mecanismo:** elementos pasivos de película delgada (espesores fijos, sin sintonía activa compleja) proporcionan selección por interferencia constructiva/destructiva; A1 aporta pesos NV; WDM aumenta paralelismo.
-- **Fortalezas:** **factibilidad y precio** relativamente mejores (muchas capas pasivas usan recubrimientos dieléctricos estándar), buena **capacidad** por WDM/apilado pasivo, retención NV, ruta incremental desde el diseño de referencia.
-- **Compromisos:** reconfiguración lenta (PCM) y menor agilidad que H2; rendimiento limitado por tolerancias de fabricación pasiva.
-- **Perfil (conceptual):** velocidad media (inferencia alta, reprog. lenta), capacidad media-alta, dimensiones buenas, fiabilidad media, precio bajo-medio, **factibilidad más alta**.
-- **Ruta open:** prioritaria para “open hardware accesible”: materiales dieléctricos comunes (SiN/SiO₂/TiO₂, etc.), procesos de depósito conocidos, documentación completa de espesores/apilados y scripts de diseño.
+### H3 — "Open WDM-PCM" (A1 + G1 + B3) — *most feasible open candidate*
+- **Composition:** **A1** weights/compute (PCM-MZI, current reference) + fixed-thickness membranes/filters **G1** for vertical WDM/passive filtering + resonators/bank **B3** where they add density.
+- **Mechanism:** passive thin-film elements (fixed thicknesses, no complex active tuning) provide selection by constructive/destructive interference; A1 provides NV weights; WDM increases parallelism.
+- **Strengths:** relatively better **feasibility and price** (many passive layers use standard dielectric coatings), good **capacity** from WDM/passive stacking, NV retention, incremental path from the reference design.
+- **Trade-offs:** slow reconfiguration (PCM) and lower agility than H2; performance limited by passive manufacturing tolerances.
+- **Profile (conceptual):** medium speed (high inference, slow reprog.), medium-high capacity, good dimensions, medium reliability, low-medium price, **highest feasibility**.
+- **Open path:** priority for "accessible open hardware": common dielectric materials (SiN/SiO₂/TiO₂, etc.), known deposition processes, full documentation of thicknesses/stacks, and design scripts.
 
-### H4 — “Volumetric Tensor Membrane” (G2/G3 + F2 + A1)
-- **Composición:** cores de membrana apilada **G2/G3** en cerdas 3D + etapa **difractiva/metasuperficie** (**F2**) para mezcla global + bloques **A1** para pesos NV donde convenga.
-- **Mecanismo:** cómputo local espectral/por espesor en volumen + transformaciones/mixing espacial masivo por interferencia/difracción.
-- **Fortalezas:** **capacidad y throughput** potencialmente muy altos (volumétrico + espacial + WDM), adecuado para GEMM/tensores grandes.
-- **Compromisos:** alineación/calibración exigente, complejidad de integración y verificación; precio y riesgo técnico altos.
-- **Perfil (conceptual):** velocidad alta, capacidad muy alta, dimensiones eficientes en cómputo/volumen pero sistema complejo, fiabilidad media, precio alto, factibilidad baja-media.
-- **Ruta open:** modularizar (core de membrana, plano difractivo, plano A1) con interfaces publicadas para que distintos implementadores aborden subsistemas.
+### H4 — "Volumetric Tensor Membrane" (G2/G3 + F2 + A1)
+- **Composition:** **G2/G3** stacked-membrane cores in 3D bristles + **diffractive/metasurface** stage (**F2**) for global mixing + **A1** blocks for NV weights where useful.
+- **Mechanism:** local spectral/thickness compute in volume + massive spatial transformations/mixing by interference/diffraction.
+- **Strengths:** potentially very high **capacity and throughput** (volumetric + spatial + WDM), suitable for large GEMMs/tensors.
+- **Trade-offs:** demanding alignment/calibration, integration and verification complexity; high price and technical risk.
+- **Profile (conceptual):** high speed, very high capacity, dimensions efficient in compute/volume but complex system, medium reliability, high price, low-medium feasibility.
+- **Open path:** modularize (membrane core, diffractive plane, A1 plane) with published interfaces so that different implementers can address subsystems.
 
-### H5 — “Dense Resonant Stack” (B1 + G3 + D1 selectivo)
-- **Composición:** celdas resonantes de alta densidad **B1** (BIC/ring) + capas/membranas **G3** (PCM+EO) + opcional **D1** (ENZ/plasmónico) solo en hotspots de activación no lineal.
-- **Mecanismo:** confinamiento resonante + selección por espesor $n d$ + no linealidad localizada donde sea necesaria (NPU).
-- **Fortalezas:** **dimensiones/capacidad por área** muy buenas y eficiencia energética potencial; soporte de funciones lineales y no lineales en compacto.
-- **Compromisos:** pérdidas (especialmente si hay plasmónica), sensibilidad a fabricación/térmica, madurez baja. **Fiabilidad** a validar.
-- **Perfil (conceptual):** velocidad media-alta, capacidad alta en huella pequeña, fiabilidad media-baja inicial, precio medio-alto, factibilidad baja.
-- **Ruta open:** aislar la parte plasmónica/ENZ como bloque opcional con alternativas dieléctricas documentadas.
+### H5 — "Dense Resonant Stack" (B1 + G3 + selective D1)
+- **Composition:** high-density resonant cells **B1** (BIC/ring) + **G3** layers/membranes (PCM+EO) + optional **D1** (ENZ/plasmonic) only at nonlinear activation hotspots.
+- **Mechanism:** resonant confinement + thickness selection $n d$ + localized nonlinearity where needed (NPU).
+- **Strengths:** very good **dimensions/capacity per area** and potential energy efficiency; support for linear and nonlinear functions in a compact footprint.
+- **Trade-offs:** losses (especially with plasmonics), manufacturing/thermal sensitivity, low maturity. **Reliability** to be validated.
+- **Profile (conceptual):** medium-high speed, high capacity in a small footprint, initially medium-low reliability, medium-high price, low feasibility.
+- **Open path:** isolate the plasmonic/ENZ part as an optional block with documented dielectric alternatives.
 
-## 3. Comparativa resumida de combinaciones (conceptual)
+## 3. Summary comparison of combinations (conceptual)
 
-| Combo | Velocidad | Capacidad | Dimensiones (densidad) | Fiabilidad | Factibilidad | Precio rel. | Potencial open/accesible |
-|---|---|---|---|---|---|---:|---|
-| **H1 A1+G3+3D** | media-alta | muy alta (NV+WDM 3D) | muy alta (volumen) | media | media | 2.3 | alto (modular, principios genéricos) |
-| **H2 G2+B3+C1** | muy alta | alta (BW/cómputo), NV baja | alta | media-alta* | media-baja | 2.7 | medio (plataformas EO/RF) |
-| **H3 A1+G1+B3** | media | media-alta | buena | media | **alta** | **1.4** | **muy alto** (pasivo + ref A1) |
-| **H4 G2/G3+F2+A1** | alta | muy alta | alta (sistema complejo) | media | baja-media | 3.0 | medio (si se modulariza) |
-| **H5 B1+G3(+D1)** | media-alta | alta (área) | muy alta (área) | media-baja | baja | 2.4 | medio-bajo (ENZ/plasmónica opcional) |
+| Combo | Speed | Capacity | Dimensions (density) | Reliability | Feasibility | Rel. price | Open/accessible potential |
+|---|---|---|---|---|---|---|---:|---|
+| **H1 A1+G3+3D** | medium-high | very high (NV+3D WDM) | very high (volume) | medium | medium | 2.3 | high (modular, generic principles) |
+| **H2 G2+B3+C1** | very high | high (BW/compute), low NV | high | medium-high* | medium-low | 2.7 | medium (EO/RF platforms) |
+| **H3 A1+G1+B3** | medium | medium-high | good | medium | **high** | **1.4** | **very high** (passive + A1 ref) |
+| **H4 G2/G3+F2+A1** | high | very high | high (complex system) | medium | low-medium | 3.0 | medium (if modularized) |
+| **H5 B1+G3(+D1)** | medium-high | high (area) | very high (area) | medium-low | low | 2.4 | medium-low (optional ENZ/plasmonic) |
 
-\*Con control térmico/fase y calibración (OMCC). Valores orientativos, no medidos.
+\*With thermal/phase control and calibration (OMCC). Indicative values, not measured.
 
-## 4. Estrategia para que sean Open Hardware y “libres” sin infringir
+## 4. Strategy to make them Open Hardware and "free" without infringing
 
-### 4.1 Licenciamiento y apertura (lo que sí controlamos)
-- **Hardware/diseños:** publicar esquemáticos, máscaras/layouts (cuando existan), modelos paramétricos, BOM y documentación de fabricación bajo **CERN-OHL-S v2** (`LICENSE-HARDWARE`), de forma recíproca.
-- **Código/simulaciones/RTL/firmware:** **Apache-2.0** (o equivalente permisiva/compatible elegida) con avisos `NOTICE`.
-- **Documentación/datos:** **CC BY-SA 4.0** (o la indicada) para textos, figuras y datasets.
-- **Práctica:** incluir fuentes editables, scripts reproducibles, parámetros y notas de procedencia; esto maximiza reutilización y competencia (objetivo de accesibilidad).
+### 4.1 Licensing and openness (what we do control)
+- **Hardware/designs:** publish schematics, masks/layouts (when they exist), parametric models, BOM, and manufacturing documentation under **CERN-OHL-S v2** (`LICENSE-HARDWARE`), on reciprocal terms.
+- **Code/simulations/RTL/firmware:** **Apache-2.0** (or an equivalent permissive/compatible license chosen) with `NOTICE` files.
+- **Documentation/data:** **CC BY-SA 4.0** (or the indicated license) for texts, figures, and datasets.
+- **Practice:** include editable sources, reproducible scripts, parameters, and provenance notes; this maximizes reuse and competition (accessibility goal).
 
-### 4.2 Evitar infracción de copyright (expresión)
-- No copiar **texto, figuras, esquemáticos, código, máscaras/layouts, fotos o datasheets** de terceros sin licencia compatible; los hechos/leyes físicas y datos técnicos no son copyright, pero su **expresión** sí.
-- Redactar y dibujar material propio; cuando se referencie información externa, **citar fuentes** y usar únicamente lo permitido (hechos, ideas, uso compatible).
-- Verificar procedencia de aportes de colaboradores/herramientas y registrar autoría/licencias (`NOTICE`, `AI_AUTHORSHIP_NOTE.md`).
+### 4.2 Avoiding copyright infringement (expression)
+- Do not copy **text, figures, schematics, code, masks/layouts, photos, or datasheets** from third parties without a compatible license; facts/physical laws and technical data are not copyrightable, but their **expression** is.
+- Write and draw original material; when referencing external information, **cite sources** and use only what is permitted (facts, ideas, compatible use).
+- Verify the provenance of contributions from collaborators/tools and record authorship/licenses (`NOTICE`, `AI_AUTHORSHIP_NOTE.md`).
 
-### 4.3 Reducir riesgo de patentes (invención/implementaciones) — *no garantizable sin FTO*
-> El licenciamiento abierto **no elimina** patentes vigentes de terceros. Para acercarse a implementaciones “libres de restricciones” en la práctica:
-- **Basarse en principios físicos y arte previo:** interferencia de película delgada/F–P, MZI, resonadores, WDM, modulación de índice y apilamiento dieléctrico son conceptos ampliamente conocidos; documentar configuraciones **genéricas** y parámetros como publicación defensiva (arte previo) con fecha verificable.
-- **Evitar topologías/implementaciones específicas patentadas cuando haya alternativas:** p. ej. geometrías particulares de modulador, esquemas propietarios de control, celdas o flujos cerrados; preferir variantes de dominio público o de literatura abierta y dejar constancia de alternativas.
-- **Modularidad y sustituibilidad:** diseñar interfaces para poder reemplazar un bloque (p. ej. modulador EO, tipo de resonador, material de membrana) por una implementación con mejor situación FTO.
-- **FTO (freedom-to-operate) antes de fabricar/comercializar:** búsqueda de patentes en jurisdicciones objetivo y revisión por especialista en PI; especialmente relevante en EO integrado (TFLN/BTO), resonadores y arquitecturas de aceleradores.
-- **No afirmar “libre de patentes”:** declarar estado conceptual, publicar como referencia abierta y recomendar FTO a implementadores.
+### 4.3 Reducing patent risk (invention/implementations) — *not guaranteeable without FTO*
+> Open licensing **does not remove** existing third-party patents. To get closer to "restriction-free" implementations in practice:
+- **Build on physical principles and prior art:** thin-film/F–P interference, MZI, resonators, WDM, index modulation, and dielectric stacking are widely known concepts; document **generic** configurations and parameters as defensive publication (prior art) with a verifiable date.
+- **Avoid specific patented topologies/implementations when alternatives exist:** e.g. particular modulator geometries, proprietary control schemes, closed cells or flows; prefer public-domain or open-literature variants and record the alternatives.
+- **Modularity and substitutability:** design interfaces so that a block (e.g. EO modulator, resonator type, membrane material) can be replaced by an implementation with a better FTO position.
+- **FTO (freedom-to-operate) before manufacturing/commercializing:** patent search in target jurisdictions and review by an IP specialist; especially relevant in integrated EO (TFLN/BTO), resonators, and accelerator architectures.
+- **Do not claim "patent-free":** state conceptual status, publish as an open reference, and recommend FTO to implementers.
 
-### 4.4 Recomendación de cartera abierta
-- **Corto plazo (máxima apertura/factibilidad):** **H3 (A1+G1+B3)** — predominio de elementos pasivos conocidos + referencia A1, alta documentabilidad y bajo coste relativo.
-- **Medio plazo (rendimiento/capacidad):** **H1 (A1+G3+3D)** — modular, NV + capacidad volumétrica, evolucionable.
-- **Alto rendimiento dinámico:** **H2 (G2+B3+C1)** — publicar diseños genéricos y calibración; sujeto a FTO en EO/RF.
-- Todos los candidatos deben publicarse con especificación habilitante, datos de simulación y licencias abiertas para fortalecer arte previo y reutilización.
+### 4.4 Open portfolio recommendation
+- **Short term (maximum openness/feasibility):** **H3 (A1+G1+B3)** — mostly known passive elements + A1 reference, highly documentable and low relative cost.
+- **Medium term (performance/capacity):** **H1 (A1+G3+3D)** — modular, NV + volumetric capacity, evolvable.
+- **High dynamic performance:** **H2 (G2+B3+C1)** — publish generic designs and calibration; subject to FTO in EO/RF.
+- All candidates must be published with an enabling specification, simulation data, and open licenses to strengthen prior art and reuse.
 
-## 5. Trabajo siguiente
-- Añadir modelos específicos por combo (TMM multicapas G, resonador WDM, enlace EO) y normalizar comparativas por mm²/mm³ y por W.
-- Documentar interfaces abiertas entre bloques (óptico, eléctrico, térmico, control OMCC) para sustituibilidad.
-- Completar paquete de publicación defensiva por combo (descripción habilitante, variantes, fechas/DOI) y checklist FTO para implementadores.
+## 5. Next work
+- Add specific models per combo (multilayer TMM G, WDM resonator, EO link) and normalize comparisons by mm²/mm³ and by W.
+- Document open interfaces between blocks (optical, electrical, thermal, OMCC control) for substitutability.
+- Complete the defensive publication package per combo (enabling description, variants, dates/DOI) and an FTO checklist for implementers.

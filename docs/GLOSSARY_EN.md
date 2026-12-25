@@ -68,6 +68,12 @@ Add new terms here in the same commit that first uses them.
 | matriz de conmutación óptica | optical switch matrix |
 | sintonía EO | EO tuning |
 | secuenciado | sequencing (OMCC sequencing) |
+| rodilla (curva de endurance) | knee (endurance curve) |
+| sobrecoste temporal | time overhead |
+| doble planta de bits | dual bit plane |
+| acción térmica | thermal action |
+| compatibilización | compatibility |
+| puente de dominio | domain bridge |
 
 ## Hardware, layout, and GDS terms (for the PhotonForge stage)
 

@@ -1,156 +1,156 @@
-# Open Photonic GPU v0.2 (Concepto de Hardware Abierto, mayoritariamente óptico)
+# Open Photonic GPU v0.2 (Open Hardware Concept, mostly optical)
 
-> **Estado:** Propuesta conceptual / prototipo de investigación (v0.2, base histórica).  
-> **Dominio público (objetivo declarado):** uso libre para todo el mundo; publicado como **arte previo/divulgación defensiva** para dificultar apropiación registral por terceros (ver `../PUBLIC_DOMAIN_DEDICATION.md`; sin garantía absoluta).  
-> **Aviso:** Este documento describe una arquitectura de cómputo y memoria predominantemente fotónica. No es un diseño listo para fabricación. Requiere validación por simulación electromagnética/térmica y prototipado de fotónica integrada.
+> **Status:** Conceptual proposal / research prototype (v0.2, historical base).  
+> **Public domain (stated goal):** free use for everyone; published as **prior art/defensive disclosure** to make registered ownership by third parties harder (see `../PUBLIC_DOMAIN_DEDICATION.md`; no absolute guarantee).  
+> **Notice:** This document describes a mostly photonic compute and memory architecture. It is not a design ready for fabrication. It requires electromagnetic/thermal simulation validation and integrated photonics prototyping.
 
-## 1. Objetivo
+## 1. Objective
 
-Definir una primera versión de una unidad de procesamiento paralelo **mayoritariamente óptica** (cómputo, enrutamiento y memoria) que utilice materiales conmutables para ejecutar operaciones tipo GPU, priorizando:
+Define a first version of a **mostly optical** parallel processing unit (compute, routing, and memory) that uses switchable materials to execute GPU-like operations, prioritizing:
 
-- **Cómputo óptico**: multiplicación matriz-vector (MVM), acumulación y enrutamiento de señales en el dominio fotónico.
-- **Memoria óptica integrada**: almacenamiento de pesos, instrucciones/configuración y estados intermedios en elementos fotónicos (no volátiles y volátiles), minimizando buffers electrónicos.
-- **Control óptico**: escritura, borrado y selección de rutas mediante estímulos ópticos en longitudes de onda dedicadas.
-- **Plataforma abierta:** especificación, modelos y flujos de simulación publicables bajo licencias abiertas.
+- **Optical compute:** matrix-vector multiplication (MVM), accumulation, and signal routing in the photonic domain.
+- **Integrated optical memory:** storage of weights, instructions/configuration, and intermediate states in photonic elements (non-volatile and volatile), minimizing electronic buffers.
+- **Optical control:** writing, erasing, and route selection through optical stimuli at dedicated wavelengths.
+- **Open platform:** specification, models, and simulation flows publishable under open licenses.
 
-La electrónica se restringe a funciones de borde: alimentación, gestión térmica global, generación/modulación de fuentes láser y conversión electro-óptica/óptico-eléctrica únicamente en la interfaz con el host.
+Electronics is restricted to edge functions: power, global thermal management, laser source generation/modulation, and electro-optical/optical-electrical conversion only at the host interface.
 
-## 2. Materiales funcionales y rol en la arquitectura
+## 2. Functional materials and role in the architecture
 
-| Compuesto | Estímulo de conmutación | Tipo de transición | Índice de refracción (estados) | Rol óptico propuesto |
+| Compound | Switching stimulus | Transition type | Refractive index (states) | Proposed optical role |
 |---|---|---|---|---|
-| **PCM polymérico** (diaryleténico, spiropirano, DASA) | Óptico: 650 nm (fotocromo); Térmico: ≤300 °C (diseño) | Cambio de fase fotoquímico amorfo ↔ cristalino | Δn grande (0.3–0.6) en guías de polímero | **Memoria óptica no volátil** (pesos/tensores) y elementos de fase programables; materiales abiertos (Irie 2014; Klajn 2014; Princeton 2024). |
-| **VO₂** (dióxido de vanadio) | Óptico: 800 nm; Térmico: 68 °C | Transición aislante ↔ metal (MIT) | Aislante: 2,50; Metal: 2,00 | **Conmutación y memoria óptica volátil rápida** (latches/buffers ópticos), compuertas de enrutamiento y elementos de umbral para control de flujo de señales. |
-| **Azobenceno** | 365 nm (trans→cis); 450 nm (cis→trans) | Isomerización E/Z | Trans: 1,56; Cis: 1,54 | **Ajuste fino óptico** (trim) de fase/acoplamiento y elementos de retardo sintonizable para sincronización y calibración del plano fotónico. |
-| **Espiropirano** | 365 nm (cerrado→abierto); 520 nm (abierto→cerrado) | Isomerización con ruptura de enlace C–O | Cerrado: 1,54; Abierto: 1,60 | **Memoria óptica reconfigurable** (registros de configuración, mapas de enrutamiento, bit-masks) y compuertas de acceso a bancos de memoria/cómputo. |
+| **Polymer PCM** (diarylethene, spiropyran, DASA) | Optical: 650 nm (photochromic); Thermal: ≤300 °C (design) | Photochemical amorphous ↔ crystalline phase change | Large Δn (0.3–0.6) in polymer waveguides | **Non-volatile optical memory** (weights/tensors) and programmable phase elements; open materials (Irie 2014; Klajn 2014; Princeton 2024). |
+| **VO₂** (vanadium dioxide) | Optical: 800 nm; Thermal: 68 °C | Insulator ↔ metal transition (MIT) | Insulator: 2.50; Metal: 2.00 | **Fast volatile optical switching and memory** (optical latches/buffers), routing gates, and threshold elements for signal flow control. |
+| **Azobenzene** | 365 nm (trans→cis); 450 nm (cis→trans) | E/Z isomerization | Trans: 1.56; Cis: 1.54 | **Optical fine adjustment** (trim) of phase/coupling and tunable delay elements for synchronization and calibration of the photonic plane. |
+| **Spiropyran** | 365 nm (closed→open); 520 nm (open→closed) | Isomerization with C–O bond breakage | Closed: 1.54; Open: 1.60 | **Reconfigurable optical memory** (configuration registers, routing maps, bit-masks) and access gates to memory/compute banks. |
 
-> **Nota:** Las longitudes de onda listadas son estímulos de conmutación. La(s) longitud(es) de onda de la señal de datos ($\lambda_s$) deben elegirse en bandas donde los materiales sean estables (sin escritura accidental) y con pérdidas aceptables, separadas espectralmente de los canales de control (650, 800, 365, 450, 520 nm). Para PCM polyméricos: escritura óptica (650 nm) y niveles distintivos con encalcinado térmico (≤300 °C); calibración de respuesta vs T (Arrhenius) recomendada. Para PCM polyméricos: escritura óptica (650 nm) y niveles distintivos con encalcinado térmico (≤300 °C); calibración de respuesta vs T (Arrhenius) recomendada.
+> **Note:** The listed wavelengths are switching stimuli. The data signal wavelength(s) ($\lambda_s$) must be chosen in bands where the materials are stable (no accidental writing) and with acceptable loss, spectrally separated from the control channels (650, 800, 365, 450, 520 nm). For polymer PCMs: optical writing (650 nm) and distinct levels with thermal annealing (≤300 °C); response calibration vs T (Arrhenius) is recommended. For polymer PCMs: optical writing (650 nm) and distinct levels with thermal annealing (≤300 °C); response calibration vs T (Arrhenius) is recommended.
 
-## 3. Arquitectura de alto nivel (predominantemente óptica)
+## 3. High-level architecture (mostly optical)
 
 ```text
 +----------------------------------------------------------------------------------+
-|                          Host (interfaz electro-óptica mínima)                  |
-|                Serializador/Deserializador óptico  |  Gestión energía/térmica    |
+|                          Host (minimal electro-optical interface)               |
+|                Optical serializer/deserializer  |  Power/thermal management      |
 +----------------------------------+-------------------------------+---------------+
                                    | $\lambda_{IO}$                |
-                                   v                               v (control global)
+                                   v                               v (global control)
 +----------------------------------------------------------------------------------+
-|                         PLANO FOTÓNICO INTEGRADO (PIC)                          |
+|                         INTEGRATED PHOTONIC PLANE (PIC)                          |
 |                                                                                  |
-|  [Fuentes láser + buses ópticos] --$\lambda_s$--> [Codificación óptica de entrada]|
-|                                                      (modulación por luz/VO2)     |
+|  [Laser sources + optical buses] --$\lambda_s$--> [Optical input encoding]        |
+|                                                      (light/VO2 modulation)        |
 |                                                              |                    |
 |                                                              v                    |
-|   +----------------------- MEMORIA ÓPTICA JERÁRQUICA -------------------------+  |
-|   | [Registros/config. ópticos: Espiropirano]  (mapas, máscaras, microcódigo)  |  |
-|   | [Memoria no volátil: Sb2S3]                (pesos, kernels, constantes)    |  |
-|   | [Buffers/latches volátiles: VO2]           (operandos, resultados parc.)    |  |
-|   | [Líneas de retardo + ajuste: Azobenceno]   (sincronización/alineación)     |  |
+|   +----------------------- HIERARCHICAL OPTICAL MEMORY -----------------------+  |
+|   | [Optical registers/config.: Spiropyran]  (maps, masks, microcode)         |  |
+|   | [Non-volatile memory: Sb2S3]             (weights, kernels, constants)    |  |
+|   | [Volatile buffers/latches: VO2]          (operands, partial results)      |  |
+|   | [Delay lines + trim: Azobenzene]         (synchronization/alignment)      |  |
 |   +---------------------------+-------------------------------+-----------------+  |
-|                               | pesos/operandos               | control           |
+|                               | weights/operands              | control           |
 |                               v                               v                   |
-|                    [NÚCLEO DE CÓMPUTO ÓPTICO MVM / CROSSBAR]                     |
-|                    (guías + celdas Sb2S3 + conmutación VO2)                      |
+|                    [OPTICAL COMPUTE CORE MVM / CROSSBAR]                         |
+|                    (waveguides + Sb2S3 cells + VO2 switching)                    |
 |                               |                                                   |
 |                               v                                                   |
-|                [Red de enrutamiento óptico y compuertas]                          |
-|                    (VO2 conmutación + Espiropirano selección)                     |
+|                [Optical routing network and gates]                               |
+|                    (VO2 switching + Spiropyran selection)                        |
 |                               |                                                   |
 |                               v                                                   |
-|              [Acumulación/realimentación óptica] -> [Salida óptica]              |
-|                  (buffers VO2, realimentación)         hacia host $\lambda_{IO}$  |
+|              [Optical accumulation/feedback] -> [Optical output]                 |
+|                  (VO2 buffers, feedback)         to host $\lambda_{IO}$          |
 +----------------------------------------------------------------------------------+
 ```
 
-## 4. Subsistemas ópticos
+## 4. Optical subsystems
 
-### 4.1 Núcleo de cómputo óptico (Tensor/Matrix Core)
-- **Topología:** malla de interferómetros Mach–Zehnder (MZI) o crossbar de guías de onda con acopladores direccionales.
-- **Pesos:** cada celda de ponderación integra un parche de **Sb₂S₃** acoplado evanescentemente a la guía. El estado amorfo/cristalino (programado por pulsos a 650 nm o térmicos localizados a 300 °C) modifica el índice efectivo y, por tanto, la transmisión/fase, codificando el peso.
-- **Operación:** un vector de entrada óptico $x$ (intensidades/fases en $\lambda_s$) se propaga por la red, donde es ponderado y combinado ópticamente para producir $y = W \cdot x$ (MVM) en el dominio fotónico.
-- **No linealidad/umbral:** etapas basadas en **VO₂** (transición aislante↔metal, 800 nm / 68 °C) proporcionan conmutación dependiente de intensidad/estado para funciones de umbral, compuertas lógicas ópticas y control de saturación.
+### 4.1 Optical compute core (Tensor/Matrix Core)
+- **Topology:** Mach–Zehnder interferometer (MZI) mesh or waveguide crossbar with directional couplers.
+- **Weights:** each weighting cell integrates an **Sb₂S₃** patch evanescently coupled to the waveguide. The amorphous/crystalline state (programmed by 650 nm pulses or localized thermal pulses at 300 °C) modifies the effective index and therefore the transmission/phase, encoding the weight.
+- **Operation:** an optical input vector $x$ (intensities/phases at $\lambda_s$) propagates through the network, where it is weighted and optically combined to produce $y = W \cdot x$ (MVM) in the photonic domain.
+- **Nonlinearity/threshold:** **VO₂**-based stages (insulator↔metal transition, 800 nm / 68 °C) provide intensity/state-dependent switching for threshold functions, optical logic gates, and saturation control.
 
-### 4.2 Jerarquía de memoria óptica (en chip)
+### 4.2 Optical memory hierarchy (on chip)
 
-| Nivel | Función | Material / mecanismo | Persistencia | Acceso típico |
+| Level | Function | Material / mechanism | Persistence | Typical access |
 |---|---|---|---|---|
-| **M0 – Configuración** | Mapas de ruta, máscaras, selección de bancos, microconfiguración del núcleo | **Espiropirano** (cerrado/abierto, 365/520 nm, Δn=0,06) en celdas de conmutación/acoplamiento | No volátil (fotoestable entre escrituras) | Reconfiguración esporádica |
-| **M1 – Memoria principal no volátil** | Pesos, kernels, matrices, constantes, tablas de búsqueda ópticas | **PCM polymérico** (diaryleténico, spiropirano, DASA) | Óptico: 650 nm (fotocromo); Térmico: ≤300 °C (diseño) | Cambio de fase fotoquímico amorfo ↔ cristalino | Δn grande (0.3–0.6) en guías de polímero | **Memoria óptica no volátil** (pesos/tensores) y elementos de fase programables; materiales abiertos (Irie 2014; Klajn 2014; Princeton 2024). |
-| **M2 – Memoria de trabajo volátil** | Operandos temporales, resultados parciales, buffers de pipeline, latches | **VO₂** (aislante/metal, 800 nm / 68 °C, Δn=0,50) en celdas biestables ópticas o interruptores con retención térmica controlada | Volátil (requiere mantenimiento de estado) | Lectura/escritura en tiempo de ejecución |
-| **M3 – Sincronización/retardo** | Alineación temporal, buffers FIFO ópticos, compensación de skew | Líneas de retardo de guía + ajuste fino con **Azobenceno** (365/450 nm, Δn=0,02) | Reconfigurable lento | Ajuste de fase/tiempo |
+| **M0 – Configuration** | Route maps, masks, bank selection, core microconfiguration | **Spiropyran** (closed/open, 365/520 nm, Δn=0.06) in switching/coupling cells | Non-volatile (photostable between writes) | Sporadic reconfiguration |
+| **M1 – Main non-volatile memory** | Weights, kernels, matrices, constants, optical lookup tables | **Polymer PCM** (diarylethene, spiropyran, DASA) | Optical: 650 nm (photochromic); Thermal: ≤300 °C (design) | Photochemical amorphous ↔ crystalline phase change | Large Δn (0.3–0.6) in polymer waveguides | **Non-volatile optical memory** (weights/tensors) and programmable phase elements; open materials (Irie 2014; Klajn 2014; Princeton 2024). |
+| **M2 – Volatile working memory** | Temporary operands, partial results, pipeline buffers, latches | **VO₂** (insulator/metal, 800 nm / 68 °C, Δn=0.50) in optical bistable cells or switches with controlled thermal retention | Volatile (requires state retention) | Read/write at runtime |
+| **M3 – Synchronization/delay** | Time alignment, optical FIFO buffers, skew compensation | Waveguide delay lines + fine tuning with **Azobenzene** (365/450 nm, Δn=0.02) | Slow reconfigurable | Phase/time adjustment |
 
-- **Direccionamiento óptico:** la selección de celdas/bancos se realiza mediante una red de decodificación y conmutación óptica (árboles de conmutadores **VO₂** y máscaras **Espiropirano**) controlada por señales ópticas de dirección en longitudes de onda de control.
-- **Lectura:** no destructiva en $\lambda_s$ (sondeo de transmisión/fase a baja potencia dentro del rango lineal/estable del material).
+- **Optical addressing:** cell/bank selection is done by an optical decoding and switching network (**VO₂** switch trees and **Spiropyran** masks) controlled by optical address signals at control wavelengths.
+- **Readout:** non-destructive at $\lambda_s$ (low-power transmission/phase probing within the linear/stable range of the material).
 
-### 4.3 Red de interconexión y control óptico
-- **Enrutamiento:** crossbars y conmutadores basados en **VO₂** para establecer caminos entre memoria, núcleo de cómputo y salida.
-- **Selección y protección:** elementos de **Espiropirano** actúan como compuertas que aíslan bancos durante escritura (evitando perturbación por señales de datos o de programación adyacentes).
-- **Calibración:** **Azobenceno** en regiones de acoplamiento para corrección estática o de baja frecuencia de errores de fase debidos a fabricación y deriva térmica.
+### 4.3 Interconnection network and optical control
+- **Routing:** **VO₂**-based crossbars and switches to set paths between memory, compute core, and output.
+- **Selection and protection:** **Spiropyran** elements act as gates that isolate banks during writing (avoiding disturbance by adjacent data or programming signals).
+- **Calibration:** **Azobenzene** in coupling regions for static or low-frequency correction of phase errors due to fabrication and thermal drift.
 
-## 5. Modelo de ejecución (pipeline óptico)
+## 5. Execution model (optical pipeline)
 
-1. **Carga de configuración (óptica):** se programan mapas de ruta y selección de bancos en M0 (Espiropirano, 365/520 nm).
-2. **Carga de pesos/kernels:** se escriben matrices en M1 (Sb₂S₃, 650 nm / 300 °C) de forma no volátil.
-3. **Entrada de datos:** el host envía vectores/activaciones por el enlace óptico; se almacenan temporalmente en M2 (VO₂) si se requiere alineación.
-4. **Cómputo:** los datos fluyen por el núcleo MVM; los productos parciales se combinan ópticamente.
-5. **Acumulación/buffering:** resultados intermedios se realimentan o retienen en M2/M3 para operaciones encadenadas (p. ej., capas sucesivas o reducción por bloques).
-6. **Salida:** el resultado final se entrega al host por el bus óptico de salida (con conversión O/E solo en el borde si el host es electrónico).
+1. **Configuration load (optical):** route maps and bank selection are programmed in M0 (Spiropyran, 365/520 nm).
+2. **Weight/kernel load:** matrices are written to M1 (Sb₂S₃, 650 nm / 300 °C) in a non-volatile way.
+3. **Data input:** the host sends vectors/activations over the optical link; they are temporarily stored in M2 (VO₂) if alignment is required.
+4. **Compute:** data flows through the MVM core; partial products are combined optically.
+5. **Accumulation/buffering:** intermediate results are fed back or retained in M2/M3 for chained operations (e.g. successive layers or block reduction).
+6. **Output:** the final result is delivered to the host over the optical output bus (with O/E conversion only at the edge if the host is electronic).
 
-## 6. Diseño físico y gestión espectral/térmica
+## 6. Physical design and spectral/thermal management
 
-- **Plataforma base:** guías ópticas de polímeros (PMMA, poliestireno, Zeonex/Topas, fluorocarbohidratos) — materiales abiertos, de bajo costo, pérdidas aceptables (0.1–1 dB/cm en C-band) y control de n; alternativas SiN/SiPh si se requiere UV.
-- **Plano espectral (ejemplo de asignación, a refinar por simulación):**
-  - $\lambda_s$ (datos): banda de operación estable (p. ej., NIR) fuera de resonancias de escritura.
-  - 650 nm: escritura/programación de **Sb₂S₃**.
-  - 800 nm: control/conmutación de **VO₂**.
-  - 365 nm: conmutación trans→cis (**Azobenceno**) y cerrado→abierto (**Espiropirano**).
-  - 450 nm: cis→trans (**Azobenceno**); 520 nm: abierto→cerrado (**Espiropirano**).
-- **Aislamiento:** filtros espectrales integrados, multiplexores por división de longitud de onda (WDM) y separación espacial para evitar escritura cruzada y diafonía.
-- **Gestión térmica:** barreras térmicas y microzonas aisladas; los eventos de 300 °C (Sb₂S₃) deben confinarse para no disparar VO₂ (68 °C). Se prioriza escritura óptica de Sb₂S₃ donde sea posible para reducir carga térmica. Sincronización temporal de pulsos para evitar solapamientos térmicos.
-- **Integración de materiales:** memoria polymérica no volátil (diaryleténico/spiropirano) sobre/acoplada a guías de polímeros con encapsulado; azobenceno/spiropirano en recubrimientos poliméricos funcionalizados en regiones de campo evanescente.
-- **Electrónica mínima de borde:** drivers de láser, controladores térmicos globales, y transceptores E/O–O/E en la interfaz host; sin SRAM/DRAM on-chip para datos de cómputo o almacenamiento de pesos.
+- **Base platform:** polymer optical waveguides (PMMA, polystyrene, Zeonex/Topas, fluorocarbons) — open, low-cost materials, acceptable loss (0.1–1 dB/cm in C-band), and n control; SiN/SiPh alternatives if UV is required.
+- **Spectral plan (assignment example, to refine by simulation):**
+  - $\lambda_s$ (data): stable operating band (e.g. NIR) outside writing resonances.
+  - 650 nm: **Sb₂S₃** writing/programming.
+  - 800 nm: **VO₂** control/switching.
+  - 365 nm: trans→cis switching (**Azobenzene**) and closed→open (**Spiropyran**).
+  - 450 nm: cis→trans (**Azobenzene**); 520 nm: open→closed (**Spiropyran**).
+- **Isolation:** integrated spectral filters, wavelength-division multiplexers (WDM), and spatial separation to avoid cross-writing and crosstalk.
+- **Thermal management:** thermal barriers and isolated microzones; the 300 °C events (Sb₂S₃) must be confined so they do not trigger VO₂ (68 °C). Optical writing of Sb₂S₃ is preferred where possible to reduce thermal load. Pulse timing synchronization to avoid thermal overlaps.
+- **Material integration:** non-volatile polymer memory (diarylethene/spiropyran) on/coupled to polymer waveguides with packaging; azobenzene/spiropyran in functionalized polymer coatings in evanescent-field regions.
+- **Minimal edge electronics:** laser drivers, global thermal controllers, and E/O–O/E transceivers at the host interface; no on-chip SRAM/DRAM for compute data or weight storage.
 
-## 7. Interfaz con el host y software abierto
+## 7. Host interface and open software
 
-- **Interfaz:** enlace óptico (fibra/acoplador) con protocolo de framing para vectores, matrices y comandos de configuración; conversión a PCIe/CXL en el lado host mediante tarjeta adaptadora.
-- **Modelo de memoria expuesto:** espacios direccionables para M0 (config), M1 (pesos no volátiles) y M2 (buffers volátiles), accesibles mediante comandos ópticos.
-- **Pila de software (propuesta):**
-  - Compilador/mapeador: grafos de operadores lineales → configuración de malla, asignación de bancos de memoria y plan de pulsos de control.
-  - Runtime/driver: gestión de transferencia óptica, secuencias de escritura/borrado y verificación.
-  - Simulación abierta: modelos de celdas PCM/fotoquímicas/VO₂ y de la red fotónica (p. ej., herramientas basadas en gdstk/Meep/Simphony u equivalentes abiertos).
+- **Interface:** optical link (fiber/coupler) with a framing protocol for vectors, matrices, and configuration commands; conversion to PCIe/CXL on the host side through an adapter card.
+- **Exposed memory model:** addressable spaces for M0 (config), M1 (non-volatile weights), and M2 (volatile buffers), accessible through optical commands.
+- **Software stack (proposal):**
+  - Compiler/mapper: graphs of linear operators → mesh configuration, memory bank allocation, and control pulse plan.
+  - Runtime/driver: optical transfer management, write/erase sequences, and verification.
+  - Open simulation: models of PCM/photochemical/VO₂ cells and of the photonic network (e.g. tools based on gdstk/Meep/Simphony or open equivalents).
 
-## 8. Hoja de ruta v0.2
+## 8. v0.2 roadmap
 
-1. **Modelado de celdas:** caracterizar ópticamente (Δn efectivo, pérdidas, retención, ciclos, energía por bit) celdas de memoria Sb₂S₃, Espiropirano y latches VO₂.
-2. **Memoria óptica integrada:** demostrar un banco M1 (no volátil) y M2 (volátil) direccionables por red de conmutación óptica.
-3. **Núcleo MVM:** prototipo de malla pequeña (p. ej., 4×4) con pesos Sb₂S₃ y enrutamiento VO₂.
-4. **Integración sistema:** pipeline óptico completo (carga → cómputo → realimentación → salida) sin buffers electrónicos intermedios.
-5. **Evaluación:** capacidad de memoria óptica (bits/celdas), precisión efectiva, latencia, throughput óptico, eficiencia energética (pJ/op) y endurance.
+1. **Cell modeling:** optically characterize (effective Δn, loss, retention, cycles, energy per bit) Sb₂S₃ memory cells, Spiropyran, and VO₂ latches.
+2. **Integrated optical memory:** demonstrate an M1 (non-volatile) and M2 (volatile) bank addressable by an optical switching network.
+3. **MVM core:** small mesh prototype (e.g. 4×4) with Sb₂S₃ weights and VO₂ routing.
+4. **System integration:** complete optical pipeline (load → compute → feedback → output) without intermediate electronic buffers.
+5. **Evaluation:** optical memory capacity (bits/cells), effective precision, latency, optical throughput, energy efficiency (pJ/op), and endurance.
 
-## 9. Riesgos y trabajo futuro
+## 9. Risks and future work
 
-- **Densidad y escalabilidad:** las celdas fotónicas son mayores que las electrónicas; explorar multinivel (Sb₂S₃) y WDM para aumentar capacidad.
-- **Pérdidas y cascadabilidad:** acumulación de pérdidas en redes profundas; requiere diseño de bajo loss y, si es necesario, regeneración óptica.
-- **Crosstalk térmico/óptico:** interferencia entre umbrales (68 °C, 300 °C) y entre canales de control/datos.
-- **Endurance y estabilidad:** ciclos de Sb₂S₃/VO₂ y fatiga/retención de azobenceno y espiropirano bajo operación continua.
-- **Precisión analógica:** ruido, deriva y resolución efectiva; posibles esquemas de corrección y cómputo híbrido de precisión.
+- **Density and scalability:** photonic cells are larger than electronic ones; explore multilevel (Sb₂S₃) and WDM to increase capacity.
+- **Loss and cascadability:** loss accumulation in deep networks; requires low-loss design and, if needed, optical regeneration.
+- **Thermal/optical crosstalk:** interference between thresholds (68 °C, 300 °C) and between control/data channels.
+- **Endurance and stability:** Sb₂S₃/VO₂ cycles and fatigue/retention of azobenzene and spiropyran under continuous operation.
+- **Analog precision:** noise, drift, and effective resolution; possible correction schemes and hybrid-precision computing.
 
-## 10. Licencia y apertura (sugerencia)
+## 10. License and openness (suggestion)
 
-- **Documentación y diseños hardware:** CERN-OHL-S v2.
-- **Modelos, netlists fotónicas y scripts de simulación:** CERN-OHL-S v2 o CC BY-SA 4.0.
-- **Software/firmware de interfaz:** Apache-2.0 o GPL-3.0.
-- Publicar resultados de caracterización, procedimientos de calibración y archivos de diseño (layout GDS, parámetros de proceso) en un repositorio abierto.
+- **Documentation and hardware designs:** CERN-OHL-S v2.
+- **Models, photonic netlists, and simulation scripts:** CERN-OHL-S v2 or CC BY-SA 4.0.
+- **Interface software/firmware:** Apache-2.0 or GPL-3.0.
+- Publish characterization results, calibration procedures, and design files (GDS layout, process parameters) in an open repository.
 
 ---
-*Versión 0.2 — Borrador conceptual orientado a cómputo y memoria predominantemente ópticos. Contribuciones bienvenidas.*
+*Version 0.2 — Conceptual draft aimed at mostly optical compute and memory. Contributions welcome.*
 
-## Nota de interpretación: plataforma polimérica primaria (con alternativa de base de silicio)
+## Interpretation note: primary polymer platform (with a silicon-base alternative)
 
-El diseño primario es **polímero**:
-- Módulo OEM Brush (H1) con membranas poliméricas (SU-8, PDMS, PVDF/ITO) en micro-cavidades, lámina plegada en acordeón, aletas poliméricas.
-- Guías de onda poliméricas (PMMA, poliestireno, Zeonex/Topas, fluorocarbohidratos) — pérdidas aceptables 0.1–1 dB/cm en C-band.
-- Memorias polyméricas: M1 = PCM orgánicos (diaryleténico, spiropirano, DASA — materiales estándar, no propietarios).
+The primary design is **polymer**:
+- OEM Brush module (H1) with polymer membranes (SU-8, PDMS, PVDF/ITO) in micro-cavities, accordion-folded sheet, polymer fins.
+- Polymer optical waveguides (PMMA, polystyrene, Zeonex/Topas, fluorocarbons) — acceptable loss 0.1–1 dB/cm in C-band.
+- Polymer memories: M1 = organic PCMs (diarylethene, spiropyran, DASA — standard, non-proprietary materials).
 
-La **base de silicio** corresponde al transductor (FPGA silicón + serdes) y a las estrategias membrane-stack (G2, G3, H3): plataformas SiN/SiPh (esponas dieléctricas conocidas: SiN/SiO2/TiO2) como alternativa abierta.
+The **silicon base** corresponds to the transducer (silicon FPGA + serdes) and the membrane-stack strategies (G2, G3, H3): SiN/SiPh platforms (known dielectric platforms: SiN/SiO2/TiO2) as an open alternative.
