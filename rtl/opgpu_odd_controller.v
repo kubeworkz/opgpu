@@ -4,6 +4,8 @@
 // License: CC0 1.0 Universal (Public Domain / Prior Art)
 // ============================================================================
 
+`timescale 1ns / 1ps
+
 module opgpu_odd_controller (
     input  wire        clk_100mhz,
     input  wire        rst_n,
