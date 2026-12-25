@@ -37,6 +37,7 @@ module opgpu_tc1_controller #(
     output wire        tc_manual_en,
     output wire        tc_pilot_en,
     output wire        tc_valid,
+    output wire        tc_load,
 
     // Fixture driver outputs
     output wire [1:0]  state_o,
@@ -82,6 +83,7 @@ module opgpu_tc1_controller #(
     reg        tc_valid_r;
     reg [15:0] tc_cos_r;
     reg [15:0] tc_sin_r;
+    reg        tc_load_r;
 
     reg        pulse_active;
     reg        train_active;
@@ -125,6 +127,7 @@ module opgpu_tc1_controller #(
             tc_ctrl_pilot <= 1'b0;
             tc_ctrl_manual <= 1'b0;
             tc_valid_r <= 1'b0;
+            tc_load_r <= 1'b0;
             tc_cos_r <= 16'd16384;
             tc_sin_r <= 16'd0;
             pulse_active <= 1'b0;
@@ -134,6 +137,8 @@ module opgpu_tc1_controller #(
         end else begin
             if (cutoff_trip)
                 cutoff_latched <= 1'b1;
+
+            tc_load_r <= 1'b0;
 
             // Register writes.
             if (reg_we) begin
@@ -172,12 +177,16 @@ module opgpu_tc1_controller #(
                         tc_ctrl_manual <= reg_wdata[1];
                     end
                     8'h48: begin
-                        if (!pilot_update)
+                        if (!pilot_update) begin
                             tc_cos_r <= reg_wdata[15:0];
+                            tc_load_r <= 1'b1;
+                        end
                     end
                     8'h4C: begin
-                        if (!pilot_update)
+                        if (!pilot_update) begin
                             tc_sin_r <= reg_wdata[15:0];
+                            tc_load_r <= 1'b1;
+                        end
                     end
                     default: ; // 0x10 aux control and reserved addresses are ignored.
                 endcase
@@ -188,6 +197,7 @@ module opgpu_tc1_controller #(
                 tc_cos_r <= tc_cos_in;
                 tc_sin_r <= tc_sin_in;
                 tc_valid_r <= 1'b1;
+                tc_load_r <= 1'b1;
             end
 
             // Pulse and train timing.
@@ -299,5 +309,6 @@ module opgpu_tc1_controller #(
     assign tc_manual_en = tc_ctrl_manual;
     assign tc_pilot_en = tc_ctrl_pilot;
     assign tc_valid = tc_valid_r;
+    assign tc_load = tc_load_r;
 
 endmodule
