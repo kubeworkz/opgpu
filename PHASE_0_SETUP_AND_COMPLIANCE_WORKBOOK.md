@@ -139,6 +139,8 @@ Open baseline items: foundry/PDK values (SiN thickness, waveguide width, bend ra
 
 ## 10. Exit-gate sign-off
 
+Sign-off authority: Gridworkz can sign all approval roles.
+
 - [ ] All roles are named and accepted.
 - [ ] Target market and product class are recorded.
 - [ ] Compliance matrix is reviewed with the lab and legal advisor.

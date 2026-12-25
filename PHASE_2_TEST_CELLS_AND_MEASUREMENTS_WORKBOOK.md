@@ -8,9 +8,9 @@
 | Phase 1 exit item | Status | Evidence |
 |---|---|---|
 | Phase 0 sign-offs (roles, EHS/legal, compliance, budget) | Pending | `PHASE_0_SETUP_AND_COMPLIANCE_WORKBOOK.md` |
-| Foundry/PDK inputs locked | Pending | TC1 spec section 9 step 1 |
-| FDTD checks complete | Pending | TC1 spec section 9 step 2 |
-| 3D thermal FEM complete | Pending | TC1 spec section 9 step 3 |
+| Foundry/PDK inputs locked | Blocked: no foundry; starter values only | TC1 spec section 9 step 1 |
+| FDTD checks complete | Pending (Meep or Tidy3D available) | TC1 spec section 9 step 2 |
+| 3D thermal FEM complete | Pending (no thermal FEM tool listed) | TC1 spec section 9 step 3 |
 | Link model updated with cited values | Pending | — |
 | RTL bring-up on FPGA board | Pending (simulation only) | `rtl/opgpu_tc1_controller.v`, `rtl/opgpu_tc1_thermal_top.v` |
 | TC1 ICD, fixture spec, register map | Draft ready | `OPGPU_TC1_INTERFACE_CONTROL_DOCUMENT.md`, `OPGPU_TC1_TEST_FIXTURE_SPEC.md`, `OPGPU_TC1_CONTROLLER_REGISTER_MAP.md` |
@@ -81,13 +81,15 @@ Exit gate: measured values are within the S1–S4 ranges, or the updated models 
 | Blocker | Needed from | Impact | Status |
 |---|---|---|---|
 | Phase 1 exit gate | Design lead, independent reviewer | No foundry run or lab work | [ ] |
-| Foundry/PDK values and quotes | Foundry, project lead | Layout, tape-out, and budget | [ ] |
+| Foundry/PDK values and quotes | Foundry partner, project lead | Layout, tape-out, and budget | Blocked: no foundry yet |
 | Cleanroom contamination approval | Partner cleanroom | Sb₂S₃ post-process | [ ] |
 | EHS and laser safety sign-off | Lab/EHS officer | Fixture build and powered tests | [ ] |
 | Lab access and calibrated instruments | Test lab | E1/E2 measurements | [ ] |
 | FPGA board and toolchain | Project lead | RTL bring-up and E3 work | [ ] |
 
 ## 9. Exit-gate sign-off
+
+Sign-off authority: Gridworkz can sign all approval roles.
 
 | Role | Name | Date | Decision / notes |
 |---|---|---|---|

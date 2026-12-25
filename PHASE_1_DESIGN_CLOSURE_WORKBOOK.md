@@ -9,11 +9,11 @@
 | Deliverable | Owner | Status | Evidence / link | Due (M2–M9) |
 |---|---|---|---|---|
 | Phase 0 inputs locked (roles, EHS/legal, budget) | [ ] | [ ] | `PHASE_0_SETUP_AND_COMPLIANCE_WORKBOOK.md` | [ ] |
-| Foundry/PDK inputs locked | [ ] | [ ] | TC1 spec section 9 step 1 | [ ] |
-| FDTD checks complete | [ ] | [ ] | TC1 spec section 9 step 2 | [ ] |
-| 3D thermal FEM complete | [ ] | [ ] | TC1 spec section 9 step 3 | [ ] |
+| Foundry/PDK inputs locked | [ ] | Blocked: no foundry; starter values only | TC1 spec section 9 step 1 | [ ] |
+| FDTD checks complete | [ ] | Can start with Meep or Tidy3D | TC1 spec section 9 step 2 | [ ] |
+| 3D thermal FEM complete | [ ] | Blocked: no thermal FEM tool listed | TC1 spec section 9 step 3 | [ ] |
 | Link model updated with cited values | [ ] | [ ] | [ ] | [ ] |
-| RTL bring-up on FPGA board | [ ] | [ ] | [ ] | [ ] |
+| RTL bring-up on FPGA board | [ ] | Simulation done; board bring-up pending | `rtl/opgpu_tc1_controller.v`, `rtl/opgpu_tc1_thermal_top.v` | [ ] |
 | TC1 ICD released | [ ] | Draft v0.1 started | [`OPGPU_TC1_INTERFACE_CONTROL_DOCUMENT.md`](OPGPU_TC1_INTERFACE_CONTROL_DOCUMENT.md) | [ ] |
 | Test fixture specification released | [ ] | Draft v0.1 started | [`OPGPU_TC1_TEST_FIXTURE_SPEC.md`](OPGPU_TC1_TEST_FIXTURE_SPEC.md) | [ ] |
 | PCM post-process route approved | [ ] | [ ] | TC1 spec section 9 step 4 | [ ] |
@@ -34,7 +34,12 @@
 | Link model | Datasheet or cited values for lasers, detectors, noise, quantization (`DATA_ACQUISITION_PLAN.md`) | Replace illustrative data; check margins against H3 IL ~10.4 dB. | [ ] | [ ] |
 | RTL bring-up | `opgpu_odd_controller_v2`, `opgpu_thermal_comp`; FPGA board [ ] | Synthesis, timing, pinout, and register map check. Add thermal saturation tests. Keep `python tools/run_rtl_tests.py` passing. | [ ] | [ ] |
 
-Tool access: [ ] external FDTD/FEM tool or partner. If no tool is available, record the blocker and the workaround.
+Tool access (current):
+
+- FDTD: Meep (open source) and Tidy3D (cloud service; not open source, check license terms before use).
+- Digital place and route: OpenROAD (open source). Its open PDKs are CMOS, not SiN photonics, so it is not a TC1 photonics PDK.
+- Thermal FEM: no tool selected yet. Needed for the 3D thermal check.
+- Foundry and photonics PDK: none yet. Use the TC1 starter values for simulation only; confirm all values with a foundry before tape-out.
 
 ## 3. TC1 design and layout
 
@@ -76,8 +81,8 @@ Run-specific draft for design review: [`OPGPU_TC1_E1_E2_TEST_PLAN_RUN_DRAFT.md`]
 | Blocker | Needed from | Impact | Status |
 |---|---|---|---|
 | Phase 0 sign-offs | EHS, legal, budget owner | Safety, compliance, and funding baseline | [ ] |
-| Foundry/PDK values (SiN, width, bends, GC, heater metal, layer map) | Foundry or PDK owner | Layout and FDTD inputs | [ ] |
-| FDTD and FEM tool access | Lab partner or external service | Simulation closure | [ ] |
+| Foundry/PDK values (SiN, width, bends, GC, heater metal, layer map) | Foundry partner | Layout and FDTD inputs | Blocked: no foundry yet |
+| FDTD and FEM tool access | Team or partner | Simulation closure | Partial: Meep and Tidy3D for FDTD; no thermal FEM tool |
 | FPGA board and toolchain | Project lead | RTL bring-up and E2 controller | [ ] |
 | Cleanroom contamination approval | Partner cleanroom | Sb₂S₃ post-process route | [ ] |
 | Quotes for MPW, post-process, packaging | Vendors | Budget and schedule | [ ] |
@@ -90,6 +95,8 @@ Run-specific draft for design review: [`OPGPU_TC1_E1_E2_TEST_PLAN_RUN_DRAFT.md`]
 - [ ] Set up the measurement data folder and provenance rules before the first measurement.
 
 ## 8. Exit-gate sign-off
+
+Sign-off authority: Gridworkz can sign all approval roles.
 
 - [ ] Simulation gaps are closed with positive margins, or the gap and plan are accepted.
 - [ ] TC1 GDS, layer map, port map, pad map, and ICD agree with the TC1 spec.
