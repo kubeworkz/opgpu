@@ -254,10 +254,14 @@ The repository had two H3/A1 PCM descriptions: `candidates/H3-open-wdm-pcm/DESIG
 
 **Recommendation:** use **Sb₂S₃ as the baseline PCM for H3's A1 M1 weights and for TC1**. Keep polymer PCM (diarylethene/spiropyran) as a documented alternative for a future polymer-platform variant. This decision covers H3 and TC1; the G2, G3, H1, and H4 candidate notes still list polymer PCM for their own variants and are not changed here. Spiropyran stays an M0 configuration material and azobenzene an M3 trim material, not M1 weight storage. `candidates/H3-open-wdm-pcm/DESIGN.md` and the H3 schematic in `hardware/current-strategies-schematics-and-instructions.md` are aligned to this choice. The old v0.2 polymer entries in `hardware/open-photonic-gpu-v1.md` are marked as the historical alternative.
 
-## 9. Open review items
+## 9. Tape-out preparation checklist
 
-1. **Foundry/PDK:** confirm the SiN thickness (400 nm starter), waveguide width (1.0 µm starter; the manufacturable-dimensions doc assumes 500 nm), minimum bend radius and bend-loss limit (confirm with FDTD/PDK), grating coupler design, and heater metal. Replace starter values with PDK values after the design review.
-2. **PCM post-process:** agree with the partner cleanroom on Sb₂S₃ deposition, patterning, cap temperature, and contamination controls. No Sb₂S₃ in the shared foundry line.
-3. **Packaging:** confirm 127 µm fiber-array availability and grating-coupler angle. Update the OpenSCAD V-groove coupler pitch if needed. Edge couplers are deferred to TC2.
-4. **Thermal design:** run a 3D thermal FEM of the TC1 heater/PCM/trench layout before tape-out. Set the final heater gap and trench rules from that result.
-5. **Limits:** confirm every pass/fail limit with the design review and update this document before layout freeze.
+Complete these steps in order before layout freeze. Replace the starter values in this document with the confirmed results.
+
+1. **Lock the foundry/PDK inputs.** Confirm the SiN thickness (400 nm starter), waveguide width (1.0 µm starter; the manufacturable-dimensions doc assumes 500 nm), minimum bend radius, grating coupler design, heater metal, and layer map with the foundry. Record the PDK revision.
+2. **Run FDTD checks.** Simulate the straight waveguide, R = 25/50/100 µm bends, both directional couplers, and the grating couplers at 1550 nm TE. Confirm the loss, splitting, and bandwidth targets against the section 6 limits. Update the geometry or limits if a target fails.
+3. **Run the 3D thermal FEM.** Model the M1/T1/T2 heater, PCM, and trench layout with the real layer stack. Check neighbor temperature at 20 µm pitch, trench effect, heater power at 300 °C, and duty 0.12 ≤ 68 °C. Set the final heater gap and trench rules from this result.
+4. **Agree the PCM post-process.** Confirm Sb₂S₃ deposition, patterning, 20 nm SiO₂ interface, cap process at ≤ 150 °C, and contamination rules with the partner cleanroom. Keep Sb₂S₃ out of the shared foundry line.
+5. **Confirm packaging.** Check 127 µm fiber-array availability, grating-coupler angle, and pad/fiber keepouts. Update the OpenSCAD V-groove coupler pitch if needed. Edge couplers stay deferred to TC2.
+6. **Freeze the test plan.** Confirm every pass/fail limit in sections 6.1–6.3, sample counts, uncertainty method, safety rules, and data storage with the design review. Pre-register the E1/E2 test plan.
+7. **Run the design review and freeze the layout.** Get an independent review, update this document with the PDK, FDTD, and FEM results, tag the layout revision, and complete DRC/LVS and the exit-gate check.
