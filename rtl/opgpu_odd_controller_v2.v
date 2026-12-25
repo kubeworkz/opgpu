@@ -5,7 +5,7 @@
 // Version: 2 — Proposed firmware (BAR0 map with 0x18 REG_MULTI_HOST_ARB)
 // ============================================================================
 
-timescale 1ns / 1ps
+`timescale 1ns / 1ps
 
 module opgpu_odd_controller_v2 #(
     parameter CLK_FREQ_HZ = 100_000_000, // 100 MHz base clock

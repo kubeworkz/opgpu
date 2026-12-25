@@ -5,7 +5,7 @@
 // Version: 2 — Testbench for opgpu_odd_controller_v2.v
 // ============================================================================
 
-timescale 1ns / 1ps
+`timescale 1ns / 1ps
 
 module tb_opgpu_odd_controller_v2;
 

@@ -5,7 +5,7 @@
 // Version: 1
 // ============================================================================
 
-timescale 1ns / 1ps
+`timescale 1ns / 1ps
 
 module opgpu_thermal_comp (
     input  wire               clk,
