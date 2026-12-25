@@ -1,0 +1,24 @@
+mock: true
+note: "MOCK RUN. No hardware and no measurements. For layout and format validation only."
+run_id: TC1-MOCK-01
+date: "MOCK-DATE"
+operator: "MOCK OPERATOR (not a real person)"
+lab: "MOCK LAB (no hardware)"
+chip_serial: "MOCK-CHIP-0000"
+wafer_lot: "MOCK-LOT-00"
+gds_revision: "MOCK-GDS-v0"
+post_process_lot: "MOCK-PP-00"
+fixture_rev: "OPGPU_TC1_TEST_FIXTURE_SPEC.md draft v0.1 (mock run)"
+icd_rev: "OPGPU_TC1_INTERFACE_CONTROL_DOCUMENT.md draft v0.1 (mock run)"
+instruments:
+  - "MOCK source — not present"
+  - "MOCK OSA — not present"
+  - "MOCK power meter — not present"
+  - "MOCK 4-wire SMU — not present"
+cal_dates:
+  - "MOCK-CAL-01: MOCK-DATE (no calibration performed)"
+conditions: "MOCK: 1550 nm TE, 25 C stage, no hardware"
+software_commit: "MOCK (record the real commit for a real run)"
+ambient_t: "MOCK 23 C"
+ambient_rh: "MOCK < 60 %"
+safety_check: "MOCK: not run; no enclosure, no power, no laser"

@@ -1,0 +1,3 @@
+calibration_id,instrument,status,note
+MOCK-CAL-01,MOCK source,MOCK,"Placeholder only; no calibration was performed"
+MOCK-CAL-02,MOCK power meter,MOCK,"Placeholder only; no calibration was performed"

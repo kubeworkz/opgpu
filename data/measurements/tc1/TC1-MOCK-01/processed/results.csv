@@ -1,0 +1,17 @@
+spec_row,n,median,min,max,uncertainty_k2,pass,notes,raw_file
+P1 straight loss,MOCK,MOCK,MOCK,MOCK,MOCK,MOCK,"MOCK value; not a measurement",raw/TC1-MOCK-01_P1_straight_WG0p5mm_1550nmTE.csv
+P1b bend loss,MOCK,MOCK,MOCK,MOCK,MOCK,MOCK,"MOCK value; not a measurement",raw/TC1-MOCK-01_P1_straight_WG0p5mm_1550nmTE.csv
+P2 splitting ratio,MOCK,MOCK,MOCK,MOCK,MOCK,MOCK,"MOCK value; not a measurement",raw/TC1-MOCK-01_P1_straight_WG0p5mm_1550nmTE.csv
+P2 excess loss,MOCK,MOCK,MOCK,MOCK,MOCK,MOCK,"MOCK value; not a measurement",raw/TC1-MOCK-01_P1_straight_WG0p5mm_1550nmTE.csv
+P3 grating loss,MOCK,MOCK,MOCK,MOCK,MOCK,MOCK,"MOCK value; not a measurement",raw/TC1-MOCK-01_P1_straight_WG0p5mm_1550nmTE.csv
+P3 bandwidth,MOCK,MOCK,MOCK,MOCK,MOCK,MOCK,"MOCK value; not a measurement",raw/TC1-MOCK-01_P1_straight_WG0p5mm_1550nmTE.csv
+R1 FSR,MOCK,MOCK,MOCK,MOCK,MOCK,MOCK,"MOCK value; not a measurement",raw/TC1-MOCK-01_P1_straight_WG0p5mm_1550nmTE.csv
+R1 loaded Q,MOCK,MOCK,MOCK,MOCK,MOCK,MOCK,"MOCK value; not a measurement",raw/TC1-MOCK-01_P1_straight_WG0p5mm_1550nmTE.csv
+M1 phase swing,MOCK,MOCK,MOCK,MOCK,MOCK,MOCK,"MOCK value; not a measurement",raw/TC1-MOCK-01_P1_straight_WG0p5mm_1550nmTE.csv
+M1 write energy,MOCK,MOCK,MOCK,MOCK,MOCK,MOCK,"MOCK value; not a measurement",raw/TC1-MOCK-01_P1_straight_WG0p5mm_1550nmTE.csv
+M2 Pπ,MOCK,MOCK,MOCK,MOCK,MOCK,MOCK,"MOCK value; not a measurement",raw/TC1-MOCK-01_P1_straight_WG0p5mm_1550nmTE.csv
+T2 neighbor temperature,MOCK,MOCK,MOCK,MOCK,MOCK,MOCK,"MOCK value; not a measurement",raw/TC1-MOCK-01_P1_straight_WG0p5mm_1550nmTE.csv
+T2 heater power,MOCK,MOCK,MOCK,MOCK,MOCK,MOCK,"MOCK value; not a measurement",raw/TC1-MOCK-01_P1_straight_WG0p5mm_1550nmTE.csv
+H/S leakage current,MOCK,MOCK,MOCK,MOCK,MOCK,MOCK,"MOCK value; not a measurement",raw/TC1-MOCK-01_P1_straight_WG0p5mm_1550nmTE.csv
+T4 film thickness,MOCK,MOCK,MOCK,MOCK,MOCK,MOCK,"MOCK value; not a measurement",raw/TC1-MOCK-01_P1_straight_WG0p5mm_1550nmTE.csv
+T3 witness layer thickness,MOCK,MOCK,MOCK,MOCK,MOCK,MOCK,"MOCK value; not a measurement",raw/TC1-MOCK-01_P1_straight_WG0p5mm_1550nmTE.csv

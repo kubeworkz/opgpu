@@ -1,0 +1,6 @@
+source,MOCK_NOT_A_MEASUREMENT
+note,"MOCK placeholder raw file for TC1-MOCK-01. No instrument was used. Do not use these values."
+wavelength_nm,power_dbm,marker
+1530,MOCK,MOCK
+1550,MOCK,MOCK
+1565,MOCK,MOCK
