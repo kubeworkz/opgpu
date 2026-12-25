@@ -55,7 +55,9 @@ The TC1 ICD draft is [`OPGPU_TC1_INTERFACE_CONTROL_DOCUMENT.md`](OPGPU_TC1_INTER
 
 The TC1 test-fixture specification is [`OPGPU_TC1_TEST_FIXTURE_SPEC.md`](OPGPU_TC1_TEST_FIXTURE_SPEC.md). It covers the 3 fiber-array holders, the 100-pad breakout, the controller interface, and the independent over-temperature cut-off.
 
-Open items to close before design review: fiber-array connector and angle, pad access method, fixture connector, controller board and register map, PDK layer map, GDS revision, die package and attach.
+The TC1 controller register map draft is [`OPGPU_TC1_CONTROLLER_REGISTER_MAP.md`](OPGPU_TC1_CONTROLLER_REGISTER_MAP.md). It closes the ICD register-map item.
+
+Open items to close before design review: fiber-array connector and angle, pad access method, fixture connector, controller board and telemetry connector, PDK layer map, GDS revision, die package and attach.
 
 The system-level PCIe/OpenCL/OpenVINO interface stays at a modest rate and is not part of TC1. Use `OPGPU_TRANSCEIVER_PCIE5_STANDARD.md` and `hardware/pcie-bridge-opencl-openvino.md` as references.
 

@@ -73,7 +73,7 @@ The test fixture must provide:
 - A temperature-controlled stage at 25 °C ± 1 °C and an IR camera or reference thermometer check point.
 - A Class 1 enclosure with fiber feedthroughs and an interlock.
 
-Controller board for E2 checks: [TBD board and FPGA]. It uses the RTL blocks `opgpu_odd_controller_v2` and `opgpu_thermal_comp` after FPGA bring-up. Controller register map and telemetry connector: [TBD, separate document].
+Controller board for E2 checks: [TBD board and FPGA]. It uses the RTL blocks `opgpu_odd_controller_v2` and `opgpu_thermal_comp` after FPGA bring-up. Controller register map: [`OPGPU_TC1_CONTROLLER_REGISTER_MAP.md`](OPGPU_TC1_CONTROLLER_REGISTER_MAP.md) (draft v0.1). Telemetry connector: [TBD].
 
 ## 5. Thermal and safety interface
 
@@ -108,7 +108,7 @@ Controller board for E2 checks: [TBD board and FPGA]. It uses the RTL blocks `op
 | Fiber-array connector, polish, and angle | Layout freeze | [ ] | [ ] |
 | Pad access method | Layout freeze | [ ] | [ ] |
 | Fixture connector and breakout | Test fixture build | [ ] | [ ] |
-| Controller board and register map | E2 checks | [ ] | [ ] |
+| Controller board and telemetry connector | E2 checks | [ ] | [ ] |
 | PDK layer map | Layout start | [ ] | [ ] |
 | GDS revision | Layout freeze | [ ] | [ ] |
 | Die package and attach | Test fixture build | [ ] | [ ] |

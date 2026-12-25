@@ -52,7 +52,7 @@ Channel map: ch 1 M1 arm, ch 2 M2 arm, ch 3 R1 all-pass R = 30 µm, ch 4 R1 add-
 ## 4. Controller interface
 
 - Controller board: [TBD, FPGA or MCU]. Use the RTL blocks `opgpu_odd_controller_v2` and `opgpu_thermal_comp` after FPGA bring-up.
-- Register map and telemetry connector: [TBD, separate document].
+- Register map: [`OPGPU_TC1_CONTROLLER_REGISTER_MAP.md`](OPGPU_TC1_CONTROLLER_REGISTER_MAP.md) (draft v0.1). Telemetry connector: [TBD].
 - The controller must read back heater voltage and current, sensor voltage, and the cut-off state for each run.
 
 | Signal group | Count | Requirement |
@@ -113,7 +113,7 @@ Channel map: ch 1 M1 arm, ch 2 M2 arm, ch 3 R1 all-pass R = 30 µm, ch 4 R1 add-
 | Fiber-array connector, polish, and angle | Holder design | [ ] | [ ] |
 | Pad access method (probe or package) | Breakout design | [ ] | [ ] |
 | Fixture connector and cable plan | Breakout build | [ ] | [ ] |
-| Controller board and register map | E2 checks | [ ] | [ ] |
+| Controller board and telemetry connector | E2 checks | [ ] | [ ] |
 | Cut-off sites and response time | Safety review | [ ] | [ ] |
 | Stage package and clamp design | Fixture build | [ ] | [ ] |
 | Spare parts and consumables list | Fixture build | [ ] | [ ] |
