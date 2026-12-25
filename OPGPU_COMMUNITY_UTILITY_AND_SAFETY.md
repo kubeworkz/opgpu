@@ -355,9 +355,9 @@
 - "Optical Interconnects: Security Challenges" (IEEE Communications Surveys 2020).
 
 ### 4.4 OPGPU documentation
-- Transceiver specification: `OPGPU_TRANSCEPTOR_PCIE5_ESTANDAR.md`
-- Optical RAM mode: `OPGPU_TRANSCEPTOR_MODO_RAM_OPTICA.md`
-- Risk analysis: `ANALISIS_RIESGOS_POR_ESTRATEGIA.md`
+- Transceiver specification: `OPGPU_TRANSCEIVER_PCIE5_STANDARD.md`
+- Optical RAM mode: `OPGPU_TRANSCEIVER_OPTICAL_RAM_MODE.md`
+- Risk analysis: `RISK_ANALYSIS_BY_STRATEGY.md`
 
 ---
 

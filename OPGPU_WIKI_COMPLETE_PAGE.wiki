@@ -1,46 +1,46 @@
-{{Ficha de proyecto
-| nombre = Open Photonic GPU (OPGPU)
-| licencia = [[CC0|CC0 1.0 Universal (Public Domain)]]
-| tipo = [[hardware libre|Open hardware]] architecture / [[Computación óptica|optical computing]]
-| estado = Open technical specification and [[estado de la técnica|defensive prior art]] disclosure (''Prior Art'')
+{{Infobox project
+| name = Open Photonic GPU (OPGPU)
+| license = [[CC0|CC0 1.0 Universal (Public Domain)]]
+| type = [[open-source hardware|Open hardware]] architecture / [[optical computing]]
+| status = Open technical specification and [[prior art|defensive prior art]] disclosure (''Prior Art'')
 }}
 
-'''Open Photonic GPU (OPGPU)''' is an open technical specification and a [[estado de la técnica|defensive prior art]] (''Prior Art'') disclosure published under the [[CC0]] 1.0 Universal license for a disaggregated [[computación óptica|photonic computing]] accelerator. The architecture is designed to operate modularly as a [[unidad de procesamiento gráfico|graphics processing unit]] (GPU), a [[unidad de procesamiento neuronal|neural processing unit]] (NPU), a [[unidad de procesamiento tensorial|tensor processing unit]] (TPU), and extended memory ([[Compute Express Link|CXL]] RAM) without intellectual property royalties.<ref>Immutable technical disclosure on [https://doi.org/10.5281/zenodo.24323250 Zenodo (DOI 10.5281/zenodo.24323250)] and open-source code repository on [https://github.com/Eremosisima/multilambda-voxel-sim GitHub] (CC0 1.0 license).</ref>
+'''Open Photonic GPU (OPGPU)''' is an open technical specification and a [[prior art|defensive prior art]] (''Prior Art'') disclosure published under the [[CC0]] 1.0 Universal license for a disaggregated [[optical computing|photonic computing]] accelerator. The architecture is designed to operate modularly as a [[graphics processing unit|graphics processing unit]] (GPU), a [[neural processing unit|neural processing unit]] (NPU), a [[tensor processing unit|tensor processing unit]] (TPU), and extended memory ([[Compute Express Link|CXL]] RAM) without intellectual property royalties.<ref>Immutable technical disclosure on [https://doi.org/10.5281/zenodo.24323250 Zenodo (DOI 10.5281/zenodo.24323250)] and open-source code repository on [https://github.com/Eremosisima/multilambda-voxel-sim GitHub] (CC0 1.0 license).</ref>
 
 == Motivation and Thermodynamic Principles ==
 The design seeks to reduce market concentration in the [[semiconductor]] industry and to lower data center energy consumption through two physical pillars:
-* '''[[Principio de Landauer|Landauer's principle]] and [[computación reversible|reversible computing]]:''' In conventional [[CMOS]] electronics, irreversible erasure of information dissipates a minimum heat of <math>k_B T \ln 2</math> per bit. By replacing electronic switching with conservative optical [[interferencia|interference]] operations, electromagnetic energy is not destroyed or converted into [[efecto Joule|waste heat]]; instead, it is redirected constructively to specific output ports.<ref>Landauer, R. (1961). «Irreversibility and Heat Generation in the Computing Process». ''IBM Journal of Research and Development'', 5(3), 183–191. See also [[Principio de Landauer]].</ref>
-* '''Electro-optical decoupling:''' Moving the compute core off the server's electrical bus by [[fibra óptica|optical fiber]] removes the [[factor de forma (informática)|form factor]], weight, and thermal dissipation constraints of [[PCI Express]] slots.
+* '''[[Landauer's principle|Landauer's principle]] and [[reversible computing|reversible computing]]:''' In conventional [[CMOS]] electronics, irreversible erasure of information dissipates a minimum heat of <math>k_B T \ln 2</math> per bit. By replacing electronic switching with conservative optical [[wave interference|interference]] operations, electromagnetic energy is not destroyed or converted into [[Joule heating|waste heat]]; instead, it is redirected constructively to specific output ports.<ref>Landauer, R. (1961). «Irreversibility and Heat Generation in the Computing Process». ''IBM Journal of Research and Development'', 5(3), 183–191. See also [[Landauer's principle]].</ref>
+* '''Electro-optical decoupling:''' Moving the compute core off the server's electrical bus by [[optical fiber|optical fiber]] removes the [[form factor (design)|form factor]], weight, and thermal dissipation constraints of [[PCI Express]] slots.
 
 == 3-Level Disaggregated Architecture ==
 The system splits the electronic control and photonic processing functions into three independent physical levels:
 
 === Level 1: Electro-Optical Transducer Card (OPGPU-TX) ===
 Hosted in the host server through a [[PCI Express|PCIe]] 4.0 x16 / 5.0 x8 interface with [[SR-IOV]] virtualization support and the [[Compute Express Link|CXL]] protocol. It integrates:
-* A mid-range [[FPGA]] that handles sequencing of optical micro-operations (OMCC) and real-time [[controlador PID|PID]] calibration.
-* Local [[DDR4 SDRAM|DDR4]] cache memory (4–8 GB) to absorb data bursts and hide link [[latencia|latency]].
-* Standard modular [[QSFP|QSFP28]] / QSFP-DD cages operating in the [[banda C (infrarrojo)|telecom C-band]] (1530–1565 nm) with [[multiplexación por división de longitud de onda|wavelength-division multiplexing]] (16 WDM channels) and [[modulación por amplitud de pulsos|pulse-amplitude modulation]] ([[PAM-4]]) at 50 Gbps per channel (800 Gbps aggregate).
+* A mid-range [[FPGA]] that handles sequencing of optical micro-operations (OMCC) and real-time [[PID controller|PID]] calibration.
+* Local [[DDR4 SDRAM|DDR4]] cache memory (4–8 GB) to absorb data bursts and hide link [[latency (engineering)|latency]].
+* Standard modular [[QSFP|QSFP28]] / QSFP-DD cages operating in the [[optical communication|telecom C-band]] (1530–1565 nm) with [[wavelength-division multiplexing|wavelength-division multiplexing]] (16 WDM channels) and [[pulse-amplitude modulation|pulse-amplitude modulation]] ([[PAM-4]]) at 50 Gbps per channel (800 Gbps aggregate).
 
 === Level 2: Optical Fiber Link ===
-Interconnection through standard [[fibra óptica monomodo|single-mode optical fiber]] (SMF-28) cables 0.5 to 5 meters long with hermetic MPO-12/APC or LC/APC connectors ([[Grado de protección IP|IP68]] protection rating).
+Interconnection through standard [[single-mode optical fiber|single-mode optical fiber]] (SMF-28) cables 0.5 to 5 meters long with hermetic MPO-12/APC or LC/APC connectors ([[IP code|IP68]] protection rating).
 
 === Level 3: Remote Photonic Module and Immersion Cooling ===
-A purely passive compute core, free of active electrical circuits or exposed voltages. This feature lets the module be submerged directly in a tank of [[agua destilada|distilled water]] or [[agua desionizada|deionized water]] (with transparent biocidal additives) in [[convección|laminar recirculation]] at '''25.0 °C ± 0.1 °C'''. The liquid bath stabilizes the [[índice de refracción|refractive index]] of the polymer [[guía de onda|waveguides]] against environmental changes ([[termoóptico|thermo-optic]] coefficient <math>dn/dT</math>).
+A purely passive compute core, free of active electrical circuits or exposed voltages. This feature lets the module be submerged directly in a tank of [[distilled water|distilled water]] or [[purified water|deionized water]] (with transparent biocidal additives) in [[convection|laminar recirculation]] at '''25.0 °C ± 0.1 °C'''. The liquid bath stabilizes the [[refractive index|refractive index]] of the polymer [[waveguide|waveguides]] against environmental changes ([[thermo-optic effect|thermo-optic]] coefficient <math>dn/dT</math>).
 
 == Physical Foundations: Logic via Interferometric Membranes ==
-Logic and matrix processing are based on cavity [[optomecánica|optomechanics]] and on the optical phase shift introduced by micro-membranes suspended inside [[interferómetro de Fabry-Pérot|Fabry–Pérot cavities]] or coupled to [[interferómetro de Mach-Zehnder|Mach–Zehnder interferometers (MZI)]].<ref>Aspelmeyer, M., Kippenberg, T. J., & Marquardt, F. (2014). «Cavity optomechanics». ''Reviews of Modern Physics'', 86(4), 1391. See also [[Interferómetro de Fabry-Pérot]] and [[Interferómetro de Mach-Zehnder]].</ref>
+Logic and matrix processing are based on cavity [[optomechanics|optomechanics]] and on the optical phase shift introduced by micro-membranes suspended inside [[Fabry–Pérot interferometer|Fabry–Pérot cavities]] or coupled to [[Mach–Zehnder interferometer|Mach–Zehnder interferometers (MZI)]].<ref>Aspelmeyer, M., Kippenberg, T. J., & Marquardt, F. (2014). «Cavity optomechanics». ''Reviews of Modern Physics'', 86(4), 1391. See also [[Fabry–Pérot interferometer]] and [[Mach–Zehnder interferometer]].</ref>
 
 === Actuation and Optical Coupling Mechanisms ===
 To guarantee freedom to operate against packaging and switching patents, the design defines multiple alternative methods of mechanical actuation and passive coupling:
 
-* '''Direct Optical Actuation (All-Optical):''' Displacement of dielectric nanomembranes (<math>\text{Si}_3\text{N}_4</math> or optical elastomers) by [[presión de radiación|radiation pressure]] and gradient force from a secondary pump beam (980 nm or 1310 nm), without electrodes in the core.
-* '''Polymer Piezoelectric Actuation:''' Controlled deformation of flexible [[fluoruro de polivinilideno|polyvinylidene fluoride]] (PVDF) membranes driven by transparent micro-electrodes (ITO or [[grafeno|graphene]]).
+* '''Direct Optical Actuation (All-Optical):''' Displacement of dielectric nanomembranes (<math>\text{Si}_3\text{N}_4</math> or optical elastomers) by [[radiation pressure|radiation pressure]] and gradient force from a secondary pump beam (980 nm or 1310 nm), without electrodes in the core.
+* '''Polymer Piezoelectric Actuation:''' Controlled deformation of flexible [[polyvinylidene fluoride|polyvinylidene fluoride]] (PVDF) membranes driven by transparent micro-electrodes (ITO or [[grafeno|graphene]]).
 * '''Capacitive Electrostatic Actuation (NEMS):''' Switching with femtojoule voltage pulses between isolated plates inside the sealed micro-cavity.
 * '''Adiabatic Fiber-to-Sheet Coupling:''' Modal transition from SMF-28 fiber (8.2 µm core) to planar polymer waveguides through inverse tapers 500 µm to 2 mm long, passively aligned by V-grooves (''V-grooves'') and index-matched UV optical adhesive (<math>n \approx 1{,}48</math>) before depositing the Parylene-C barrier.
 * '''Optical Modular Arithmetic (WDM Bit-Slicing):''' Execution of high-precision operations (<code>INT8</code>, <code>FP16</code>) by splitting operands across multiple simultaneous C-band wavelengths using ternary 2-bit weights per membrane (<code>01</code> = <code>+1</code>, <code>10</code> = <code>-1</code>, <code>00</code> = <code>0/Z</code>), with intermediate electro-optical regeneration every 16 cascaded stages.
 
 === Evanescent Field Perturbation and Phase Shift ===
-When light confined by [[reflexión interna total|total internal reflection]] travels through a waveguide, a fraction of its electromagnetic field (the [[onda evanescente|evanescent wave]]) extends a few hundred nanometers outside the core. Moving an ultra-thin dielectric membrane (encapsulated in a sealed micro-cavity of dry air or [[vacío|vacuum]] to avoid [[viscosidad|viscosity]] damping from the coolant) into this evanescent zone changes the effective refractive index (<math>n_{\text{eff}}</math>) and produces a phase shift (<math>\Delta \phi</math>) governed by:
+When light confined by [[total internal reflection|total internal reflection]] travels through a waveguide, a fraction of its electromagnetic field (the [[onda evanescente|evanescent wave]]) extends a few hundred nanometers outside the core. Moving an ultra-thin dielectric membrane (encapsulated in a sealed micro-cavity of dry air or [[vacuum|vacuum]] to avoid [[viscosidad|viscosity]] damping from the coolant) into this evanescent zone changes the effective refractive index (<math>n_{\text{eff}}</math>) and produces a phase shift (<math>\Delta \phi</math>) governed by:
 
 :<math>\Delta \phi = \frac{4 \pi n_{\text{eff}} d \cos(\theta)}{\lambda}</math>
 
@@ -52,57 +52,57 @@ By controlling the displacement <math>d</math>, each node implements three nativ
 {| class="wikitable"
 ! Logic State !! Physical Condition (<math>d</math>) !! Optical Phenomenon !! Mathematical Operation
 |-
-| '''<code>+1</code> (High)''' || <math>d = m \frac{\lambda}{2 n_{\text{eff}}}</math> || [[Interferencia constructiva|Constructive interference]] || Maximum transmission / Positive weight
+| '''<code>+1</code> (High)''' || <math>d = m \frac{\lambda}{2 n_{\text{eff}}}</math> || [[wave interference|Constructive interference]] || Maximum transmission / Positive weight
 |-
-| '''<code>-1</code> (Low)''' || <math>d = (2m + 1) \frac{\lambda}{4 n_{\text{eff}}}</math> || [[Interferencia destructiva|Destructive interference]] || Cancellation / Differential negative weight
+| '''<code>-1</code> (Low)''' || <math>d = (2m + 1) \frac{\lambda}{4 n_{\text{eff}}}</math> || [[wave interference|Destructive interference]] || Cancellation / Differential negative weight
 |-
 | '''<code>0</code> / <code>Z</code> (Bypass)''' || <math>d > 2\lambda</math> (outside the evanescent field) || No interaction (transparent) || Free pass with no perturbation or loss
 |}
 
 === Photonic Memory Hierarchy and Active Compounds ===
-To store synaptic weights, intermediate states, and calibration parameters directly in the optical domain without relying on proprietary metallurgical processes, the polymer sheets integrate three memory levels based on standard chemical compounds and [[material de cambio de fase|phase-change materials]] (PCM) deposited as micro-patches on the waveguides:
+To store synaptic weights, intermediate states, and calibration parameters directly in the optical domain without relying on proprietary metallurgical processes, the polymer sheets integrate three memory levels based on standard chemical compounds and [[phase-change material|phase-change materials]] (PCM) deposited as micro-patches on the waveguides:
 
 {| class="wikitable"
 ! Level !! Active Compound !! Memory Type !! Physical Mechanism and Control Wavelength
 |-
 
-| '''M1 (Non-Volatile Weights)''' || [[Trisulfuro de antimonio|Antimony trisulfide]] (<math>\text{Sb}_2\text{S}_3</math>) || Persistent (weight storage) || Amorphous–crystalline phase change (250–300 °C) with high index contrast (<math>\Delta n \approx 0{,}60</math>) and ultra-low absorption (<math>k < 10^{-5}</math>) at 1550 nm. Write/erase by auxiliary visible laser pulses (450–638 nm) and lossless read in the C-band.
+| '''M1 (Non-Volatile Weights)''' || [[antimony trisulfide|Antimony trisulfide]] (<math>\text{Sb}_2\text{S}_3</math>) || Persistent (weight storage) || Amorphous–crystalline phase change (250–300 °C) with high index contrast (<math>\Delta n \approx 0{,}60</math>) and ultra-low absorption (<math>k < 10^{-5}</math>) at 1550 nm. Write/erase by auxiliary visible laser pulses (450–638 nm) and lossless read in the C-band.
 |-
 
-| '''M2 (Ultra-Fast Buffer)''' || [[Dióxido de vanadio|Vanadium dioxide]] (<math>\text{VO}_2</math>) || High-resistance volatile (active cache) || Insulator–metal transition (MIT) around 67 °C with nanosecond switching, picojoule consumption, and endurance above <math>10^7</math> cycles. Kept near its hysteresis window (~55–65 °C local) by continuous optical bias against the 25 °C thermal bath.
+| '''M2 (Ultra-Fast Buffer)''' || [[vanadium dioxide|Vanadium dioxide]] (<math>\text{VO}_2</math>) || High-resistance volatile (active cache) || Insulator–metal transition (MIT) around 67 °C with nanosecond switching, picojoule consumption, and endurance above <math>10^7</math> cycles. Kept near its hysteresis window (~55–65 °C local) by continuous optical bias against the 25 °C thermal bath.
 |-
 
-| '''M3 (Calibration / Trim)''' || [[Azobenceno|Azobenzene]] and [[Espiropirano|Spiropyran]] || Analog rewritable (fine tuning) || Direct doping into the polymer matrix (SU-8 / PMMA) that continuously changes the refractive index by reversible [[fotoisomerización|photoisomerization]]. Write with UV radiation (365 nm); erase or retune with visible light.
+| '''M3 (Calibration / Trim)''' || [[Azobenceno|Azobenzene]] and [[Espiropirano|Spiropyran]] || Analog rewritable (fine tuning) || Direct doping into the polymer matrix (SU-8 / PMMA) that continuously changes the refractive index by reversible [[photoisomerization|photoisomerization]]. Write with UV radiation (365 nm); erase or retune with visible light.
 |}
 
 * '''Auxiliary Write Multiplexing (Visible/UV Band + C-Band):''' Because <math>\text{Sb}_2\text{S}_3</math> and the photochromic dopants are practically transparent in the near infrared to avoid attenuating the computation, the '''1530–1565 nm (C-band)''' channels are reserved exclusively for read and matrix computation, while programming and calibration of the M1–M3 cells are performed by auxiliary pump beams in the visible/UV spectrum (365–638 nm) coupled at the header of each sheet.
 
 == Volumetric Topology and Accessible Manufacturing ==
-To avoid leading-edge silicon [[fotolitografía|lithography]] and sub-micrometer assembly processes, the project defines two topologies that can be made with optical [[polímero|polymers]] and additive manufacturing:
+To avoid leading-edge silicon [[photolithography|lithography]] and sub-micrometer assembly processes, the project defines two topologies that can be made with optical [[polymer|polymers]] and additive manufacturing:
 
 === Continuous Accordion-Folded Sheet ===
-* '''Structure without internal joints:''' A single continuous flexible polymer sheet (e.g. 10 cm × 100 cm) is made by [[litografía blanda|soft lithography]] or hot embossing (''hot embossing''), and folded in accordion style (bend radii <math>\ge 5\text{ mm}</math>) with separator combs made by [[impresión 3D|3D printing]] ([[PETG]] or [[acrilonitrilo estireno acrilato|ASA]]) that guide the laminar flow of cooling water.
+* '''Structure without internal joints:''' A single continuous flexible polymer sheet (e.g. 10 cm × 100 cm) is made by [[soft lithography|soft lithography]] or hot embossing (''hot embossing''), and folded in accordion style (bend radii <math>\ge 5\text{ mm}</math>) with separator combs made by [[3D printing|3D printing]] ([[PETG]] or [[acrylonitrile styrene acrylate|ASA]]) that guide the laminar flow of cooling water.
 * '''Attenuation budget:''' Because polymer waveguides have propagation loss of ~0.25 dB/cm at 1550 nm, routing is organized in transverse passes of at most '''15 cm''', keeping total insertion loss below '''16.5 dB'''.
-* '''3D «Extruded Brush» Variant:''' Vertical polymer fins connected to a common base through 45° slanted bevels encapsulated in air micro-chambers (<math>n \approx 1,0</math>), satisfying [[ley de Snell|Snell's law]] to ensure [[reflexión interna total|total internal reflection]] (<math>\theta_c = \arcsin(1{,}0 / 1{,}57) \approx 39{,}5^\circ < 45^\circ</math>).
+* '''3D «Extruded Brush» Variant:''' Vertical polymer fins connected to a common base through 45° slanted bevels encapsulated in air micro-chambers (<math>n \approx 1,0</math>), satisfying [[Snell's law|Snell's law]] to ensure [[total internal reflection|total internal reflection]] (<math>\theta_c = \arcsin(1{,}0 / 1{,}57) \approx 39{,}5^\circ < 45^\circ</math>).
 
 === Batch Manufacturing Protocol ===
 # '''Optical core (Core):''' Photosensitive epoxy resin [[SU-8]] 2002 (<math>n \approx 1{,}57</math>) or [[polimetilmetacrilato|PMMA]] (<math>n \approx 1{,}48</math>) structured by [[ultravioleta|ultraviolet]] radiation (365 nm).
-# '''Sacrificial inserts:''' Water-soluble [[alcohol polivinílico|polyvinyl alcohol]] (PVA) printed structures reserve the air micro-cavities for the membranes and TIR mirrors.
+# '''Sacrificial inserts:''' Water-soluble [[polyvinyl alcohol|polyvinyl alcohol]] (PVA) printed structures reserve the air micro-cavities for the membranes and TIR mirrors.
 # '''Encapsulation (Cladding):''' Batch immersion in [[polidimetilsiloxano|polydimethylsiloxane]] (PDMS, <math>n \approx 1{,}40</math>) thermally cured at 80 °C, followed by aqueous dissolution of the PVA inserts.
 # '''Hydrophobic barrier:''' External deposition of [[parileno|Parylene-C]] to prevent water vapor permeation and polymer swelling during long immersion.
 
 === Membrane and Memory Layer Manufacturing (Batch Process) ===
 The batch manufacturing process (''batch'') integrates the micro-membrane logic gates and three photonic memory levels directly on the polymer sheet:
 # '''Waveguide and membrane definition:''' On the polymer substrate (SU-8 2002 or PMMA doped for M3 calibration), the waveguides and flexible micro-membranes (PVDF with transparent graphene/ITO electrodes, or pure dielectric membranes for direct optical actuation) are structured.
-# '''Micro-cavities with sacrificial inserts:''' Water-soluble [[alcohol polivinílico|polyvinyl alcohol]] (PVA) spacers are deposited around each membrane to define a sub-micrometer air gap.
+# '''Micro-cavities with sacrificial inserts:''' Water-soluble [[polyvinyl alcohol|polyvinyl alcohol]] (PVA) spacers are deposited around each membrane to define a sub-micrometer air gap.
 # '''Encapsulation and release:''' The sheet is coated with PDMS cured at 80 °C, and distilled water is circulated through wash micro-channels to dissolve the PVA, leaving the membranes suspended in hermetic capsules isolated from the external coolant.
 # '''Memory patch deposition and sealing:''' Using a low-temperature shadow mask, micro-patches of <math>\text{Sb}_2\text{S}_3</math> and <math>\text{VO}_2</math> are deposited on the waveguides, and the whole assembly is finally sealed with an external film of [[parileno|Parylene-C]].
 
 == Immersion Manufacturing Flow with Density Adjustment (Density Sandwich) ==
 
-Acrylates shrink by 8% to 12% in volume when they polymerize, increasing their density ($\rho_{\text{pol}} > \rho_{\text{monómero}}$). The first solid layer must remain suspended in perfect gravitational equilibrium, exactly at the interface:
+Acrylates shrink by 8% to 12% in volume when they polymerize, increasing their density ($\rho_{\text{pol}} > \rho_{\text{monomer}}$). The first solid layer must remain suspended in perfect gravitational equilibrium, exactly at the interface:
 
-$\rho_{\text{Fase Inferior}} > \rho_{\text{Polímero Sólido}} > \rho_{\text{Fase Superior}}$
+$\rho_{\text{Lower Phase}} > \rho_{\text{Solid Polymer}} > \rho_{\text{Upper Phase}}$
 
 
 {| class="wikitable"
@@ -121,7 +121,7 @@ $\rho_{\text{Fase Inferior}} > \rho_{\text{Polímero Sólido}} > \rho_{\text{Fas
 * 40 wt% $\text{NaBr}$ solution: $\rho = 1.42\ \text{g/cm}^{3}$
 
 '''Phase B (upper organic phase, lightened):''' dilute with 30% by volume of ethyl acetate ($\rho = 0.90\ \text{g/cm}^{3}$) or hexane/toluene ($\rho = 0.87\ \text{g/cm}^{3}$):
-* Mixture calculation: $\rho_{\text{Fase B}} = (0.70 \times 1.18) + (0.30 \times 0.90) = 1.096\ \text{g/cm}^{3}$
+* Mixture calculation: $\rho_{\text{Phase B}} = (0.70 \times 1.18) + (0.30 \times 0.90) = 1.096\ \text{g/cm}^{3}$
 
 Inequality check: $1.42 > 1.34 > 1.096$ (and $1.42 > 1.14$, $1.42 > 1.21$ for O2 and E4).
 
@@ -193,9 +193,9 @@ Inequality check: $1.42 > 1.34 > 1.096$ (and $1.42 > 1.14$, $1.42 > 1.21$ for O2
 </pre>
 
 === Passive Optical Self-Discovery (ODD) ===
-Inspired by the [[Extended Display Identification Data|EDID]] protocol, each remote module carries a passive optical tag at its input, <math>2 \times 2\text{ mm}</math> in size, based on [[red de difracción de Bragg|fiber Bragg gratings (FBG)]] or calibrated time-delay loops. On receiving an interrogation pilot pulse, the tag returns a 32-bit frame (''Optical Device Descriptor'') without any electrical power in the tank:
+Inspired by the [[Extended Display Identification Data|EDID]] protocol, each remote module carries a passive optical tag at its input, <math>2 \times 2\text{ mm}</math> in size, based on [[fiber Bragg grating|fiber Bragg gratings (FBG)]] or calibrated time-delay loops. On receiving an interrogation pilot pulse, the tag returns a 32-bit frame (''Optical Device Descriptor'') without any electrical power in the tank:
 * '''Bits 0–3 (<code>ARCH_FAMILY</code>):''' Physical topology (<code>0x1</code> Accordion Sheet, <code>0x2</code> 3D Brush).
-* '''Bits 4–7 (<code>LOGIC_TYPE</code>):''' Compute mechanism (<code>0x1</code> Fabry–Pérot Membranes, <code>0x2</code> MZI Lattices + [[material de cambio de fase|PCM]] <math>\text{Sb}_2\text{S}_3</math>).
+* '''Bits 4–7 (<code>LOGIC_TYPE</code>):''' Compute mechanism (<code>0x1</code> Fabry–Pérot Membranes, <code>0x2</code> MZI Lattices + [[phase-change material|PCM]] <math>\text{Sb}_2\text{S}_3</math>).
 * '''Bits 8–15 (<code>SHEET_COUNT</code>):''' Number of active sheets installed (1 to 32).
 * '''Bits 16–23 (<code>LINK_BUDGET_DB</code>):''' Expected nominal attenuation in steps of 0.25 dB to automatically calibrate laser gain.
 * '''Bits 24–31 (<code>CAPABILITY_FLAGS</code>):''' Enabled profiles (CXL RAM, OpenCL GPU, OpenVINO NPU/TPU).
@@ -223,16 +223,16 @@ Communication between the operating system driver and the programmable logic of 
 |}
 
 === Cross-Loopback Test Mode ===
-If the transducer detects no optical return after 10 ms (tank disconnected), the internal matrix automatically switches the transmit channels to the cross-connected receivers (<code>TX1 → RX2</code> and <code>TX2 → RX1</code>) through a fixed 12 dB optical attenuator, enabling [[tasa de error de bits|bit error rate]] (BER) self-diagnostics, PID calibration, and hardware emulation without external peripherals.
+If the transducer detects no optical return after 10 ms (tank disconnected), the internal matrix automatically switches the transmit channels to the cross-connected receivers (<code>TX1 → RX2</code> and <code>TX2 → RX1</code>) through a fixed 12 dB optical attenuator, enabling [[bit error rate|bit error rate]] (BER) self-diagnostics, PID calibration, and hardware emulation without external peripherals.
 
 == Software Ecosystem and Validation (Suites S1–S4) ==
 The software environment relies on open standards with no proprietary licenses:
-* '''Kernel Driver and RTL:''' PCIe module for the [[núcleo Linux|Linux kernel]] (<code>opgpu_pci_drv.c</code>) and state machine in [[Verilog]] (<code>opgpu_odd_controller.v</code>) that handle the ODD protocol and the laser safety cutoff on hot disconnection.
+* '''Kernel Driver and RTL:''' PCIe module for the [[Linux kernel|Linux kernel]] (<code>opgpu_pci_drv.c</code>) and state machine in [[Verilog]] (<code>opgpu_odd_controller.v</code>) that handle the ODD protocol and the laser safety cutoff on hot disconnection.
 * '''AI Acceleration and Parallel Computing:''' Native [[OpenVINO]] plugin that quantizes convolutional and matrix layers (<code>MatMul</code>) to ternary 2-bit weights, and an ICD bridge for [[OpenCL]] 3.0 based on [[SPIR-V]] / PoCL.
 * '''Validation by Operating Profile:''' The physical and system simulations (Suites S1–S4) independently evaluate four roles:
   # ''Optical RAM (CXL.mem):'' Time-of-flight latency of ~24.5 ns (2 m link + E/O conversion) and bandwidth of 100 GB/s.
   # ''Optical GPU (OpenCL):'' Parallel vector processing over 16 WDM channels (~32 TOPS per sheet).
-  # ''Optical NPU (OpenVINO):'' Ternary convolutional inference with [[error cuadrático medio|mean squared error]] (MSE) below <math>10^{-4}</math>.
+  # ''Optical NPU (OpenVINO):'' Ternary convolutional inference with [[mean squared error|mean squared error]] (MSE) below <math>10^{-4}</math>.
   # ''Optical TPU (Systolic Array):'' Dense tensor multiplication with [[similitud coseno|cosine similarity]] above 0.999 against [[coma flotante|FP32]] precision.
 
 == Algorithmic Stack Adapted to Polymers and Dynamic Calibration ==
@@ -241,7 +241,7 @@ Because photonic sheets made with optical polymers (SU-8, PMMA, fluorinated acry
 === Closed-Loop Thermal Compensation via Pilot Tone ===
 Although the deionized water bath stabilizes the overall tank temperature at 25.0 °C ± 0.1 °C, localized dissipation during dense matrix computations induces transient thermal gradients in the polymer core. To correct them without Peltier cells:
 
-* '''WDM Pilot Channel:''' Inside the array of 16 C-band lasers, a dedicated wavelength (<math>\lambda_{\text{piloto}}</math>) is routed in parallel with the compute waveguides without data modulation.
+* '''WDM Pilot Channel:''' Inside the array of 16 C-band lasers, a dedicated wavelength (<math>\lambda_{\text{pilot}}</math>) is routed in parallel with the compute waveguides without data modulation.
 * '''Phase Shift Estimation and Digital Pre-distortion:''' Every 10–100 μs, the OPGPU-TX level FPGA samples the phase drift <math>\Delta\phi(T)</math> of the pilot tone, governed by:
 
 :<math>\Delta\phi(T) = \frac{2\pi L}{\lambda} \left( \frac{dn}{dT} + n\alpha_{\text{CTE}} \right) \Delta T</math>
@@ -268,7 +268,7 @@ To avoid permanent alteration of the refractive index in the photochromic calibr
 ! Polymer Physical Phenomenon !! Impact on Computation !! Open Algorithmic Solution (OMCC)
 |-
 
-| '''High thermo-optic coefficient (<math>dn/dT</math>)''' || Phase drift in Fabry–Pérot and MZI cavities || WDM pilot tone (<math>\lambda_{\text{piloto}}</math>) + inverse pre-distortion matrix <math>C^{-1}(\Delta\phi)</math>
+| '''High thermo-optic coefficient (<math>dn/dT</math>)''' || Phase drift in Fabry–Pérot and MZI cavities || WDM pilot tone (<math>\lambda_{\text{pilot}}</math>) + inverse pre-distortion matrix <math>C^{-1}(\Delta\phi)</math>
 |-
 
 | '''Attenuation (~0.25 dB/cm) and bend radius''' || Signal-to-noise ratio degradation on long paths || Selective topological mapping by layer sensitivity (FP16 vs. INT4/INT8)
@@ -280,14 +280,14 @@ To avoid permanent alteration of the refractive index in the photochromic calibr
 == Interfacial Photopolymerization by Donor–Acceptor Complexes (EDA) ==
 To define the optical core with sub-nanometer roughness and without relying on electron-beam lithography equipment or deep-focus femtosecond lasers, sheet manufacturing uses a '''two-phase interfacial photopolymerization process mediated by charge-transfer complexes (EDA / CTC)'''.
 
-{{Ficha de tecnología
-| nombre = Interfacial photopolymerization by donor–acceptor complexes
-| campo = [[Fotoquímica|Photochemistry]], [[Fotónica|Photonics]], [[Nanoelectrónica|Nanoelectronics]]
+{{Infobox technology
+| name = Interfacial photopolymerization by donor–acceptor complexes
+| field = [[photochemistry|Photochemistry]], [[photonics|Photonics]], [[nanoelectronics|Nanoelectronics]]
 
-| aplicaciones = Fabrication of polymer [[guía de ondas|waveguides]] and sub-diffraction circuits
+| applications = Fabrication of polymer [[waveguide|waveguides]] and sub-diffraction circuits
 }}
 
-'''Interfacial photopolymerization mediated by donor–acceptor (EDA) complexes''' is a maskless additive manufacturing and [[nanolitografía|nanolithography]] technique that uses a localized photochemical reaction at the boundary between two immiscible liquids to synthesize optical and electronic polymer structures.<ref>{{Cita publicación |título=Open Photonic GPU (OPGPU) Interfacial Optics & Nanoelectronics Manufacturing Protocol |publicación=Technical Disclosure Commons |año=2026 |url=https://tdcommons.org}}</ref> The method is proposed as a low-cost alternative to conventional silicon [[fotolitografía|lithography]], combining two-stage orthogonal curing processes and reflective optics to reach sub-micrometer resolutions.
+'''Interfacial photopolymerization mediated by donor–acceptor (EDA) complexes''' is a maskless additive manufacturing and [[nanolithography|nanolithography]] technique that uses a localized photochemical reaction at the boundary between two immiscible liquids to synthesize optical and electronic polymer structures.<ref>{{cite journal |title=Open Photonic GPU (OPGPU) Interfacial Optics & Nanoelectronics Manufacturing Protocol |journal=Technical Disclosure Commons |year=2026 |url=https://tdcommons.org}}</ref> The method is proposed as a low-cost alternative to conventional silicon [[photolithography|lithography]], combining two-stage orthogonal curing processes and reflective optics to reach sub-micrometer resolutions.
 
 === Self-Limiting Photochemical Mechanism ===
 The method segregates the photoactive components into two immiscible liquid phases at rest:
@@ -317,7 +317,7 @@ The method segregates the photoactive components into two immiscible liquid phas
 </pre>
 
 === Dimensional Control and Roughness ===
-The vertical thickness of the polymerized film (<math>\delta_z</math>) is governed by [[leyes de Fick|Fickian interdiffusion]] before light exposure (<math>\delta_z(t) \approx 2\sqrt{D_{\text{eff}} \cdot t_{\text{diff}}}</math>), producing a continuous graded [[índice de refracción|refractive index]] profile (GRIN). Also, because the liquid boundary is governed by [[tensión superficial|surface tension]], the walls of the resulting structures have root-mean-square roughness below 2 nm, which reduces [[dispersión (física)|optical scattering]] losses compared with mechanical molding.
+The vertical thickness of the polymerized film (<math>\delta_z</math>) is governed by [[Fick's laws of diffusion|Fickian interdiffusion]] before light exposure (<math>\delta_z(t) \approx 2\sqrt{D_{\text{eff}} \cdot t_{\text{diff}}}</math>), producing a continuous graded [[refractive index|refractive index]] profile (GRIN). Also, because the liquid boundary is governed by [[surface tension|surface tension]], the walls of the resulting structures have root-mean-square roughness below 2 nm, which reduces [[light scattering|optical scattering]] losses compared with mechanical molding.
 
 === Theoretical Support and Design Parameters ===
 The optical and dimensional feasibility of the process rests on four fundamental physical models for C-band (1550 nm) operation:
@@ -385,7 +385,7 @@ The spatial selectivity of polymerization at the liquid–liquid boundary and th
 # '''Sub-Diffraction Nanolithography with a Concave Mirror:''' Projecting the 405 nm pattern through a submerged concave reflective mirror (<math>\text{NA} = 1.25</math>, no chromatic aberration) and adding radical inhibitors to Phase A (dissolved oxygen, TEMPO, or hydroquinone) to set a chemical threshold at 95% of peak intensity (<math>I_{\text{th}}/I_0 = 0.95</math>) trims the effective feature width from the Abbe limit (162 nm) down to '''~44 nm'''.
 
 === Orthogonal Vulcanization, f-CNT/h-BN Dissipation, and Multilayer Integrity ===
-To prevent internal shrinkage and improve the thermal and chemical stability of the fabricated structures, the formulations include orthogonal functional groups (such as allyl groups or epoxy rings from glycidyl methacrylate) that remain inactive during visible-light exposure. After the unreacted liquid phases are washed out, the parts undergo a later [[vulcanización|vulcanization]] step of thermal or chemical crosslinking with elastomeric coatings (such as [[polidimetilsiloxano|polydimethylsiloxane]]), consolidating a definitive thermoset network.
+To prevent internal shrinkage and improve the thermal and chemical stability of the fabricated structures, the formulations include orthogonal functional groups (such as allyl groups or epoxy rings from glycidyl methacrylate) that remain inactive during visible-light exposure. After the unreacted liquid phases are washed out, the parts undergo a later [[vulcanization|vulcanization]] step of thermal or chemical crosslinking with elastomeric coatings (such as [[polidimetilsiloxano|polydimethylsiloxane]]), consolidating a definitive thermoset network.
 
 To consolidate the mechanical structure and remove heat without compromising the lower layers:
 * '''Optical/Electrical Isolation and Thermal Mantle:''' After curing the core with orthogonal allyl/epoxy groups (10 mol%), a pure PDMS barrier '''2.5 µm''' thick is poured (isolating the 1.5 µm evanescent wave), followed by an outer layer of PDMS loaded with '''1.0% silane-functionalized multiwalled carbon nanotubes (f-CNT / VTES or GPTMS) + 5.0% hexagonal boron nitride nanoplates (h-BN)'''. Vulcanizing at 95–110 °C creates a monolithic covalent network that raises the effective thermal conductivity from <math>0.20</math> to '''1.85 W/m·K (9.25×)''', reducing the thermal rise under maximum load from <math>+4.2\ ^\circ\text{C}</math> to '''+0.45 °C''' in the 25.0 °C water bath.
@@ -559,7 +559,7 @@ Depending on the chemical composition of the liquid phases and the optical proje
 ! Variant !! Polar phase (Phase A) !! Organic phase (Phase B) !! Resulting material
 |-
 
-| '''Optics (Systems O1/O2)''' || Sulfinate salts or thiol compounds || Fluorinated acrylates (TFEMA/EGDMA) or TPGDA + acceptor || Low-attenuation dielectric [[Guía de ondas|waveguide]] in the C-band (1550 nm)
+| '''Optics (Systems O1/O2)''' || Sulfinate salts or thiol compounds || Fluorinated acrylates (TFEMA/EGDMA) or TPGDA + acceptor || Low-attenuation dielectric [[waveguide|waveguide]] in the C-band (1550 nm)
 |-
 
 | '''Organic electronics (System E1)''' || Polystyrene sulfonate (PSS) + iodonium salt || [[3,4-etilendioxitiofeno|3,4-ethylenedioxythiophene]] (EDOT) in organic solvent || Conductive [[PEDOT:PSS]] tracks
@@ -587,7 +587,7 @@ For the full detail of Michaelis–Menten kinetic equations, Bernards–Malliara
 
 === Low-Cost Static Synthesis and Sequential Channel Isolation (CC0 1.0 Prior Art) ===
 
-To guarantee freedom to operate (''Freedom to Operate'') in the public domain ('''CC0 1.0''') and avoid patented or high-cost optomechanical equipment, the '''OPGPU''' architecture defines a 100% static manufacturing protocol (< 350 USD) coupled to the «Density Sandwich» (<math>\rho_{\text{Fase Inferior}} > \rho_{\text{Polímero Sólido}} > \rho_{\text{Fase Superior}}</math>).
+To guarantee freedom to operate (''Freedom to Operate'') in the public domain ('''CC0 1.0''') and avoid patented or high-cost optomechanical equipment, the '''OPGPU''' architecture defines a 100% static manufacturing protocol (< 350 USD) coupled to the «Density Sandwich» (<math>\rho_{\text{Lower Phase}} > \rho_{\text{Solid Polymer}} > \rho_{\text{Upper Phase}}</math>).
 
 ==== Static Optical Architectures on a Two-Phase Interface ====
 
@@ -661,21 +661,21 @@ Open technical specification and defensive prior art (''Prior Art'') disclosure 
 # '''Microbial Consortia for Nitrogen Fixation:''' Encapsulation of natural endophytes with Nod factors for biofertilization in cereals.
 
 == See also ==
-* [[Computación óptica]]
-* [[Fotónica de silicio]]
-* [[Nanolitografía]]
-* [[Hardware libre]]
-* [[Interferómetro de Fabry-Pérot]]
-* [[Principio de Landauer]]
+* [[optical computing]]
+* [[silicon photonics]]
+* [[nanolithography]]
+* [[open-source hardware]]
+* [[Fabry–Pérot interferometer]]
+* [[Landauer's principle]]
 * [[OpenCL]]
 * [[OpenVINO]]
 
 == References ==
-{{Listaref}}
+{{Reflist}}
 
-[[Categoría:Computación óptica]]
-[[Categoría:Hardware libre]]
-[[Categoría:Arquitectura de computadoras]]
-[[Categoría:Fotónica]]
-[[Categoría:Fotoquímica]]
-[[Categoría:Nanotecnología]]
+[[Category:Optical computing]]
+[[Category:Open-source hardware]]
+[[Category:Computer architecture]]
+[[Category:Photonics]]
+[[Category:Photochemistry]]
+[[Category:Nanotechnology]]

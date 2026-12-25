@@ -598,10 +598,10 @@ clRegisterGPIODDevice(temp_sensor, &sensor_id, &sensor_cert);
 - **SFP/QSFP transceivers:** optical modules for networking.
 
 ### 10.3 OPGPU documentation
-- Core transceiver: `OPGPU_TRANSCEPTOR_PCIE5_ESTANDAR.md`
-- Optical RAM mode: `OPGPU_TRANSCEPTOR_MODO_RAM_OPTICA.md`
-- Utility and safety: `OPGPU_UTILIDAD_COMUNITARIA_Y_SEGURIDAD.md`
-- Architecture: `ARQUITECTURA_DISAGGREGATED.md`
+- Core transceiver: `OPGPU_TRANSCEIVER_PCIE5_STANDARD.md`
+- Optical RAM mode: `OPGPU_TRANSCEIVER_OPTICAL_RAM_MODE.md`
+- Utility and safety: `OPGPU_COMMUNITY_UTILITY_AND_SAFETY.md`
+- Architecture: `DISAGGREGATED_ARCHITECTURE.md`
 
 ---
 

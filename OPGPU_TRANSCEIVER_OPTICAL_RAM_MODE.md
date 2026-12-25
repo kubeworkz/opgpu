@@ -1,7 +1,7 @@
 # OPGPU PCIe 5.0 Transceiver — Optical RAM Mode (Memory Extension)
 
 > **Version:** 1.0-draft (2026-11-19)
-> **Status:** conceptual specification, complementary to the `OPGPU_TRANSCEPTOR_PCIE5_ESTANDAR.md` document.
+> **Status:** conceptual specification, complementary to the `OPGPU_TRANSCEIVER_PCIE5_STANDARD.md` document.
 > **Goal:** extend the OPGPU transceiver so that it also acts as **optical extended memory** (optical RAM) in addition to a compute accelerator, letting the host use the photonic module memory (M1 PCM, M2 VO2) as expanded memory with direct access.
 
 ---
@@ -520,9 +520,9 @@ cl_mem shared_buffer = clCreateBufferOPGPU(context, CL_OPGPU_MEM_M2_VO2,
 - **JEDEC DDR5/LPDDR5:** DRAM memory standards.
 
 ### 10.3 OPGPU documentation
-- Transceiver specification: `OPGPU_TRANSCEPTOR_PCIE5_ESTANDAR.md`
-- Disaggregated architecture: `ARQUITECTURA_DISAGGREGATED.md`
-- Risk analysis: `ANALISIS_RIESGOS_POR_ESTRATEGIA.md`
+- Transceiver specification: `OPGPU_TRANSCEIVER_PCIE5_STANDARD.md`
+- Disaggregated architecture: `DISAGGREGATED_ARCHITECTURE.md`
+- Risk analysis: `RISK_ANALYSIS_BY_STRATEGY.md`
 
 ---
 

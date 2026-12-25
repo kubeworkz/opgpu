@@ -1,25 +1,25 @@
-{{Ficha de proyecto|nombre=Open Photonic GPU (OPGPU)|licencia=[[CC0|CC0 1.0 Universal (Dominio Público)]]|tipo=Arquitectura de hardware abierto / Computación fotónica}}
+{{Infobox project|name=Open Photonic GPU (OPGPU)|license=[[CC0|CC0 1.0 Universal (Public Domain)]]|type=Open hardware architecture / Photonic computing}}
 
-'''Open Photonic GPU (OPGPU)''' es una especificación técnica abierta y divulgación de arte previo defensivo (''Prior Art'') para un acelerador de [[computación óptica|computación fotónica]] desagregado, diseñado para operar como [[unidad de procesamiento gráfico]] (GPU), [[unidad de procesamiento neuronal]] (NPU), [[unidad de procesamiento tensorial]] (TPU) y memoria extendida ([[Compute Express Link|CXL]] RAM) sin regalías de propiedad intelectual.<ref>Registro inmutable en Zenodo: DOI 10.5281/zenodo.24323250 (Licencia CC0 1.0).</ref>
+'''Open Photonic GPU (OPGPU)''' is an open technical specification and a defensive prior art (''Prior Art'') disclosure for a disaggregated [[optical computing|photonic computing]] accelerator, designed to operate as a [[graphics processing unit]] (GPU), a [[neural processing unit]] (NPU), a [[tensor processing unit]] (TPU), and extended memory ([[Compute Express Link|CXL]] RAM) without intellectual property royalties.<ref>Immutable record on Zenodo: DOI 10.5281/zenodo.24323250 (CC0 1.0 License).</ref>
 
-== Arquitectura Desagregada de 3 Niveles ==
-Para superar las restricciones térmicas y de factor de forma de las tarjetas [[PCI Express|PCIe]] convencionales, el sistema separa la electrónica activa del núcleo óptico pasivo mediante un enlace de [[fibra óptica]]:
-* '''Nivel 1 — Tarjeta Transductora Electro-Óptica (OPGPU-TX):''' Basada en una [[FPGA]] de gama media, memoria caché DDR4 local y jaulas estándar [[QSFP|QSFP28]] operando en banda C (1530–1565 nm) con [[multiplexación por división de longitud de onda]] (16 canales WDM a 50 Gbps PAM-4).
-* '''Nivel 2 — Enlace Óptico por Fibra:''' Cables monomodo SMF-28 (0,5 a 5 metros) con conectores herméticos IP68.
-* '''Nivel 3 — Módulo Fotónico Remoto Sumergido:''' Núcleo óptico pasivo desprovisto de electrónica activa, sumergido en un tanque con [[agua destilada]] termorregulada a 25,0 °C ± 0,1 °C para estabilizar el índice de refracción.
+== 3-Level Disaggregated Architecture ==
+To overcome the thermal and form-factor constraints of conventional [[PCI Express|PCIe]] cards, the system separates the active electronics from the passive optical core through an [[optical fiber]] link:
+* '''Level 1 — Electro-Optical Transducer Card (OPGPU-TX):''' Based on a mid-range [[FPGA]], local DDR4 cache memory, and standard [[QSFP|QSFP28]] cages operating in the C band (1530–1565 nm) with [[wavelength-division multiplexing]] (16 WDM channels at 50 Gbps PAM-4).
+* '''Level 2 — Fiber-Optic Link:''' SMF-28 single-mode cables (0.5 to 5 meters) with IP68 hermetic connectors.
+* '''Level 3 — Submerged Remote Photonic Module:''' Passive optical core with no active electronics, submerged in a tank with thermoregulated [[distilled water]] at 25.0 °C ± 0.1 °C to stabilize the refractive index.
 
-== Lógica por Membranas Interferométricas ==
-El procesamiento lógico y matricial se fundamenta en cavidades [[interferómetro de Fabry-Pérot|Fabry-Pérot]] moduladas por micro-membranas encapsuladas que perturban el campo evanescente de las guías de onda, produciendo tres estados lógicos reversibles (en concordancia con el [[principio de Landauer]]):
-* '''Estado <code>+1</code> (Interferencia constructiva):''' Desfase múltiplo entero de longitud de onda; transmisión máxima.
-* '''Estado <code>-1</code> (Interferencia destructiva):''' Desfase de cuarto de onda; cancelación diferencial.
-* '''Estado <code>0</code> / <code>Z</code> (Bypass):''' Membrana fuera del campo evanescente; paso libre sin perturbación.
+== Interferometric Membrane Logic ==
+Logic and matrix processing is based on [[Fabry-Pérot interferometer|Fabry-Pérot]] cavities modulated by encapsulated micro-membranes that perturb the evanescent field of the waveguides, producing three reversible logic states (in agreement with [[Landauer's principle]]):
+* '''State <code>+1</code> (constructive interference):''' Phase shift of an integer multiple of the wavelength; maximum transmission.
+* '''State <code>-1</code> (destructive interference):''' Quarter-wave phase shift; differential cancellation.
+* '''State <code>0</code> / <code>Z</code> (bypass):''' Membrane outside the evanescent field; free passage without perturbation.
 
-== Manufactura Accesible y Topología de Lámina Plegada ==
-Para reducir costos de producción y evitar procesos litográficos propietarios, el núcleo óptico utiliza guías de onda poliméricas (resina epoxi SU-8 2002 encapsulada en [[polidimetilsiloxano|PDMS]] con barrera hidrofóbica de [[parileno|Parileno-C]]) estructuradas en una '''lámina continua plegada en acordeón''' (pases transversales ≤ 15 cm para mantener la atenuación bajo 16,5 dB), separada por peines impresos en 3D que permiten el flujo laminar del agua refrigerante.
+== Accessible Manufacturing and Folded-Sheet Topology ==
+To reduce production costs and avoid proprietary lithographic processes, the optical core uses polymer waveguides (SU-8 2002 epoxy resin encapsulated in [[polydimethylsiloxane|PDMS]] with a hydrophobic [[parylene|Parylene-C]] barrier) structured as an '''accordion-folded continuous sheet''' (transverse passes ≤ 15 cm to keep attenuation below 16.5 dB), separated by 3D-printed combs that allow laminar flow of the cooling water.
 
-== Autodescubrimiento Óptico (ODD) y Ecosistema de Software ==
-* '''Optical Device Descriptor (ODD):''' Firma espectral/temporal pasiva de 32 bits grabada en el polímero de entrada que informa al transductor PCIe sobre la topología, número de láminas y atenuación nominal del tanque conectado. Si no se detecta retorno óptico, el transductor activa automáticamente un modo de prueba por '''bucle cruzado interno (''Cross-Loopback'')'''.
-* '''Software Libre:''' Integración nativa mediante driver PCIe para el [[núcleo Linux]], soporte para [[OpenCL]] 3.0 (vía [[SPIR-V]] / PoCL) y plugin para [[OpenVINO]] mediante cuantización ternaria de pesos.
+== Optical Self-Discovery (ODD) and Software Ecosystem ==
+* '''Optical Device Descriptor (ODD):''' Passive 32-bit spectral/temporal signature recorded in the input polymer that informs the PCIe transducer about the topology, number of sheets, and nominal attenuation of the connected tank. If no optical return is detected, the transducer automatically activates a test mode through '''internal cross-loopback (''Cross-Loopback'')'''.
+* '''Free Software:''' Native integration through a PCIe driver for the [[Linux kernel]], support for [[OpenCL]] 3.0 (via [[SPIR-V]] / PoCL), and a plugin for [[OpenVINO]] through ternary weight quantization.
 
-== Referencias ==
-{{Listaref}}
+== References ==
+{{Reflist}}

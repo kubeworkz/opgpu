@@ -1,6 +1,6 @@
 === Low-Cost Static Synthesis and Sequential Channel Isolation (CC0 1.0 Prior Art) ===
 
-To guarantee freedom to operate (''Freedom to Operate'') under the public domain ('''CC0 1.0''') and avoid patented or high-cost optomechanical equipment, the '''OPGPU''' architecture defines a 100% static manufacturing protocol (< 350 USD) coupled to the "Density Sandwich" (<math>\rho_{\text{Fase Inferior}} > \rho_{\text{Polímero Sólido}} > \rho_{\text{Fase Superior}}</math>).
+To guarantee freedom to operate (''Freedom to Operate'') under the public domain ('''CC0 1.0''') and avoid patented or high-cost optomechanical equipment, the '''OPGPU''' architecture defines a 100% static manufacturing protocol (< 350 USD) coupled to the "Density Sandwich" (<math>\rho_{\text{Lower Phase}} > \rho_{\text{Solid Polymer}} > \rho_{\text{Upper Phase}}</math>).
 
 ==== Static Optical Architectures on a Biphasic Interface ====
 

@@ -486,8 +486,8 @@ This specification is published with public-domain intent (CC0 1.0) to:
 ### 11.3 OPGPU project documentation
 - Repository: https://github.com/Eremosisima/multilambda-voxel-sim
 - Strategy specifications: `hardware/current-strategies-schematics-and-instructions.md`
-- Risk analysis: `ANALISIS_RIESGOS_POR_ESTRATEGIA.md`
-- Disaggregated architecture: `ARQUITECTURA_DISAGGREGATED.md`
+- Risk analysis: `RISK_ANALYSIS_BY_STRATEGY.md`
+- Disaggregated architecture: `DISAGGREGATED_ARCHITECTURE.md`
 
 ---
 

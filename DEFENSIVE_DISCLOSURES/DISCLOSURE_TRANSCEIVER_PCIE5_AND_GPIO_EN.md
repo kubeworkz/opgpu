@@ -351,12 +351,12 @@ This disclosure is published with public-domain intent (CC0 1.0) to:
 ## 9. References and resources
 
 ### 9.1 Complete technical documentation
-- PCIe 5.0 transceiver: `OPGPU_TRANSCEPTOR_PCIE5_ESTANDAR.md`
-- Optical RAM mode: `OPGPU_TRANSCEPTOR_MODO_RAM_OPTICA.md`
+- PCIe 5.0 transceiver: `OPGPU_TRANSCEIVER_PCIE5_STANDARD.md`
+- Optical RAM mode: `OPGPU_TRANSCEIVER_OPTICAL_RAM_MODE.md`
 - Optical GPIO module: `OPGPU_MODULO_GPIO_OPTICO.md`
-- Utility and safety: `OPGPU_UTILIDAD_COMUNITARIA_Y_SEGURIDAD.md`
-- Disaggregated architecture: `ARQUITECTURA_DISAGGREGATED.md`
-- Risk analysis: `ANALISIS_RIESGOS_POR_ESTRATEGIA.md`
+- Utility and safety: `OPGPU_COMMUNITY_UTILITY_AND_SAFETY.md`
+- Disaggregated architecture: `DISAGGREGATED_ARCHITECTURE.md`
+- Risk analysis: `RISK_ANALYSIS_BY_STRATEGY.md`
 
 ### 9.2 Repository
 - GitHub: https://github.com/Eremosisima/multilambda-voxel-sim

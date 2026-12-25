@@ -77,7 +77,7 @@ Internal design in 4 logical blocks inside the FPGA:
 ---
 
 ## 6. System data
-- Transceiver: PCIe 5.0 x8/x16, 800 Gbps aggregate (see `ARQUITECTURA_DISAGGREGATED.md`).
+- Transceiver: PCIe 5.0 x8/x16, 800 Gbps aggregate (see `DISAGGREGATED_ARCHITECTURE.md`).
 - Remote module: OEM Brush machines (H1) + Continuous Folded Sheets; C-band 1530–1565 nm.
 - Software: OpenCL 3.0 base; OpenVINO as an AI complement.
 

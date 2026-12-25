@@ -106,7 +106,7 @@ write_state(cell, state):
 
 ## 6. Integration with the OPGPU architecture
 
-- Bit-slicing cells: MZI tiles (section 4.2 of ARQUITECTURA_DISAGGREGATED.md).
+- Bit-slicing cells: MZI tiles (section 4.2 of DISAGGREGATED_ARCHITECTURE.md).
 - WDM channels: β_i uses 16 λs (8–12 bits of precision).
 - OMCC control: optical commands per cell (ARQUITECTURA/TRANCEPTOR spec).
 - Optical flow: 2 nodes sum λ_i → ADC at RX O/E.

@@ -43,6 +43,8 @@ EXCEPTIONS = {
     "DEFENSIVE_DISCLOSURES/DISCLOSURE_H3_Open_WDM-PCM.md",
     "DEFENSIVE_DISCLOSURES/DISCLOSURE_H4_Volumetric_Tensor_Membrane.md",
     "DEFENSIVE_DISCLOSURES/DISCLOSURE_TRANSCEPTOR_PCIE5_Y_GPIO.md",
+    # Archived TDCommons submission confirmation record; original filename kept
+    "DEFENSIVE_DISCLOSURES/TDCommons_Confirmation_v1_Transceptor_GPIO.txt",
 }
 EXCEPTION_DIRS = ("baseline/",)
 
@@ -72,7 +74,8 @@ def score_text(text: str):
         return None
     hits = sum(1 for w in words if SP_WORDS.fullmatch(w))
     ratio = hits / len(words)
-    nonascii = len(NON_ASCII_ES.findall(text))
+    # Proper names such as Fabry-Perot are not Spanish text.
+    nonascii = len(NON_ASCII_ES.findall(text.replace("Pérot", "").replace("PÉROT", "")))
     lines = text.count("\n") + 1
     return ratio, nonascii, lines
 

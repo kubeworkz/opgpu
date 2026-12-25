@@ -2,7 +2,7 @@
 
 ## [v0.8.6-research] - R&D: exhausting advances with available resources (2026-11-18)
 ### Added
-- `ESTADO_AVANCE_MAXIMO.md`: consolidated synthesis of the maximum advance reachable in simulation/R&D with available resources, S1–S4/extension results, recommendations, external blockers, and reference artifacts.
+- `MAX_ADVANCE_STATUS.md`: consolidated synthesis of the maximum advance reachable in simulation/R&D with available resources, S1–S4/extension results, recommendations, external blockers, and reference artifacts.
 ### Changed
 - `model_s4_cost_overhead.py` and `outputs/s4_cost_overhead.*`, `figures/s4_cost_overhead.png`: added **G2 (EO-tuned)** to cost/overhead and effective capacity; updated conclusions.
 - `model_duty_throughput_endurance.py` and `outputs/duty_throughput_endurance.*`, `figures/duty_throughput_endurance.png`: refined co-optimization with **weight-stationary mapping** (rewrite fraction per event/pattern) for a more realistic endurance estimate.
