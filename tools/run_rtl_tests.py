@@ -20,6 +20,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 TESTS = [
     (
+        "tb_opgpu_odd_controller",
+        ["rtl/tb_opgpu_odd_controller.v", "rtl/opgpu_odd_controller.v"],
+    ),
+    (
         "tb_opgpu_odd_controller_v2",
         ["rtl/tb_opgpu_odd_controller_v2.v", "rtl/opgpu_odd_controller_v2.v"],
     ),
