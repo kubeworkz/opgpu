@@ -57,13 +57,13 @@ json.dump(out,open(os.path.join(OUT,'laser_eo_ber_sensitivity.json'),'w',encodin
 cols=list(rows[0].keys())
 with open(os.path.join(OUT,'laser_eo_ber_sensitivity.csv'),'w',newline='',encoding='utf-8') as f:
     w=csv.DictWriter(f,fieldnames=cols); w.writeheader(); w.writerows(rows)
-md=['# Sensibilidad láser/E-O acoplada a BER/exactitud (proxy, conceptual)','',
-    '> Barrido de potencia láser, ER y sesgo con ruido equivalente para estimar ventana operativa (BER/accuracy proxy).','',
-    '## Mejores puntos operativos (umbral BER<=1e-9 y acc>=0.9)','',
-    '| Candidato | Láser mín. OK (dBm) | ER (dB) | Sesgo | SNR proxy (dB) | Accuracy proxy |','|---|---:|---:|---:|---:|---:|']
+md=['# Laser/E-O sensitivity coupled to BER/accuracy (proxy, conceptual)','',
+    '> Sweep of laser power, ER, and bias with equivalent noise to estimate the operating window (BER/accuracy proxy).','',
+    '## Best operating points (threshold BER<=1e-9 and acc>=0.9)','',
+    '| Candidate | Min. OK laser (dBm) | ER (dB) | Bias | SNR proxy (dB) | Accuracy proxy |','|---|---:|---:|---:|---:|---:|']
 for b in best:
     md.append(f"| {b['candidate']} | {b.get('min_laser_dbm_ok')} | {b['er_db']} | {b['bias_offset']} | {b['snr_db']} | {b['accuracy']} |")
-md+=['','## Lectura','- Mayor IL (H1/H4) exige más potencia láser y mejor ER/sesgo para mantener margen de SNR; H3/G3/G2 operan con menor potencia relativa.','- La calibración de sesgo y ER efectivo es crítica para exactitud analógica; integrar con control en lazo cerrado y cuantización (modelo de accuracy).','- Validar con mediciones de RIN, responsividad/ruido de PD, linealidad E/O y BER/enlace real.']
+md+=['','## Reading','- Higher IL (H1/H4) requires more laser power and better ER/bias to maintain SNR margin; H3/G3/G2 operate at lower relative power.','- Bias and effective ER calibration is critical for analog accuracy; integrate with closed-loop control and quantization (accuracy model).','- Validate with RIN measurements, PD responsivity/noise, E/O linearity, and real link BER.']
 open(os.path.join(OUT,'laser_eo_ber_sensitivity.md'),'w',encoding='utf-8').write('\n'.join(md)+'\n')
 try:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
@@ -73,8 +73,8 @@ try:
         sub=[r for r in rows if r['candidate']==ck and r['er_db']==8 and r['bias_offset']==0.0]
         sub=sorted(sub,key=lambda x:x['laser_dbm'])
         ax.plot([r['laser_dbm'] for r in sub],[r['accuracy_proxy'] for r in sub], marker='o', label=ck)
-    ax.axhline(0.9,color='k',ls='--',lw=1); ax.set_xlabel('Potencia láser (dBm)'); ax.set_ylabel('Accuracy proxy')
-    ax.set_title('Sensibilidad potencia láser (ER=8dB, sesgo=0)'); ax.legend(); fig.tight_layout()
+    ax.axhline(0.9,color='k',ls='--',lw=1); ax.set_xlabel('Laser power (dBm)'); ax.set_ylabel('Accuracy proxy')
+    ax.set_title('Laser power sensitivity (ER=8dB, bias=0)'); ax.legend(); fig.tight_layout()
     fig.savefig(os.path.join(FIG,'laser_eo_sensitivity.png'),dpi=150); plt.close(fig)
 except Exception as e: print('figure_warning',e)
 print(json.dumps({'rows':len(rows),'best':len(best),'out':'outputs/laser_eo_ber_sensitivity.*'}))

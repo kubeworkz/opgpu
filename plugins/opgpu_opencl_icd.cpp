@@ -1,7 +1,7 @@
 // ============================================================================
-// Proyecto: Open Photonic GPU (OPGPU-TX-v1)
-// Archivo: plugins/opgpu_opencl_icd.cpp
-// Licencia: CC0 1.0 Universal (Dominio Público)
+// Project: Open Photonic GPU (OPGPU-TX-v1)
+// File: plugins/opgpu_opencl_icd.cpp
+// License: CC0 1.0 Universal (Public Domain)
 // ============================================================================
 
 #include <CL/cl.h>

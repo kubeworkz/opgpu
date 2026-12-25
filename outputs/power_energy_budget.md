@@ -1,10 +1,10 @@
-# Presupuesto de potencia/energía por perfil y modo (proxy, conceptual)
+# Power/energy budget per profile and mode (proxy, conceptual)
 
-> Estimación aproximada (no mediciones). Dinámico ~ TOPS·pJ/MAC·utilización + fijos (PCIe/control, E/O-O/E, láser, refrigeración, OMCC) con overheads S4.
+> Approximate estimate (not measurements). Dynamic ~ TOPS·pJ/MAC·utilization + fixed (PCIe/control, E/O-O/E, laser, cooling, OMCC) with S4 overheads.
 
-## Resumen (TPU, utilización objetivo)
+## Summary (TPU, target utilization)
 
-| Candidato | Perfil | Módulos | Potencia total (W) | TOPS efectivos | TOPS/W | pJ/MAC ef. |
+| Candidate | Profile | Modules | Total power (W) | Effective TOPS | TOPS/W | Eff. pJ/MAC |
 |---|---|---:|---:|---:|---:|---:|
 | H3 | edge | 3 | 35.596 | 6.772 | 0.1903 | 0.6048 |
 | H3 | ws | 7 | 83.057 | 15.803 | 0.1903 | 0.6048 |
@@ -22,7 +22,7 @@
 | H4 | ws | 3 | 41.1 | 16.648 | 0.4051 | 0.5767 |
 | H4 | dc | 11 | 150.702 | 61.042 | 0.4051 | 0.5767 |
 
-## Lectura
-- G2/G3 muestran mejor TOPS/W proxy por menor pJ/MAC base; H3 mantiene buen balance con mayor apertura/NV; H1/H4 pagan overheads de escala/redundancia.
-- Los fijos (E/O-O/E, láser, control, refrigeración) dominan en configuraciones pequeñas (edge) y deben medirse; el dinámico escala con utilización/modos.
-- Usar para comparar tendencias relativas, no para especificación de producto.
+## Reading
+- G2/G3 show better proxy TOPS/W due to lower base pJ/MAC; H3 keeps a good balance with more openness/NV; H1/H4 pay scale/redundancy overheads.
+- The fixed terms (E/O-O/E, laser, control, cooling) dominate in small (edge) configurations and must be measured; the dynamic term scales with utilization/modes.
+- Use to compare relative trends, not for product specification.

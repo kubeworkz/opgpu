@@ -82,16 +82,16 @@ def main():
     keys=list(rows[0].keys())
     with open(os.path.join(OUT,'s2_system_profiles.csv'),'w',newline='',encoding='utf-8') as f:
         w=csv.DictWriter(f,fieldnames=keys); w.writeheader(); w.writerows(rows)
-    md=['# S2 — Perfiles de sistema (edge / workstation / datacenter)','',
-        '> Modelo funcional/conceptual S2 (no mediciones). Extiende `simulate_opgpu_system.py` con envolventes edge/ws/dc, colas OMCC y parámetros M0–M3/OMCC+P1.','',
-        '## Resumen por perfil','',
-        '| Perfil | Batch | Objetivo lat (ms) | Objetivo TOPS | TOPS medio NPU | TOPS medio TPU | Lat media NPU (ms) | Lat media TPU (ms) | Pass lat NPU | Pass TOPS NPU | Pass TOPS TPU | Cola p95 (ms) |',
+    md=['# S2 — System profiles (edge / workstation / datacenter)','',
+        '> S2 functional/conceptual model (not measurements). Extends `simulate_opgpu_system.py` with edge/ws/dc envelopes, OMCC queues, and M0–M3/OMCC+P1 parameters.','',
+        '## Summary by profile','',
+        '| Profile | Batch | Target lat (ms) | Target TOPS | Mean NPU TOPS | Mean TPU TOPS | Mean NPU lat (ms) | Mean TPU lat (ms) | NPU lat pass | NPU TOPS pass | TPU TOPS pass | Queue p95 (ms) |',
         '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
     for p in ['edge','ws','dc']:
         s=summary[p]
         md.append(f"| {p} | {s['batch']} | {s['targets']['latency_ms']} | {s['targets']['tops']} | {s['avg_runtime_tops_by_mode'].get('NPU')} | {s['avg_runtime_tops_by_mode'].get('TPU')} | {s['avg_latency_ms_by_mode'].get('NPU')} | {s['avg_latency_ms_by_mode'].get('TPU')} | {s['latency_target_pass_rate_by_mode'].get('NPU')} | {s['tops_target_pass_rate_by_mode'].get('NPU')} | {s['tops_target_pass_rate_by_mode'].get('TPU')} | {s['queue_p95_ms']} |")
-    md+=['','## Lectura','- **Edge:** limitado por PCIe x8, tiles y restricciones térmicas; adecuado a inferencia con cargas de intensidad media/alta si se amortizan pesos (persistencia M1/OMCC).','- **Workstation:** balance latencia/throughput con batching moderado; ruta preferente para demo OpenCL/OpenVINO heterogénea (C/D→B).','- **Datacenter:** mayor techo de TOPS efectivos con Gen5/tiles/WDM y batching, sujeto a partición y a que cuellos de transferencia sean solapables.','- Brechas frente a objetivos deben cerrarse con S3 (colas/DMA reales, partición de grafo, cuantización/calibración) y validación E3.','',
-         '## Artefactos','- `outputs/s2_system_profiles.json`, `outputs/s2_system_profiles.csv`, `figures/s2_system_profiles.png`']
+    md+=['','## Interpretation','- **Edge:** limited by PCIe x8, tiles, and thermal constraints; suitable for inference with medium/high-intensity workloads if weights are amortized (M1/OMCC persistence).','- **Workstation:** latency/throughput balance with moderate batching; preferred route for a heterogeneous OpenCL/OpenVINO demo (C/D→B).','- **Datacenter:** higher effective TOPS ceiling with Gen5/tiles/WDM and batching, subject to partitioning and to transfer bottlenecks being overlappable.','- Gaps against targets must be closed with S3 (real queues/DMA, graph partitioning, quantization/calibration) and E3 validation.','',
+         '## Artifacts','- `outputs/s2_system_profiles.json`, `outputs/s2_system_profiles.csv`, `figures/s2_system_profiles.png`']
     with open(os.path.join(OUT,'s2_system_profiles.md'),'w',encoding='utf-8') as f: f.write('\n'.join(md)+'\n')
     if plt:
         fig,axes=plt.subplots(1,2,figsize=(10,4))
@@ -99,11 +99,11 @@ def main():
         for i,p in enumerate(['edge','ws','dc']):
             vals=[summary[p]['avg_runtime_tops_by_mode'].get(m,0) for m in modes]
             axes[0].bar(x+i*w, vals, w, label=p)
-        axes[0].set_xticks(x+w); axes[0].set_xticklabels(modes); axes[0].set_title('TOPS efectivo medio por perfil/modo'); axes[0].set_ylabel('TOPS'); axes[0].legend()
+        axes[0].set_xticks(x+w); axes[0].set_xticklabels(modes); axes[0].set_title('Mean effective TOPS per profile/mode'); axes[0].set_ylabel('TOPS'); axes[0].legend()
         for i,p in enumerate(['edge','ws','dc']):
             vals=[summary[p]['avg_latency_ms_by_mode'].get(m,0) for m in modes]
             axes[1].bar(x+i*w, vals, w, label=p)
-        axes[1].set_xticks(x+w); axes[1].set_xticklabels(modes); axes[1].set_title('Latencia media por perfil/modo'); axes[1].set_ylabel('ms'); axes[1].legend()
+        axes[1].set_xticks(x+w); axes[1].set_xticklabels(modes); axes[1].set_title('Mean latency per profile/mode'); axes[1].set_ylabel('ms'); axes[1].legend()
         fig.tight_layout(); fig.savefig(os.path.join(FIG,'s2_system_profiles.png'), dpi=150); plt.close(fig)
     print(json.dumps({'profiles': list(summary.keys()), 'rows': len(rows), 'out':'outputs/s2_system_profiles.*'}))
 

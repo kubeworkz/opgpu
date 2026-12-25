@@ -1,10 +1,10 @@
-# S4 — Coste de redundancia/re-mapeo (área, energía, latencia, capacidad efectiva)
+# S4 — Redundancy/remapping cost (area, energy, latency, effective capacity)
 
-> Modelo conceptual (no mediciones). Cuantifica overhead de optimizaciones S4 (spares, ECC, calibración, re-mapeo OMCC).
+> Conceptual model (not measurements). Quantifies S4 optimization overhead (spares, ECC, calibration, OMCC remapping).
 
-## Resumen
+## Summary
 
-| Candidato | Redundancia | ECC | Área total (cm²) | TOPS base→efectivo | Mem base→efectiva (MB) | Retención TOPS | Retención Mem | Overhead energía | Overhead latencia | TOPS/cm² efectivo |
+| Candidate | Redundancy | ECC | Total area (cm²) | Base→effective TOPS | Base→effective mem (MB) | TOPS retention | Mem retention | Energy overhead | Latency overhead | Effective TOPS/cm² |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | H3 | 0.14 | 0.08 | 45.6 | 3.5→3.01 | 160→137.6 | 0.86 | 0.86 | 1.061 | 1.044 | 0.066 |
 | G2 | 0.1 | 0.06 | 33.0 | 5.5→4.933 | 192→172.195 | 0.8968 | 0.8969 | 1.045 | 1.038 | 0.1495 |
@@ -12,49 +12,49 @@
 | H1 | 0.22 | 0.12 | 122.0 | 9.0→7.02 | 640→499.2 | 0.78 | 0.78 | 1.093 | 1.056 | 0.0575 |
 | H4 | 0.26 | 0.14 | 113.4 | 10.0→7.399 | 720→532.734 | 0.7399 | 0.7399 | 1.109 | 1.062 | 0.0652 |
 
-## Detalle por candidato
+## Detail per candidate
 
 ### H3 — Open WDM-PCM (A1+G1+B3)
-- Optimización: Partitioned WDM tiles + closed-loop calibration + spare rings (proceso: Baseline process (current assumptions))
-- Yield: bruto 1.0, efectivo modelo 0.86, fracción utilizable (con re-mapeo) 1.0, defecto recuperado 0.0
-- Área: 40.0 → 45.6 cm² (+14.0% spares)
-- Capacidad: TOPS 3.5→3.01 (retención 0.86), Mem 160→137.6 MB (retención 0.86), BW 1.376 TB/s
-- Overheads: energía ×1.061, latencia ×1.044 (ECC/control) + calibración ×1.014
-- Densidad efectiva: 0.066 TOPS/cm², 3.0175 MB/cm²
+- Optimization: Partitioned WDM tiles + closed-loop calibration + spare rings (process: Baseline process (current assumptions))
+- Yield: raw 1.0, model effective 0.86, usable fraction (with remapping) 1.0, recovered defect 0.0
+- Area: 40.0 → 45.6 cm² (+14.0% spares)
+- Capacity: TOPS 3.5→3.01 (retention 0.86), Mem 160→137.6 MB (retention 0.86), BW 1.376 TB/s
+- Overheads: energy ×1.061, latency ×1.044 (ECC/control) + calibration ×1.014
+- Effective density: 0.066 TOPS/cm², 3.0175 MB/cm²
 
 ### G2 — Thin-film membrane stack (EO-tuned)
-- Optimización: EO trim + resonator stabilization + spare channels/drivers (no PCM write) (proceso: Baseline process (current assumptions, EO))
-- Yield: bruto 0.995, efectivo modelo 0.8955, fracción utilizable (con re-mapeo) 0.9965, defecto recuperado 0.0015
-- Área: 30.0 → 33.0 cm² (+10.0% spares)
-- Capacidad: TOPS 5.5→4.933 (retención 0.8968), Mem 192→172.195 MB (retención 0.8969), BW 2.87 TB/s
-- Overheads: energía ×1.045, latencia ×1.038 (ECC/control) + calibración ×1.01
-- Densidad efectiva: 0.1495 TOPS/cm², 5.218 MB/cm²
+- Optimization: EO trim + resonator stabilization + spare channels/drivers (no PCM write) (process: Baseline process (current assumptions, EO))
+- Yield: raw 0.995, model effective 0.8955, usable fraction (with remapping) 0.9965, recovered defect 0.0015
+- Area: 30.0 → 33.0 cm² (+10.0% spares)
+- Capacity: TOPS 5.5→4.933 (retention 0.8968), Mem 192→172.195 MB (retention 0.8969), BW 2.87 TB/s
+- Overheads: energy ×1.045, latency ×1.038 (ECC/control) + calibration ×1.01
+- Effective density: 0.1495 TOPS/cm², 5.218 MB/cm²
 
 ### G3 — Thin-film membrane stack (PCM+EO hybrid)
-- Optimización: EO trim + PCM write scheduling + improved coupling (proceso: Baseline process (current assumptions))
-- Yield: bruto 1.0, efectivo modelo 0.89, fracción utilizable (con re-mapeo) 1.0, defecto recuperado 0.0
-- Área: 32.0 → 35.52 cm² (+11.0% spares)
-- Capacidad: TOPS 5.0→4.45 (retención 0.89), Mem 256→227.84 MB (retención 0.89), BW 2.492 TB/s
-- Overheads: energía ×1.0515, latencia ×1.041 (ECC/control) + calibración ×1.011
-- Densidad efectiva: 0.1253 TOPS/cm², 6.4144 MB/cm²
+- Optimization: EO trim + PCM write scheduling + improved coupling (process: Baseline process (current assumptions))
+- Yield: raw 1.0, model effective 0.89, usable fraction (with remapping) 1.0, recovered defect 0.0
+- Area: 32.0 → 35.52 cm² (+11.0% spares)
+- Capacity: TOPS 5.0→4.45 (retention 0.89), Mem 256→227.84 MB (retention 0.89), BW 2.492 TB/s
+- Overheads: energy ×1.0515, latency ×1.041 (ECC/control) + calibration ×1.011
+- Effective density: 0.1253 TOPS/cm², 6.4144 MB/cm²
 
 ### H1 — Membrane-Brush NV (A1+G3+3D)
-- Optimización: Modular 3D partitioning + re-mapping spares + thermal vias/manifold (proceso: Improved process control (metrology/calibrated))
-- Yield: bruto 1.0, efectivo modelo 0.78, fracción utilizable (con re-mapeo) 1.0, defecto recuperado 0.0
-- Área: 100.0 → 122.0 cm² (+22.0% spares)
-- Capacidad: TOPS 9.0→7.02 (retención 0.78), Mem 640→499.2 MB (retención 0.78), BW 2.028 TB/s
-- Overheads: energía ×1.093, latencia ×1.056 (ECC/control) + calibración ×1.017
-- Densidad efectiva: 0.0575 TOPS/cm², 4.0918 MB/cm²
+- Optimization: Modular 3D partitioning + re-mapping spares + thermal vias/manifold (process: Improved process control (metrology/calibrated))
+- Yield: raw 1.0, model effective 0.78, usable fraction (with remapping) 1.0, recovered defect 0.0
+- Area: 100.0 → 122.0 cm² (+22.0% spares)
+- Capacity: TOPS 9.0→7.02 (retention 0.78), Mem 640→499.2 MB (retention 0.78), BW 2.028 TB/s
+- Overheads: energy ×1.093, latency ×1.056 (ECC/control) + calibration ×1.017
+- Effective density: 0.0575 TOPS/cm², 4.0918 MB/cm²
 
 ### H4 — Volumetric Tensor Membrane (G2/G3+F2+A1)
-- Optimización: Hierarchical partitioning + alignment/calibration loops + higher redundancy (proceso: Pilot-line stabilized (tight control + thermal management))
-- Yield: bruto 0.9997, efectivo modelo 0.7398, fracción utilizable (con re-mapeo) 0.9999, defecto recuperado 0.0002
-- Área: 90.0 → 113.4 cm² (+26.0% spares)
-- Capacidad: TOPS 10.0→7.399 (retención 0.7399), Mem 720→532.734 MB (retención 0.7399), BW 2.59 TB/s
-- Overheads: energía ×1.109, latencia ×1.062 (ECC/control) + calibración ×1.019
-- Densidad efectiva: 0.0652 TOPS/cm², 4.6978 MB/cm²
+- Optimization: Hierarchical partitioning + alignment/calibration loops + higher redundancy (process: Pilot-line stabilized (tight control + thermal management))
+- Yield: raw 0.9997, model effective 0.7398, usable fraction (with remapping) 0.9999, recovered defect 0.0002
+- Area: 90.0 → 113.4 cm² (+26.0% spares)
+- Capacity: TOPS 10.0→7.399 (retention 0.7399), Mem 720→532.734 MB (retention 0.7399), BW 2.59 TB/s
+- Overheads: energy ×1.109, latency ×1.062 (ECC/control) + calibration ×1.019
+- Effective density: 0.0652 TOPS/cm², 4.6978 MB/cm²
 
-## Conclusiones
-- H3/G3 logran alta retención con overhead moderado (10–14% área, energía ×1.05–1.06) con NV; G2 (EO, sin escritura PCM) alcanza alta retención (~90%) y densidad efectiva con overhead bajo, a costa de menor persistencia NV.
-- H1/H4 requieren mayor redundancia (22–26%) para asegurar yield bruto en 3D; retención neta ~74–78% TOPS/mem pero con mejora drástica de usabilidad vs baseline no optimizado.
-- Re-mapeo OMCC es clave para convertir spares en capacidad utilizable; el coste real debe medirse en prototipos (área/ruteo, energía ECC, latencia de control).
+## Conclusions
+- H3/G3 achieve high retention with moderate overhead (10–14% area, energy ×1.05–1.06) with NV; G2 (EO, no PCM write) reaches high retention (~90%) and effective density with low overhead, at the cost of lower NV persistence.
+- H1/H4 require higher redundancy (22–26%) to ensure raw yield in 3D; net retention ~74–78% TOPS/mem but with a drastic usability improvement vs the non-optimized baseline.
+- OMCC remapping is key to turning spares into usable capacity; the real cost must be measured in prototypes (area/routing, ECC energy, control latency).

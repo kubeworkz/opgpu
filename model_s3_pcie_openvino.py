@@ -46,28 +46,28 @@ WORKLOADS = [
 
 OPENVINO = {
     "routes": [
-        {"id": "A", "name": "Plugin OpenVINO nativo", "maturity": "medio plazo", "operator_coverage_target": "alto (subgrafos MatMul/Conv/FC y fusiones objetivo)", "precision_path": "INT8/FP16 calibrado + verificación de exactitud analógica", "dependency": "runtime/driver estable y compilador de microprogramas", "performance": "mejor (control directo, tiling/fusión)", "effort": "alto", "recommended_phase": "S3→E3 evolución"},
-        {"id": "B", "name": "Vía backend OpenCL de OpenVINO (ICD OPGPU)", "maturity": "condicionada", "operator_coverage_target": "media (lo que genere el plugin OpenCL y soporte el compilador OPGPU)", "precision_path": "formatos soportados por ICD + calibración", "dependency": "ICD OpenCL Nivel 2 suficientemente compatible", "performance": "media", "effort": "medio", "recommended_phase": "tras S3 Nivel 1→2"},
-        {"id": "C", "name": "Heterogéneo (OPGPU + CPU/GPU fallback)", "maturity": "corto plazo", "operator_coverage_target": "parcial en OPGPU, resto fallback", "precision_path": "mixta; validar partición y acumulación", "dependency": "runtime y particionado de grafo", "performance": "dependiente de partición", "effort": "medio", "recommended_phase": "S3 demostración inicial"},
-        {"id": "D", "name": "Blobs/redes precompiladas", "maturity": "corto plazo", "operator_coverage_target": "topologías fijas soportadas", "precision_path": "calibración por modelo", "dependency": "toolchain de compilación offline", "performance": "buena en casos fijos", "effort": "bajo-medio", "recommended_phase": "S3/E3 demos"},
+        {"id": "A", "name": "Native OpenVINO plugin", "maturity": "medium term", "operator_coverage_target": "high (MatMul/Conv/FC subgraphs and target fusions)", "precision_path": "calibrated INT8/FP16 + analog accuracy verification", "dependency": "stable runtime/driver and microprogram compiler", "performance": "best (direct control, tiling/fusion)", "effort": "high", "recommended_phase": "S3→E3 evolution"},
+        {"id": "B", "name": "Via OpenVINO OpenCL backend (OPGPU ICD)", "maturity": "conditional", "operator_coverage_target": "medium (what the OpenCL plugin generates and the OPGPU compiler supports)", "precision_path": "formats supported by ICD + calibration", "dependency": "sufficiently compatible OpenCL Level 2 ICD", "performance": "medium", "effort": "medium", "recommended_phase": "after S3 Level 1→2"},
+        {"id": "C", "name": "Heterogeneous (OPGPU + CPU/GPU fallback)", "maturity": "short term", "operator_coverage_target": "partial on OPGPU, rest fallback", "precision_path": "mixed; validate partition and accumulation", "dependency": "runtime and graph partitioning", "performance": "partition-dependent", "effort": "medium", "recommended_phase": "S3 initial demonstration"},
+        {"id": "D", "name": "Precompiled blobs/networks", "maturity": "short term", "operator_coverage_target": "supported fixed topologies", "precision_path": "per-model calibration", "dependency": "offline compilation toolchain", "performance": "good in fixed cases", "effort": "low-medium", "recommended_phase": "S3/E3 demos"},
     ],
     "operator_support_initial": [
-        {"op": "MatMul/GEMM", "priority": "P0", "status": "objetivo directo (núcleo óptico)", "route": "A/B/C/D", "opgpu_offloadable": 1.0},
-        {"op": "Convolution", "priority": "P0", "status": "vía im2col+GEMM/tiling", "route": "A/B/C/D", "opgpu_offloadable": 0.95},
+        {"op": "MatMul/GEMM", "priority": "P0", "status": "direct target (optical core)", "route": "A/B/C/D", "opgpu_offloadable": 1.0},
+        {"op": "Convolution", "priority": "P0", "status": "via im2col+GEMM/tiling", "route": "A/B/C/D", "opgpu_offloadable": 0.95},
         {"op": "FullyConnected", "priority": "P0", "status": "GEMM", "route": "A/B/C/D", "opgpu_offloadable": 1.0},
-        {"op": "Add/Mul (eltwise)", "priority": "P1", "status": "posible en dominio óptico/mixto", "route": "A/B/C", "opgpu_offloadable": 0.7},
-        {"op": "Activation (ReLU/GELU approx)", "priority": "P1", "status": "aprox. óptica/LUT o borde/host", "route": "A/C", "opgpu_offloadable": 0.5},
-        {"op": "Softmax/LayerNorm", "priority": "P1", "status": "preferente fallback o bloque mixto", "route": "C (A futuro)", "opgpu_offloadable": 0.2},
-        {"op": "Attention (compuesto)", "priority": "P2", "status": "descomposición (MatMul+softmax+eltwise)", "route": "C/A", "opgpu_offloadable": 0.6},
-        {"op": "Quantize/Dequantize", "priority": "P1", "status": "en frontera E/O-O/E y runtime", "route": "A/B/C/D", "opgpu_offloadable": 0.8},
+        {"op": "Add/Mul (eltwise)", "priority": "P1", "status": "possible in optical/mixed domain", "route": "A/B/C", "opgpu_offloadable": 0.7},
+        {"op": "Activation (ReLU/GELU approx)", "priority": "P1", "status": "optical approx./LUT or edge/host", "route": "A/C", "opgpu_offloadable": 0.5},
+        {"op": "Softmax/LayerNorm", "priority": "P1", "status": "prefer fallback or mixed block", "route": "C (A future)", "opgpu_offloadable": 0.2},
+        {"op": "Attention (compound)", "priority": "P2", "status": "decomposition (MatMul+softmax+eltwise)", "route": "C/A", "opgpu_offloadable": 0.6},
+        {"op": "Quantize/Dequantize", "priority": "P1", "status": "at E/O-O/E boundary and runtime", "route": "A/B/C/D", "opgpu_offloadable": 0.8},
     ],
-    "notes": "La precisión analógica/ruido/deriva exige cuantización calibrada y reporting de exactitud (no bit-exact)."
+    "notes": "Analog precision/noise/drift requires calibrated quantization and accuracy reporting (not bit-exact)."
 }
 
 # Representative OpenVINO graph mixes for partition/coverage simulation
 GRAPH_MIXES = [
     {"graph": "CNN_inference", "ops": {"MatMul/GEMM": 0.10, "Convolution": 0.55, "FullyConnected": 0.10, "Add/Mul (eltwise)": 0.10, "Activation (ReLU/GELU approx)": 0.10, "Quantize/Dequantize": 0.05}},
-    {"graph": "Transformer_encoder_block", "ops": {"MatMul/GEMM": 0.45, "FullyConnected": 0.10, "Add/Mul (eltwise)": 0.10, "Activation (ReLU/GELU approx)": 0.05, "Softmax/LayerNorm": 0.15, "Attention (compuesto)": 0.10, "Quantize/Dequantize": 0.05}},
+    {"graph": "Transformer_encoder_block", "ops": {"MatMul/GEMM": 0.45, "FullyConnected": 0.10, "Add/Mul (eltwise)": 0.10, "Activation (ReLU/GELU approx)": 0.05, "Softmax/LayerNorm": 0.15, "Attention (compound)": 0.10, "Quantize/Dequantize": 0.05}},
     {"graph": "MLP_classifier", "ops": {"MatMul/GEMM": 0.20, "FullyConnected": 0.55, "Add/Mul (eltwise)": 0.10, "Activation (ReLU/GELU approx)": 0.10, "Quantize/Dequantize": 0.05}},
 ]
 
@@ -146,10 +146,10 @@ def model_queue_contention():
 def model_openvino_partition():
     off = {o["op"]: o["opgpu_offloadable"] for o in OPENVINO["operator_support_initial"]}
     routes = {
-        "A_native": {"label": "A Plugin nativo (maduro objetivo)", "impl_factor": 0.95, "fallback_penalty": 1.15},
-        "B_opencl": {"label": "B Backend OpenCL/ICD", "impl_factor": 0.80, "fallback_penalty": 1.20},
-        "C_hetero": {"label": "C Heterogéneo OPGPU+fallback", "impl_factor": 0.70, "fallback_penalty": 1.35},
-        "D_compiled": {"label": "D Blobs precompilados", "impl_factor": 0.75, "fallback_penalty": 1.10},
+        "A_native": {"label": "A Native plugin (target: mature)", "impl_factor": 0.95, "fallback_penalty": 1.15},
+        "B_opencl": {"label": "B OpenCL/ICD backend", "impl_factor": 0.80, "fallback_penalty": 1.20},
+        "C_hetero": {"label": "C Heterogeneous OPGPU+fallback", "impl_factor": 0.70, "fallback_penalty": 1.35},
+        "D_compiled": {"label": "D Precompiled blobs", "impl_factor": 0.75, "fallback_penalty": 1.10},
     }
     rows=[]
     for g in GRAPH_MIXES:
@@ -161,7 +161,7 @@ def model_openvino_partition():
             fallback = 1.0 - covered
             # performance proxy relative to ideal full offload (1.0)
             perf_rel = covered * 1.0 + fallback * (1.0 / r["fallback_penalty"])
-            accuracy_risk = "bajo-medio" if covered>0.75 else ("medio" if covered>0.5 else "medio-alto")
+            accuracy_risk = "low-medium" if covered>0.75 else ("medium" if covered>0.5 else "medium-high")
             rows.append({
                 "graph": g["graph"], "route": rid, "route_label": r["label"],
                 "offload_coverage": round(covered,4), "fallback_fraction": round(fallback,4),
@@ -200,43 +200,43 @@ def main():
     write_csv("s3_queue_contention.csv", q_rows)
     write_csv("s3_openvino_partition.csv", part_rows)
 
-    md = ["# S3 — PCIe/E2E, colas/DMA y compatibilidad/partición OpenVINO (conceptual)", "",
-          "> Modelo funcional para planificación S3. No son mediciones; validar con bring-up FPGA, trazas de driver y grafos reales.", "",
-          "## Latencia E2E estimada (µs)", "",
-          "| PCIe | Carga | H2D (µs) | Cómputo (µs) | D2H (µs) | Fijo (µs) | Solape (µs) | Total (µs) | Total (ms) |",
+    md = ["# S3 — PCIe/E2E, queues/DMA, and OpenVINO compatibility/partition (conceptual)", "",
+          "> Functional model for S3 planning. Not measurements; validate with FPGA bring-up, driver traces, and real graphs.", "",
+          "## Estimated E2E latency (µs)", "",
+          "| PCIe | Workload | H2D (µs) | Compute (µs) | D2H (µs) | Fixed (µs) | Overlap (µs) | Total (µs) | Total (ms) |",
           "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
     for r in lat_rows:
         md.append(f"| {r['pcie']} | {r['workload']} | {r['t_h2d_us']} | {r['t_compute_us']} | {r['t_d2h_us']} | {r['t_fixed_us']} | {r['overlap_us']} | {r['t_total_us']} | {r['t_total_ms']} |")
 
-    md += ["", "## Contención de colas/DMA (Gen4 x8, conceptual)", "",
-           "| Escenario | Carga | Prof. cola | Concurrencia | DMA | MSI-X | Utiliz. | Servicio eff (ms) | Espera cola (ms) | E2E est. (ms) | Throughput rel. |",
+    md += ["", "## Queue/DMA contention (Gen4 x8, conceptual)", "",
+           "| Scenario | Workload | Queue depth | Concurrency | DMA | MSI-X | Util. | Eff. service (ms) | Queue wait (ms) | E2E est. (ms) | Rel. throughput |",
            "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for r in q_rows:
         md.append(f"| {r['scenario']} | {r['workload']} | {r['queue_depth']} | {r['concurrency']} | {r['dma_channels']} | {r['msix_coalesce']} | {r['utilization_est']} | {r['eff_service_ms']} | {r['queue_wait_ms']} | {r['e2e_ms_est']} | {r['throughput_rel']} |")
 
-    md += ["", "## Partición/cobertura OpenVINO (grafos representativos)", "",
-           "| Grafo | Ruta | Cobertura offload | Fallback | Rend. relativo (proxy) | Riesgo exactitud | Recomendado (S3) |",
+    md += ["", "## OpenVINO partition/coverage (representative graphs)", "",
+           "| Graph | Route | Offload coverage | Fallback | Relative perf. (proxy) | Accuracy risk | Recommended (S3) |",
            "|---|---|---:|---:|---:|---|:---:|"]
     for r in part_rows:
-        md.append(f"| {r['graph']} | {r['route_label']} | {r['offload_coverage']} | {r['fallback_fraction']} | {r['perf_proxy_rel']} | {r['accuracy_risk']} | {'sí' if r['recommended'] else 'no'} |")
+        md.append(f"| {r['graph']} | {r['route_label']} | {r['offload_coverage']} | {r['fallback_fraction']} | {r['perf_proxy_rel']} | {r['accuracy_risk']} | {'yes' if r['recommended'] else 'no'} |")
 
-    md += ["", "## Rutas de compatibilidad OpenVINO", "",
-           "| Ruta | Madurez | Cobertura objetivo | Precisión | Dependencia | Rendimiento | Fase |",
+    md += ["", "## OpenVINO compatibility routes", "",
+           "| Route | Maturity | Target coverage | Precision | Dependency | Performance | Phase |",
            "|---|---|---|---|---|---|---|"]
     for r in OPENVINO["routes"]:
         md.append(f"| {r['id']} {r['name']} | {r['maturity']} | {r['operator_coverage_target']} | {r['precision_path']} | {r['dependency']} | {r['performance']} | {r['recommended_phase']} |")
 
-    md += ["", "## Cobertura inicial de operadores (objetivo)", "",
-           "| Operador | Prioridad | Estado | Rutas |",
+    md += ["", "## Initial operator coverage (target)", "",
+           "| Operator | Priority | Status | Routes |",
            "|---|---|---|---|"]
     for op in OPENVINO["operator_support_initial"]:
         md.append(f"| {op['op']} | {op['priority']} | {op['status']} | {op['route']} |")
 
-    md += ["", "## Recomendaciones S3",
-           "- **Corto plazo:** rutas C/D para demo funcional (GEMM/Conv/MLP, CNN con fallback) con cuantización/calibración y reporte de exactitud.",
-           "- **Evolución:** ruta B (ICD OpenCL maduro) y luego A (plugin nativo) para mayor cobertura/fusión y menor fallback en transformer/attention.",
-           "- **Colas/DMA:** usar colas profundas + batching + coalescing MSI-X y múltiples canales DMA para sostener throughput; validar contención real en FPGA/driver.",
-           "- Definir particionado de grafo y métricas de exactitud vs referencia por operador/subgrafo."]
+    md += ["", "## S3 recommendations",
+           "- **Short term:** routes C/D for a functional demo (GEMM/Conv/MLP, CNN with fallback) with quantization/calibration and accuracy reporting.",
+           "- **Evolution:** route B (mature OpenCL ICD) and then A (native plugin) for higher coverage/fusion and less fallback in transformer/attention.",
+           "- **Queues/DMA:** use deep queues + batching + MSI-X coalescing and multiple DMA channels to sustain throughput; validate real contention on FPGA/driver.",
+           "- Define graph partitioning and accuracy metrics vs reference per operator/subgraph."]
     with open(os.path.join(OUT, "s3_pcie_openvino.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(md) + "\n")
 
@@ -248,7 +248,7 @@ def main():
         names = [r["workload"] for r in subset]; totals = [r["t_total_ms"] for r in subset]
         fig, ax = plt.subplots(1,2,figsize=(11,4))
         ax[0].bar(names, totals, color="#72b7b2")
-        ax[0].set_ylabel("Latencia E2E (ms)"); ax[0].set_title("S3: Latencia E2E (Gen4 x8)"); ax[0].tick_params(axis='x', rotation=20)
+        ax[0].set_ylabel("E2E latency (ms)"); ax[0].set_title("S3: E2E latency (Gen4 x8)"); ax[0].tick_params(axis='x', rotation=20)
         # partition coverage for CNN vs Transformer
         graphs = [g['graph'] for g in GRAPH_MIXES]; routes = ['C_hetero','D_compiled','B_opencl','A_native']
         x=range(len(graphs)); w=0.18
@@ -256,11 +256,11 @@ def main():
             vals=[next(r['offload_coverage'] for r in part_rows if r['graph']==g and r['route']==rid) for g in graphs]
             ax[1].bar([xi+i*w for xi in x], vals, w, label=rid)
         ax[1].set_xticks([xi+1.5*w for xi in x]); ax[1].set_xticklabels(graphs, rotation=15); ax[1].set_ylim(0,1.05)
-        ax[1].set_ylabel('Cobertura offload'); ax[1].set_title('S3: Cobertura OpenVINO por ruta/grafo'); ax[1].legend(fontsize=7)
+        ax[1].set_ylabel('Offload coverage'); ax[1].set_title('S3: OpenVINO coverage per route/graph'); ax[1].legend(fontsize=7)
         fig.tight_layout(); fig.savefig(os.path.join(FIG,'s3_queue_openvino.png'), dpi=150); plt.close(fig)
         # keep original name too
         fig2, ax2 = plt.subplots(figsize=(8,3.8))
-        ax2.bar(names, totals, color="#72b7b2"); ax2.set_ylabel('Latencia E2E (ms)'); ax2.set_title('S3: Latencia E2E estimada (PCIe Gen4 x8)')
+        ax2.bar(names, totals, color="#72b7b2"); ax2.set_ylabel('E2E latency (ms)'); ax2.set_title('S3: Estimated E2E latency (PCIe Gen4 x8)')
         ax2.tick_params(axis='x', rotation=20); fig2.tight_layout(); fig2.savefig(os.path.join(FIG,'s3_pcie_latency_gen4x8.png'), dpi=150); plt.close(fig2)
     except Exception as e:
         print("figure_warning:", e)

@@ -181,14 +181,14 @@ def run_estimates(out_dir: Path):
     x = np.arange(len(rows))
     width = 0.35
     plt.figure(figsize=(11, 4.5))
-    plt.bar(x - width/2, l1, width, label="1D caja (PIB)")
-    plt.bar(x + width/2, l2, width, label="2D caja (PIB)")
+    plt.bar(x - width/2, l1, width, label="1D box (PIB)")
+    plt.bar(x + width/2, l2, width, label="2D box (PIB)")
     # show assumed write/erase refs per material group (approx)
     for i, r in enumerate(rows):
         plt.plot([i-width/2, i+width/2], [r.get("write_nm", np.nan)]*2, 'k_', alpha=0.3)
     plt.xticks(x, labels, fontsize=8)
-    plt.ylabel("λ estimada (nm)")
-    plt.title("Estimación de transición electrónica (primeros principios simplificados: caja 1D/2D)")
+    plt.ylabel("Estimated λ (nm)")
+    plt.title("Electronic transition estimate (simplified first principles: 1D/2D box)")
     plt.legend()
     plt.tight_layout()
     plt.savefig(out_dir.parent / "figures" / "first_principles_pib_wavelengths.png", dpi=160)

@@ -44,14 +44,14 @@ cols=list(rows[0].keys())
 with open(os.path.join(OUT,'power_energy_budget.csv'),'w',newline='',encoding='utf-8') as f:
     w=csv.DictWriter(f,fieldnames=cols); w.writeheader(); w.writerows(rows)
 # summary best per profile/mode
-md=['# Presupuesto de potencia/energía por perfil y modo (proxy, conceptual)','',
-    '> Estimación aproximada (no mediciones). Dinámico ~ TOPS·pJ/MAC·utilización + fijos (PCIe/control, E/O-O/E, láser, refrigeración, OMCC) con overheads S4.','',
-    '## Resumen (TPU, utilización objetivo)','',
-    '| Candidato | Perfil | Módulos | Potencia total (W) | TOPS efectivos | TOPS/W | pJ/MAC ef. |','|---|---|---:|---:|---:|---:|---:|']
+md=['# Power/energy budget per profile and mode (proxy, conceptual)','',
+    '> Approximate estimate (not measurements). Dynamic ~ TOPS·pJ/MAC·utilization + fixed (PCIe/control, E/O-O/E, laser, cooling, OMCC) with S4 overheads.','',
+    '## Summary (TPU, target utilization)','',
+    '| Candidate | Profile | Modules | Total power (W) | Effective TOPS | TOPS/W | Eff. pJ/MAC |','|---|---|---:|---:|---:|---:|---:|']
 for r in rows:
     if r['mode']=='TPU':
         md.append(f"| {r['candidate']} | {r['profile']} | {r['modules']} | {r['total_power_w']} | {r['effective_tops']} | {r['tops_per_w']} | {r['pj_mac_eff']} |")
-md+=['','## Lectura','- G2/G3 muestran mejor TOPS/W proxy por menor pJ/MAC base; H3 mantiene buen balance con mayor apertura/NV; H1/H4 pagan overheads de escala/redundancia.','- Los fijos (E/O-O/E, láser, control, refrigeración) dominan en configuraciones pequeñas (edge) y deben medirse; el dinámico escala con utilización/modos.','- Usar para comparar tendencias relativas, no para especificación de producto.']
+md+=['','## Reading','- G2/G3 show better proxy TOPS/W due to lower base pJ/MAC; H3 keeps a good balance with more openness/NV; H1/H4 pay scale/redundancy overheads.','- The fixed terms (E/O-O/E, laser, control, cooling) dominate in small (edge) configurations and must be measured; the dynamic term scales with utilization/modes.','- Use to compare relative trends, not for product specification.']
 open(os.path.join(OUT,'power_energy_budget.md'),'w',encoding='utf-8').write('\n'.join(md)+'\n')
 try:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
@@ -59,7 +59,7 @@ try:
         sub=[r for r in rows if r['profile']==pk and r['mode']=='TPU']
         fig,ax=plt.subplots(figsize=(6.5,3.8))
         ax.bar([r['candidate'] for r in sub],[r['tops_per_w'] for r in sub], color='#4c78a8')
-        ax.set_ylabel('TOPS/W (proxy)'); ax.set_title(f'Eficiencia energética proxy por candidato ({pk}, TPU)')
+        ax.set_ylabel('TOPS/W (proxy)'); ax.set_title(f'Proxy energy efficiency per candidate ({pk}, TPU)')
         fig.tight_layout(); fig.savefig(os.path.join(FIG,f'power_{pk}.png'),dpi=150); plt.close(fig)
 except Exception as e: print('figure_warning',e)
 print(json.dumps({'rows':len(rows),'out':'outputs/power_energy_budget.*'}))

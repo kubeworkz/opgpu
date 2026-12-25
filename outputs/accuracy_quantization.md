@@ -1,10 +1,10 @@
-# Precisión analógica y cuantización (proxy, conceptual)
+# Analog precision and quantization (proxy, conceptual)
 
-> Combina márgenes S1 (enlace/IL) y estadísticas S4 (SNR, error de fase, IL) con ruido de cuantización para estimar exactitud relativa y bits efectivos. No son resultados de inferencia real.
+> Combines S1 margins (link/IL) and S4 statistics (SNR, phase error, IL) with quantization noise to estimate relative accuracy and effective bits. These are not real inference results.
 
-## Puntos recomendados (calibración en lazo cerrado, CNN)
+## Recommended points (closed-loop calibration, CNN)
 
-| Candidato | Acc. proxy INT8 | Acc. proxy INT6 | Bits efectivos (INT8) |
+| Candidate | INT8 proxy acc. | INT6 proxy acc. | Effective bits (INT8) |
 |---|---:|---:|---:|
 | H3 | 0.9666 | 0.9643 | 4.93 |
 | G3 | 0.9765 | 0.9733 | 5.44 |
@@ -12,7 +12,7 @@
 | H4 | 0.9527 | 0.951 | 4.43 |
 | G2 | 0.9796 | 0.976 | 5.64 |
 
-## Lectura
-- INT8 con calibración en lazo cerrado ofrece el mejor compromiso para H3/G3; INT6 es viable con mayor sensibilidad en cargas mixtas/Transformer.
-- H1/H4 requieren mejor control de fase/IL y calibración para sostener bits efectivos altos debido a mayor varianza (S4).
-- Calibrar con mediciones E/O-O/E, ruido de fotodetección/ADC/DAC y exactitud de inferencia por modelo.
+## Reading
+- INT8 with closed-loop calibration gives the best trade-off for H3/G3; INT6 is viable with higher sensitivity on mixed/Transformer workloads.
+- H1/H4 require better phase/IL control and calibration to sustain high effective bits due to higher variance (S4).
+- Calibrate with E/O-O/E measurements, photodetection/ADC/DAC noise, and per-model inference accuracy.

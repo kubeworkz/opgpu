@@ -1,7 +1,7 @@
 # ============================================================================
-# Proyecto: Open Photonic GPU (OPGPU-TX-v1)
-# Archivo: sim/opgpu_multi_role_bench.py
-# Licencia: CC0 1.0 Universal (Dominio Público / Prior Art)
+# Project: Open Photonic GPU (OPGPU-TX-v1)
+# File: sim/opgpu_multi_role_bench.py
+# License: CC0 1.0 Universal (Public Domain / Prior Art)
 # ============================================================================
 
 import numpy as np
@@ -32,35 +32,35 @@ class OPGPUPhysicalCore:
         return raw_out + noise
 
 def test_optical_ram(core):
-    print("\n--- [1/4] SIMULACIÓN: RAM ÓPTICA (CXL.mem) ---")
+    print("\n--- [1/4] SIMULATION: OPTICAL RAM (CXL.mem) ---")
     capacity_mb = core.sheets * 512
     data_tx = np.random.randint(0, 2, size=4096 * 8, dtype=np.uint8)
     bit_flip_prob = 1e-12 if abs(core.temp_c - 25.0) < 1.0 else 1e-3
     data_rx = np.bitwise_xor(data_tx, np.random.binomial(1, bit_flip_prob, size=data_tx.shape))
-    print(f"Capacidad: {capacity_mb} MB | Latencia: {core.optical_time_of_flight_ns():.2f} ns | Errores: {np.sum(data_tx != data_rx)}")
+    print(f"Capacity: {capacity_mb} MB | Latency: {core.optical_time_of_flight_ns():.2f} ns | Errors: {np.sum(data_tx != data_rx)}")
 
 def test_optical_gpu(core):
-    print("\n--- [2/4] SIMULACIÓN: GPU ÓPTICA (OpenCL 3.0) ---")
+    print("\n--- [2/4] SIMULATION: OPTICAL GPU (OpenCL 3.0) ---")
     transform_tern = np.array([[1, -1, 0, 1], [1, 1, 0, -1], [0, 0, 1, 0], [0, 0, 0, 1]])
     vertices = np.random.uniform(-1.0, 1.0, size=(4, 16384))
     max_error = np.max(np.abs(np.dot(transform_tern, vertices) - core.apply_membrane_physics(transform_tern, vertices)))
-    print(f"Compute Units: {core.sheets * 64} | Rendimiento: {core.sheets * 32.0:.1f} TOPS | Error max: {max_error:.4f}")
+    print(f"Compute Units: {core.sheets * 64} | Throughput: {core.sheets * 32.0:.1f} TOPS | Max error: {max_error:.4f}")
 
 def test_optical_npu(core):
-    print("\n--- [3/4] SIMULACIÓN: NPU ÓPTICA (OpenVINO) ---")
+    print("\n--- [3/4] SIMULATION: OPTICAL NPU (OpenVINO) ---")
     k_tern = np.array([[-1, -1, -1, -1, 1, -1, -1, -1, -1]])
     patches = np.random.uniform(0, 1, size=(9, 900))
     mse = np.mean((np.dot(k_tern, patches) - core.apply_membrane_physics(k_tern, patches)) ** 2)
     print(f"Plugin: OpenVINO MatMul/Conv | MSE: {mse:.6f}")
 
 def test_optical_tpu(core):
-    print("\n--- [4/4] SIMULACIÓN: TPU ÓPTICA (Arreglo Sistólico) ---")
+    print("\n--- [4/4] SIMULATION: OPTICAL TPU (Systolic Array) ---")
     w = np.random.choice([-1, 0, 1], size=(128, 128))
     x = np.random.uniform(-1.0, 1.0, size=(128, 32))
     out_opt = core.apply_membrane_physics(w, x)
     out_ref = np.dot(w, x)
     cos_sim = np.sum(out_opt * out_ref) / (np.linalg.norm(out_opt) * np.linalg.norm(out_ref))
-    print(f"Similitud Coseno: {cos_sim:.5f} | Eficiencia: {(core.sheets * 32.0)/35.0:.2f} TOPS/W")
+    print(f"Cosine similarity: {cos_sim:.5f} | Efficiency: {(core.sheets * 32.0)/35.0:.2f} TOPS/W")
 
 if __name__ == "__main__":
     core = OPGPUPhysicalCore(sheets=4, temp_c=25.0, fiber_len_m=2.0)

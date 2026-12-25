@@ -126,76 +126,76 @@ def main():
     # Simulation milestones and experiment mapping
     milestones = [
         {
-            "id": "S1", "phase": "Simulación (ahora)", "title": "Presupuestos óptico/térmico/enlace por candidato",
-            "description": "Modelo de pérdidas/IL, fase y SNR por ruta (G1/G2/G3/A1/B3), presupuesto de potencia láser/detectores, mapa térmico 3D transitorio (escritura PCM 300C, VO2 <68C, drivers EO/rings), y márgenes vs dimensiones fabricables.",
+            "id": "S1", "phase": "Simulation (now)", "title": "Optical/thermal/link budgets per candidate",
+            "description": "Loss/IL, phase, and SNR model per path (G1/G2/G3/A1/B3), laser/detector power budget, transient 3D thermal map (PCM write 300C, VO2 <68C, EO/ring drivers), and margins vs manufacturable dimensions.",
             "candidates": "H3,G2,G3,H1,H4",
-            "outputs": "tablas de margen (dB, °C), sensibilidades, puntos de operación seguros",
-            "exit_criteria": "Márgenes positivos en casos nominal y peor-caso paramétrico; pitch/aislamiento coherentes con fabricable"
+            "outputs": "margin tables (dB, °C), sensitivities, safe operating points",
+            "exit_criteria": "Positive margins in nominal and parametric worst-case; pitch/isolation consistent with manufacturable dimensions"
         },
         {
-            "id": "S2", "phase": "Simulación (ahora)", "title": "Rendimiento sistema y memoria (M0-M3/OMCC)",
-            "description": "Extender simulate_opgpu_system y modelos de jerarquía: throughput efectivo bajo colas DMA/PCIe, latencia E2E, persistencia de pesos, refresco M2, políticas de scheduling térmico y arbitraje OMCC por perfil (GPU/NPU/TPU, OpenCL).",
+            "id": "S2", "phase": "Simulation (now)", "title": "System and memory performance (M0-M3/OMCC)",
+            "description": "Extend simulate_opgpu_system and hierarchy models: effective throughput under DMA/PCIe queues, E2E latency, weight persistence, M2 refresh, thermal scheduling policies, and OMCC arbitration per profile (GPU/NPU/TPU, OpenCL).",
             "candidates": "H3 (base), G2/G3, H1/H4",
-            "outputs": "TOPS efectivos, utilización, BW, contención térmica, escenarios edge/ws/dc",
-            "exit_criteria": "Cumplimiento de objetivos de clase (edge/ws/dc) dentro de incertidumbre modelada o brechas cuantificadas"
+            "outputs": "effective TOPS, utilization, BW, thermal contention, edge/ws/dc scenarios",
+            "exit_criteria": "Class goals met (edge/ws/dc) within modeled uncertainty or gaps quantified"
         },
         {
-            "id": "S3", "phase": "Simulación (ahora)", "title": "Compatibilidad electrónica y software (PCIe/OpenCL/OpenVINO)",
-            "description": "Modelar latencia/ancho de banda del borde (PCIe/DMA/MSI-X, colas), coste de microsecuencias y partición de kernels; definir cobertura de operadores y cuantización/calibración para precisión analógica (ruta OpenVINO heterogénea/plugin).",
-            "candidates": "Plataforma común + módulos",
-            "outputs": "presupuesto de latencia E2E, mapa de ops soportadas/fallback, requisitos de ICD/plugin",
-            "exit_criteria": "Ruta Nivel 1→2 OpenCL y demo OpenVINO (C/D) viable en simulación funcional"
+            "id": "S3", "phase": "Simulation (now)", "title": "Electronics and software compatibility (PCIe/OpenCL/OpenVINO)",
+            "description": "Model edge latency/bandwidth (PCIe/DMA/MSI-X, queues), microsequence cost, and kernel partitioning; define operator coverage and quantization/calibration for analog precision (heterogeneous OpenVINO path/plugin).",
+            "candidates": "Common platform + modules",
+            "outputs": "E2E latency budget, supported-ops/fallback map, ICD/plugin requirements",
+            "exit_criteria": "Level 1→2 OpenCL path and OpenVINO demo (C/D) viable in functional simulation"
         },
         {
-            "id": "S4", "phase": "Simulación (ahora)", "title": "Fiabilidad, variabilidad y yield",
-            "description": "Monte Carlo de variaciones de proceso (n, d, acoplos, fase, térmica), deriva, endurance/retención, ECC/RAS y redundancia; estimar rendimiento funcional vs overhead (handicap fabricable).",
-            "candidates": "H3,G2,G3 (2.5D) y H1,H4 (3D)",
-            "outputs": "distribuciones de rendimiento, tasas de fallo, políticas de calibración/RAS",
-            "exit_criteria": "Yield modelado aceptable para prototipo de laboratorio y ruta de mejora definida"
+            "id": "S4", "phase": "Simulation (now)", "title": "Reliability, variability, and yield",
+            "description": "Monte Carlo of process variations (n, d, coupling, phase, thermal), drift, endurance/retention, ECC/RAS, and redundancy; estimate functional yield vs overhead (manufacturable handicap).",
+            "candidates": "H3,G2,G3 (2.5D) and H1,H4 (3D)",
+            "outputs": "performance distributions, failure rates, calibration/RAS policies",
+            "exit_criteria": "Modeled yield acceptable for a lab prototype and improvement path defined"
         },
         {
-            "id": "E1", "phase": "Experimentos (posterior)", "title": "Celdas y materiales (prueba de concepto)",
-            "description": "Caracterizar elementos unitarios: membranas λ/4n (G1), sintonía EO (G2), conmutación/escritura PCM y retención (A1/G3), anillos WDM (B3), pérdidas y estabilidad térmica.",
+            "id": "E1", "phase": "Experiments (later)", "title": "Cells and materials (proof of concept)",
+            "description": "Characterize unit elements: λ/4n membranes (G1), EO tuning (G2), PCM switching/write and retention (A1/G3), WDM rings (B3), losses, and thermal stability.",
             "candidates": "G1→B3/A1→G2/G3",
-            "outputs": "n, Δn, IL, ER, velocidad, energía, ciclos, retención, dependencia térmica",
-            "exit_criteria": "Parámetros medidos dentro de rangos usados en S1-S4 o modelo actualizado"
+            "outputs": "n, Δn, IL, ER, speed, energy, cycles, retention, thermal dependence",
+            "exit_criteria": "Measured parameters within ranges used in S1-S4 or updated model"
         },
         {
-            "id": "E2", "phase": "Experimentos (posterior)", "title": "Integración 2.5D y control térmico",
-            "description": "Prototipo de submódulo (p. ej. H3 o G3) con actuadores térmicos/EO, sensado y secuenciado OMCC; validar aislamiento 300C/68C, calibración y RAS básico.",
+            "id": "E2", "phase": "Experiments (later)", "title": "2.5D integration and thermal control",
+            "description": "Sub-module prototype (e.g. H3 or G3) with thermal/EO actuators, sensing, and OMCC sequencing; validate 300C/68C isolation, calibration, and basic RAS.",
             "candidates": "H3, G3",
-            "outputs": "mapas térmicos medidos, estabilidad, eye/SNR, consumo, repetibilidad",
-            "exit_criteria": "Operación estable bajo perfiles de escritura/reconfiguración definidos"
+            "outputs": "measured thermal maps, stability, eye/SNR, consumption, repeatability",
+            "exit_criteria": "Stable operation under defined write/reconfiguration profiles"
         },
         {
-            "id": "E3", "phase": "Experimentos (posterior)", "title": "Borde electrónico y enlace de sistema",
-            "description": "Bring-up PCIe/DMA/MSI-X en FPGA, cadena E/O-O/E, latencia E2E y demo de kernel (GEMM/conv) con runtime; prueba de ruta OpenVINO heterogénea.",
-            "candidates": "Plataforma común",
-            "outputs": "link up, throughput/latencia medidos, exactitud funcional vs referencia",
-            "exit_criteria": "Ejecución end-to-end correcta con telemetría y métricas reportadas"
+            "id": "E3", "phase": "Experiments (later)", "title": "Electronic edge and system link",
+            "description": "PCIe/DMA/MSI-X bring-up on FPGA, E/O-O/E chain, E2E latency, and kernel demo (GEMM/conv) with runtime; test heterogeneous OpenVINO path.",
+            "candidates": "Common platform",
+            "outputs": "link up, measured throughput/latency, functional accuracy vs reference",
+            "exit_criteria": "Correct end-to-end execution with telemetry and reported metrics"
         },
         {
-            "id": "E4", "phase": "Experimentos (posterior)", "title": "Módulo integrado y escalado 3D",
-            "description": "Integración de candidato seleccionado (H3/G3 y, si procede, H1/H4) en módulo con empaquetado/térmica; evaluación de rendimiento, densidad y fiabilidad a escala.",
+            "id": "E4", "phase": "Experiments (later)", "title": "Integrated module and 3D scaling",
+            "description": "Integration of the selected candidate (H3/G3 and, if applicable, H1/H4) into a module with packaging/thermal management; evaluation of performance, density, and reliability at scale.",
             "candidates": "H3/G3 → H1/H4",
-            "outputs": "TOPS/W, capacidad, estabilidad a largo plazo, yield",
-            "exit_criteria": "Demostración de viabilidad para clase objetivo (edge/ws) con datos reproducibles"
+            "outputs": "TOPS/W, capacity, long-term stability, yield",
+            "exit_criteria": "Demonstrated feasibility for the target class (edge/ws) with reproducible data"
         },
     ]
 
     summary = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "goal": "Hacer posible el objetivo OPGPU: primero con simulaciones, luego experimentos",
+        "goal": "Make the OPGPU goal possible: first with simulations, then experiments",
         "priority_order": PRIORITY,
         "targets": TARGETS,
         "scorecard_axes_weights": AXIS_W,
         "candidates": rows,
         "milestones": milestones,
         "assumptions": [
-            "Consolidación conceptual basada en outputs existentes (objective, manufacturable, P1-P3, sistema); no mediciones ni diseño listo para fabricación.",
-            "Puntajes de ejes (0-1) son heurísticos y deben recalibrarse con resultados de simulación/experimentos.",
-            "El control térmico factible (PCM ~300C, VO2 <68C, spreading/TEC, secuenciado OMCC) es condición habilitante.",
-            "Compatibilidad OpenCL/OpenVINO depende de madurez de runtime/compilador/ICD y de precisión analógica; PCIe/OpenCL/OpenVINO nominativos.",
+            "Conceptual consolidation based on existing outputs (objective, manufacturable, P1-P3, system); not measurements or a fabrication-ready design.",
+            "Axis scores (0-1) are heuristic and must be recalibrated with simulation/experiment results.",
+            "Feasible thermal control (PCM ~300C, VO2 <68C, spreading/TEC, OMCC sequencing) is an enabling condition.",
+            "OpenCL/OpenVINO compatibility depends on runtime/compiler/ICD maturity and analog precision; PCIe/OpenCL/OpenVINO are nominative.",
         ],
     }
 
@@ -213,18 +213,18 @@ def main():
 
     # Markdown
     md = []
-    md.append("# Hoja de ruta de viabilidad (simulación primero, luego experimentos)")
+    md.append("# Feasibility roadmap (simulation first, then experiments)")
     md.append("")
-    md.append(f"> Generado: {summary['generated_at']} (UTC). Consolidación conceptual basada en outputs del repositorio; no mediciones.")
+    md.append(f"> Generated: {summary['generated_at']} (UTC). Conceptual consolidation based on repository outputs; not measurements.")
     md.append("")
-    md.append("## 1. Prioridad y objetivo")
+    md.append("## 1. Priority and goal")
     md.append("")
-    md.append("Candidatos priorizados (estrategia actual): **H3** (abierto/factible), **G2** (velocidad/BW), **G3** (NV+ajuste equilibrado), **H1** (NV volumétrico), **H4** (techo de capacidad).")
-    md.append("Objetivo: alcanzar viabilidad demostrable por clase (edge/workstation/datacenter) mediante simulaciones que cierren presupuestos físicos y de sistema, y derivar experimentos específicos.")
+    md.append("Prioritized candidates (current strategy): **H3** (open/feasible), **G2** (speed/BW), **G3** (balanced NV+tuning), **H1** (volumetric NV), **H4** (capacity ceiling).")
+    md.append("Goal: reach demonstrable feasibility per class (edge/workstation/datacenter) through simulations that close physical and system budgets, and derive specific experiments.")
     md.append("")
-    md.append("## 2. Scorecard de viabilidad (0–1, heurístico)")
+    md.append("## 2. Feasibility scorecard (0–1, heuristic)")
     md.append("")
-    headers = ["Candidato","Nombre","Scorecard","Óptica/cómputo","Memoria M0-M3","Térmica/control","Fabricabilidad","Yield/empaque/3D","PCIe/OpenCL/OpenVINO","Coste/acceso","Riesgo FTO/mod.","TOPS bal.","Mem (MB)","BW (TB/s)","Área celda (µm²)","Huella edge","Huella ws"]
+    headers = ["Candidate","Name","Scorecard","Optics/compute","M0-M3 memory","Thermal/control","Manufacturability","Yield/packaging/3D","PCIe/OpenCL/OpenVINO","Cost/access","FTO/mod. risk","Bal. TOPS","Mem (MB)","BW (TB/s)","Cell area (µm²)","Edge footprint","WS footprint"]
     md.append("| " + " | ".join(headers) + " |")
     md.append("|" + "|".join(["---"]*len(headers)) + "|")
     for r in rows:
@@ -237,23 +237,23 @@ def main():
             ca2=r["fab_cell_area_um2"], fe=r["module_edge_footprint_cm"], fw=r["module_ws_footprint_cm"],
         ))
     md.append("")
-    md.append("## 3. Hitos de simulación (primero) y experimentos (después)")
+    md.append("## 3. Simulation milestones (first) and experiments (later)")
     md.append("")
     for m in milestones:
         md.append(f"### {m['id']} — {m['title']} ({m['phase']})")
-        md.append(f"- **Candidatos:** {m['candidates']}")
-        md.append(f"- **Descripción:** {m['description']}")
-        md.append(f"- **Salidas:** {m['outputs']}")
-        md.append(f"- **Criterio de salida:** {m['exit_criteria']}")
+        md.append(f"- **Candidates:** {m['candidates']}")
+        md.append(f"- **Description:** {m['description']}")
+        md.append(f"- **Outputs:** {m['outputs']}")
+        md.append(f"- **Exit criterion:** {m['exit_criteria']}")
         md.append("")
-    md.append("## 4. Recomendación de secuencia")
+    md.append("## 4. Recommended sequence")
     md.append("")
-    md.append("1. **H3** como vía de menor riesgo para cerrar S1–S4 y E1–E3 (pasivos + ref A1, control térmico acotado).")
-    md.append("2. **G3/G2** en paralelo para madurar memoria NV+ajuste y ruta EO de alta velocidad (dependencias EO/RF aisladas modularmente).")
-    md.append("3. **H1/H4** tras validar térmica 3D, yield y empaquetado (simulación térmica 3D y de alineación como precondición de E4).")
-    md.append("4. Mantener interfaz común (óptica/eléctrica/térmica/OMCC) y repos/candidatos modulares para aislar bloqueos.")
+    md.append("1. **H3** as the lowest-risk path to close S1–S4 and E1–E3 (passives + ref A1, bounded thermal control).")
+    md.append("2. **G3/G2** in parallel to mature NV+tuning memory and the high-speed EO path (EO/RF dependencies isolated modularly).")
+    md.append("3. **H1/H4** after validating 3D thermal behavior, yield, and packaging (3D thermal and alignment simulation as a precondition for E4).")
+    md.append("4. Keep a common interface (optical/electrical/thermal/OMCC) and modular repos/candidates to isolate blocks.")
     md.append("")
-    md.append("## 5. Supuestos y limitaciones")
+    md.append("## 5. Assumptions and limitations")
     md.append("")
     for a in summary["assumptions"]:
         md.append(f"- {a}")
@@ -276,8 +276,8 @@ def main():
         for i, r in enumerate(rows):
             vals = [r[f"axis_{a}"] for a in axes_keys]
             ax.bar(x + (i - 2) * width, vals, width, label=r["key"])
-        ax.set_ylabel("Score (0-1, heurístico)")
-        ax.set_title("Feasibility scorecard por eje (candidatos priorizados)")
+        ax.set_ylabel("Score (0-1, heuristic)")
+        ax.set_title("Feasibility scorecard by axis (prioritized candidates)")
         ax.set_xticks(x)
         ax.set_xticklabels(labels)
         ax.set_ylim(0, 1.05)
@@ -293,8 +293,8 @@ def main():
         vals = [r["feasibility_scorecard_0_1"] for r in rows]
         ax.bar(keys, vals, color=["#4c78a8", "#f58518", "#54a24b", "#e45756", "#72b7b2"])
         ax.set_ylim(0, 1)
-        ax.set_ylabel("Scorecard ponderado (0-1)")
-        ax.set_title("Viabilidad integrada (simulación/realización)")
+        ax.set_ylabel("Weighted scorecard (0-1)")
+        ax.set_title("Integrated feasibility (simulation/realization)")
         for i, v in enumerate(vals):
             ax.text(i, v + 0.02, f"{v:.3f}", ha="center", fontsize=9)
         ax.grid(axis="y", alpha=0.3)

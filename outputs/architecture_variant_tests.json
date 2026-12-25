@@ -1,9 +1,9 @@
 {
-  "generated": "2026-11-18T22:55:41.576796Z",
+  "generated": "2026-12-25T00:49:11.458687Z",
   "variants": [
     {
       "id": "V1_H3_base_2p5D",
-      "name": "H3 2.5D base (abierta, NV)",
+      "name": "H3 2.5D base (open, NV)",
       "cand": "H3",
       "profiles": [
         "edge",
@@ -11,7 +11,7 @@
       ],
       "layout": "baseline",
       "ov": "C/D",
-      "notes": "Ruta base menor riesgo"
+      "notes": "Lowest-risk base route"
     },
     {
       "id": "V2_G3_bw_nv_2p5D",
@@ -24,11 +24,11 @@
       ],
       "layout": "spread_out",
       "ov": "C/D->B/A",
-      "notes": "Mayor densidad/TOPS con NV"
+      "notes": "Higher density/TOPS with NV"
     },
     {
       "id": "V3_G2_eo_dynamic",
-      "name": "G2 EO dinámico (sin NV PCM)",
+      "name": "G2 dynamic EO (no PCM NV)",
       "cand": "G2",
       "profiles": [
         "edge",
@@ -36,11 +36,11 @@
       ],
       "layout": "baseline",
       "ov": "C/D",
-      "notes": "Reconfig rápida, refresco/buffer"
+      "notes": "Fast reconfiguration, refresh/buffer"
     },
     {
       "id": "V4_H1_3D_partitioned",
-      "name": "H1 3D particionado (escalado)",
+      "name": "H1 partitioned 3D (scaling)",
       "cand": "H1",
       "profiles": [
         "ws",
@@ -48,22 +48,22 @@
       ],
       "layout": "spread_out",
       "ov": "B/A+fallback",
-      "notes": "Alta capacidad, alto riesgo/controlado"
+      "notes": "High capacity, high risk/controlled"
     },
     {
       "id": "V5_H4_3D_tensor",
-      "name": "H4 3D tensor particionado",
+      "name": "H4 partitioned 3D tensor",
       "cand": "H4",
       "profiles": [
         "dc"
       ],
       "layout": "spread_out",
       "ov": "B/A+fallback",
-      "notes": "Techo capacidad, mayor riesgo"
+      "notes": "Capacity ceiling, higher risk"
     },
     {
       "id": "V6_common_platform",
-      "name": "Plataforma común PCIe/OpenCL heterogénea",
+      "name": "Common heterogeneous PCIe/OpenCL platform",
       "cand": "H3",
       "profiles": [
         "edge",
@@ -72,7 +72,7 @@
       ],
       "layout": "baseline",
       "ov": "C/D",
-      "notes": "Interfaz/modularidad común"
+      "notes": "Common interface/modularity"
     }
   ],
   "summary": {
@@ -111,16 +111,16 @@
     {
       "variant": "V1_H3_base_2p5D",
       "category": "S1_link",
-      "test": "Enlace óptico factible (margen>=3dB)",
+      "test": "Feasible optical link (margin>=3dB)",
       "status": "PASS",
       "metric": 10.6,
       "threshold": ">=3",
-      "detail": "margen=10.6 dB, IL=10.4 dB"
+      "detail": "margin=10.6 dB, IL=10.4 dB"
     },
     {
       "variant": "V1_H3_base_2p5D",
       "category": "S1_thermal",
-      "test": "Térmica nominal viable (recalibrada si aplica)",
+      "test": "Viable nominal thermal (recalibrated if applicable)",
       "status": "PASS",
       "metric": null,
       "threshold": null,
@@ -129,25 +129,25 @@
     {
       "variant": "V1_H3_base_2p5D",
       "category": "S1_duty",
-      "test": "Duty peor-caso seguro > 0 para PCM (o n/a)",
+      "test": "Safe worst-case duty > 0 for PCM (or n/a)",
       "status": "PASS",
       "metric": 0.12,
-      "threshold": ">0 si PCM",
+      "threshold": ">0 if PCM",
       "detail": "max_duty_worst=0.12"
     },
     {
       "variant": "V1_H3_base_2p5D",
       "category": "S4_yield",
-      "test": "Retención capacidad efectiva >=0.7",
+      "test": "Effective capacity retention >=0.7",
       "status": "PASS",
       "metric": 0.86,
       "threshold": ">=0.7",
-      "detail": "retención=0.86, yield_model=0.86"
+      "detail": "retention=0.86, yield_model=0.86"
     },
     {
       "variant": "V1_H3_base_2p5D",
       "category": "S4_overhead",
-      "test": "Overhead energía razonable (<=1.15x)",
+      "test": "Reasonable energy overhead (<=1.15x)",
       "status": "PASS",
       "metric": 1.061,
       "threshold": "<=1.15",
@@ -156,7 +156,7 @@
     {
       "variant": "V1_H3_base_2p5D",
       "category": "Accuracy",
-      "test": "Exactitud proxy INT8 (CNN, closed-loop) >=0.85",
+      "test": "INT8 proxy accuracy (CNN, closed-loop) >=0.85",
       "status": "PASS",
       "metric": 0.9666,
       "threshold": ">=0.85",
@@ -165,7 +165,7 @@
     {
       "variant": "V1_H3_base_2p5D",
       "category": "Reliability",
-      "test": "Reconfig dinámica sostenible (sin throttling severo)",
+      "test": "Sustainable dynamic reconfiguration (no severe throttling)",
       "status": "PASS",
       "metric": 1.0,
       "threshold": ">=0.5",
@@ -174,20 +174,20 @@
     {
       "variant": "V1_H3_base_2p5D",
       "category": "Fit",
-      "test": "Ajuste perfil edge >= media",
+      "test": "Profile fit edge >= medium",
       "status": "PASS",
       "metric": 0.796,
       "threshold": ">=0.55",
-      "detail": "fit=alta score=0.796 mods=3 layout=baseline"
+      "detail": "fit=high score=0.796 mods=3 layout=baseline"
     },
     {
       "variant": "V1_H3_base_2p5D",
       "category": "Fit",
-      "test": "Ajuste perfil ws >= media",
+      "test": "Profile fit ws >= medium",
       "status": "PASS",
       "metric": 0.776,
       "threshold": ">=0.55",
-      "detail": "fit=alta score=0.776 mods=7 layout=baseline"
+      "detail": "fit=high score=0.776 mods=7 layout=baseline"
     },
     {
       "variant": "V1_H3_base_2p5D",
@@ -196,7 +196,7 @@
       "status": "PASS",
       "metric": 2.3302,
       "threshold": "<10ms",
-      "detail": "best=D Blobs precompilados batched e2e=2.3302ms cov=0.6375"
+      "detail": "best=D Precompiled blobs batched e2e=2.3302ms cov=0.6375"
     },
     {
       "variant": "V1_H3_base_2p5D",
@@ -205,21 +205,21 @@
       "status": "PASS",
       "metric": 0.8626,
       "threshold": "<10ms",
-      "detail": "best=D Blobs precompilados batched e2e=0.8626ms cov=0.6562"
+      "detail": "best=D Precompiled blobs batched e2e=0.8626ms cov=0.6562"
     },
     {
       "variant": "V2_G3_bw_nv_2p5D",
       "category": "S1_link",
-      "test": "Enlace óptico factible (margen>=3dB)",
+      "test": "Feasible optical link (margin>=3dB)",
       "status": "PASS",
       "metric": 13.9,
       "threshold": ">=3",
-      "detail": "margen=13.9 dB, IL=7.1 dB"
+      "detail": "margin=13.9 dB, IL=7.1 dB"
     },
     {
       "variant": "V2_G3_bw_nv_2p5D",
       "category": "S1_thermal",
-      "test": "Térmica nominal viable (recalibrada si aplica)",
+      "test": "Viable nominal thermal (recalibrated if applicable)",
       "status": "PASS",
       "metric": null,
       "threshold": null,
@@ -228,25 +228,25 @@
     {
       "variant": "V2_G3_bw_nv_2p5D",
       "category": "S1_duty",
-      "test": "Duty peor-caso seguro > 0 para PCM (o n/a)",
+      "test": "Safe worst-case duty > 0 for PCM (or n/a)",
       "status": "PASS",
       "metric": 0.12,
-      "threshold": ">0 si PCM",
+      "threshold": ">0 if PCM",
       "detail": "max_duty_worst=0.12"
     },
     {
       "variant": "V2_G3_bw_nv_2p5D",
       "category": "S4_yield",
-      "test": "Retención capacidad efectiva >=0.7",
+      "test": "Effective capacity retention >=0.7",
       "status": "PASS",
       "metric": 0.89,
       "threshold": ">=0.7",
-      "detail": "retención=0.89, yield_model=0.89"
+      "detail": "retention=0.89, yield_model=0.89"
     },
     {
       "variant": "V2_G3_bw_nv_2p5D",
       "category": "S4_overhead",
-      "test": "Overhead energía razonable (<=1.15x)",
+      "test": "Reasonable energy overhead (<=1.15x)",
       "status": "PASS",
       "metric": 1.0515,
       "threshold": "<=1.15",
@@ -255,7 +255,7 @@
     {
       "variant": "V2_G3_bw_nv_2p5D",
       "category": "Accuracy",
-      "test": "Exactitud proxy INT8 (CNN, closed-loop) >=0.85",
+      "test": "INT8 proxy accuracy (CNN, closed-loop) >=0.85",
       "status": "PASS",
       "metric": 0.9765,
       "threshold": ">=0.85",
@@ -264,7 +264,7 @@
     {
       "variant": "V2_G3_bw_nv_2p5D",
       "category": "Reliability",
-      "test": "Reconfig dinámica sostenible (sin throttling severo)",
+      "test": "Sustainable dynamic reconfiguration (no severe throttling)",
       "status": "PASS",
       "metric": 1.0,
       "threshold": ">=0.5",
@@ -273,29 +273,29 @@
     {
       "variant": "V2_G3_bw_nv_2p5D",
       "category": "Fit",
-      "test": "Ajuste perfil edge >= media",
+      "test": "Profile fit edge >= medium",
       "status": "PASS",
       "metric": 0.899,
       "threshold": ">=0.55",
-      "detail": "fit=alta score=0.899 mods=2 layout=compact"
+      "detail": "fit=high score=0.899 mods=2 layout=compact"
     },
     {
       "variant": "V2_G3_bw_nv_2p5D",
       "category": "Fit",
-      "test": "Ajuste perfil ws >= media",
+      "test": "Profile fit ws >= medium",
       "status": "PASS",
       "metric": 0.779,
       "threshold": ">=0.55",
-      "detail": "fit=alta score=0.779 mods=5 layout=compact"
+      "detail": "fit=high score=0.779 mods=5 layout=compact"
     },
     {
       "variant": "V2_G3_bw_nv_2p5D",
       "category": "Fit",
-      "test": "Ajuste perfil dc >= media",
+      "test": "Profile fit dc >= medium",
       "status": "PASS",
       "metric": 0.799,
       "threshold": ">=0.55",
-      "detail": "fit=alta score=0.799 mods=18 layout=compact"
+      "detail": "fit=high score=0.799 mods=18 layout=compact"
     },
     {
       "variant": "V2_G3_bw_nv_2p5D",
@@ -304,7 +304,7 @@
       "status": "PASS",
       "metric": 2.3302,
       "threshold": "<10ms",
-      "detail": "best=D Blobs precompilados batched e2e=2.3302ms cov=0.6375"
+      "detail": "best=D Precompiled blobs batched e2e=2.3302ms cov=0.6375"
     },
     {
       "variant": "V2_G3_bw_nv_2p5D",
@@ -313,21 +313,21 @@
       "status": "PASS",
       "metric": 0.8626,
       "threshold": "<10ms",
-      "detail": "best=D Blobs precompilados batched e2e=0.8626ms cov=0.6562"
+      "detail": "best=D Precompiled blobs batched e2e=0.8626ms cov=0.6562"
     },
     {
       "variant": "V3_G2_eo_dynamic",
       "category": "S1_link",
-      "test": "Enlace óptico factible (margen>=3dB)",
+      "test": "Feasible optical link (margin>=3dB)",
       "status": "PASS",
       "metric": 14.3,
       "threshold": ">=3",
-      "detail": "margen=14.3 dB, IL=6.7 dB"
+      "detail": "margin=14.3 dB, IL=6.7 dB"
     },
     {
       "variant": "V3_G2_eo_dynamic",
       "category": "S1_thermal",
-      "test": "Térmica nominal viable (recalibrada si aplica)",
+      "test": "Viable nominal thermal (recalibrated if applicable)",
       "status": "PASS",
       "metric": null,
       "threshold": null,
@@ -336,25 +336,25 @@
     {
       "variant": "V3_G2_eo_dynamic",
       "category": "S1_duty",
-      "test": "Duty peor-caso seguro > 0 para PCM (o n/a)",
+      "test": "Safe worst-case duty > 0 for PCM (or n/a)",
       "status": "PASS",
       "metric": 0.0,
-      "threshold": ">0 si PCM",
+      "threshold": ">0 if PCM",
       "detail": "max_duty_worst=0.0"
     },
     {
       "variant": "V3_G2_eo_dynamic",
       "category": "S4_yield",
-      "test": "Retención capacidad efectiva >=0.7",
+      "test": "Effective capacity retention >=0.7",
       "status": "PASS",
       "metric": 0.8968,
       "threshold": ">=0.7",
-      "detail": "retención=0.8968, yield_model=0.8955"
+      "detail": "retention=0.8968, yield_model=0.8955"
     },
     {
       "variant": "V3_G2_eo_dynamic",
       "category": "S4_overhead",
-      "test": "Overhead energía razonable (<=1.15x)",
+      "test": "Reasonable energy overhead (<=1.15x)",
       "status": "PASS",
       "metric": 1.045,
       "threshold": "<=1.15",
@@ -363,7 +363,7 @@
     {
       "variant": "V3_G2_eo_dynamic",
       "category": "Accuracy",
-      "test": "Exactitud proxy INT8 (CNN, closed-loop) >=0.85",
+      "test": "INT8 proxy accuracy (CNN, closed-loop) >=0.85",
       "status": "PASS",
       "metric": 0.9796,
       "threshold": ">=0.85",
@@ -372,7 +372,7 @@
     {
       "variant": "V3_G2_eo_dynamic",
       "category": "Reliability",
-      "test": "Reconfig dinámica sostenible (sin throttling severo)",
+      "test": "Sustainable dynamic reconfiguration (no severe throttling)",
       "status": "PASS",
       "metric": 0.625,
       "threshold": ">=0.5",
@@ -381,20 +381,20 @@
     {
       "variant": "V3_G2_eo_dynamic",
       "category": "Fit",
-      "test": "Ajuste perfil edge >= media",
+      "test": "Profile fit edge >= medium",
       "status": "PASS",
       "metric": 0.8,
       "threshold": ">=0.55",
-      "detail": "fit=alta score=0.8 mods=2 layout=baseline"
+      "detail": "fit=high score=0.8 mods=2 layout=baseline"
     },
     {
       "variant": "V3_G2_eo_dynamic",
       "category": "Fit",
-      "test": "Ajuste perfil ws >= media",
+      "test": "Profile fit ws >= medium",
       "status": "PASS",
       "metric": 0.68,
       "threshold": ">=0.55",
-      "detail": "fit=media score=0.68 mods=5 layout=baseline"
+      "detail": "fit=medium score=0.68 mods=5 layout=baseline"
     },
     {
       "variant": "V3_G2_eo_dynamic",
@@ -403,7 +403,7 @@
       "status": "PASS",
       "metric": 2.3302,
       "threshold": "<10ms",
-      "detail": "best=D Blobs precompilados batched e2e=2.3302ms cov=0.6375"
+      "detail": "best=D Precompiled blobs batched e2e=2.3302ms cov=0.6375"
     },
     {
       "variant": "V3_G2_eo_dynamic",
@@ -412,21 +412,21 @@
       "status": "PASS",
       "metric": 0.8626,
       "threshold": "<10ms",
-      "detail": "best=D Blobs precompilados batched e2e=0.8626ms cov=0.6562"
+      "detail": "best=D Precompiled blobs batched e2e=0.8626ms cov=0.6562"
     },
     {
       "variant": "V4_H1_3D_partitioned",
       "category": "S1_link",
-      "test": "Enlace óptico factible (margen>=3dB)",
+      "test": "Feasible optical link (margin>=3dB)",
       "status": "PASS",
       "metric": 9.9,
       "threshold": ">=3",
-      "detail": "margen=9.9 dB, IL=11.1 dB"
+      "detail": "margin=9.9 dB, IL=11.1 dB"
     },
     {
       "variant": "V4_H1_3D_partitioned",
       "category": "S1_thermal",
-      "test": "Térmica nominal viable (recalibrada si aplica)",
+      "test": "Viable nominal thermal (recalibrated if applicable)",
       "status": "PASS",
       "metric": null,
       "threshold": null,
@@ -435,25 +435,25 @@
     {
       "variant": "V4_H1_3D_partitioned",
       "category": "S1_duty",
-      "test": "Duty peor-caso seguro > 0 para PCM (o n/a)",
+      "test": "Safe worst-case duty > 0 for PCM (or n/a)",
       "status": "PASS",
       "metric": 0.12,
-      "threshold": ">0 si PCM",
+      "threshold": ">0 if PCM",
       "detail": "max_duty_worst=0.12"
     },
     {
       "variant": "V4_H1_3D_partitioned",
       "category": "S4_yield",
-      "test": "Retención capacidad efectiva >=0.7",
+      "test": "Effective capacity retention >=0.7",
       "status": "PASS",
       "metric": 0.78,
       "threshold": ">=0.7",
-      "detail": "retención=0.78, yield_model=0.78"
+      "detail": "retention=0.78, yield_model=0.78"
     },
     {
       "variant": "V4_H1_3D_partitioned",
       "category": "S4_overhead",
-      "test": "Overhead energía razonable (<=1.15x)",
+      "test": "Reasonable energy overhead (<=1.15x)",
       "status": "PASS",
       "metric": 1.093,
       "threshold": "<=1.15",
@@ -462,7 +462,7 @@
     {
       "variant": "V4_H1_3D_partitioned",
       "category": "Accuracy",
-      "test": "Exactitud proxy INT8 (CNN, closed-loop) >=0.85",
+      "test": "INT8 proxy accuracy (CNN, closed-loop) >=0.85",
       "status": "PASS",
       "metric": 0.9574,
       "threshold": ">=0.85",
@@ -471,7 +471,7 @@
     {
       "variant": "V4_H1_3D_partitioned",
       "category": "Reliability",
-      "test": "Reconfig dinámica sostenible (sin throttling severo)",
+      "test": "Sustainable dynamic reconfiguration (no severe throttling)",
       "status": "PASS",
       "metric": 1.0,
       "threshold": ">=0.5",
@@ -480,20 +480,20 @@
     {
       "variant": "V4_H1_3D_partitioned",
       "category": "Fit",
-      "test": "Ajuste perfil ws >= media",
+      "test": "Profile fit ws >= medium",
       "status": "PASS",
       "metric": 0.967,
       "threshold": ">=0.55",
-      "detail": "fit=alta score=0.967 mods=3 layout=compact"
+      "detail": "fit=high score=0.967 mods=3 layout=compact"
     },
     {
       "variant": "V4_H1_3D_partitioned",
       "category": "Fit",
-      "test": "Ajuste perfil dc >= media",
+      "test": "Profile fit dc >= medium",
       "status": "PASS",
       "metric": 0.987,
       "threshold": ">=0.55",
-      "detail": "fit=alta score=0.987 mods=12 layout=compact"
+      "detail": "fit=high score=0.987 mods=12 layout=compact"
     },
     {
       "variant": "V4_H1_3D_partitioned",
@@ -502,7 +502,7 @@
       "status": "PASS",
       "metric": 2.3302,
       "threshold": "<10ms",
-      "detail": "best=D Blobs precompilados batched e2e=2.3302ms cov=0.6375"
+      "detail": "best=D Precompiled blobs batched e2e=2.3302ms cov=0.6375"
     },
     {
       "variant": "V4_H1_3D_partitioned",
@@ -511,21 +511,21 @@
       "status": "PASS",
       "metric": 0.8626,
       "threshold": "<10ms",
-      "detail": "best=D Blobs precompilados batched e2e=0.8626ms cov=0.6562"
+      "detail": "best=D Precompiled blobs batched e2e=0.8626ms cov=0.6562"
     },
     {
       "variant": "V5_H4_3D_tensor",
       "category": "S1_link",
-      "test": "Enlace óptico factible (margen>=3dB)",
+      "test": "Feasible optical link (margin>=3dB)",
       "status": "PASS",
       "metric": 8.6,
       "threshold": ">=3",
-      "detail": "margen=8.6 dB, IL=12.4 dB"
+      "detail": "margin=8.6 dB, IL=12.4 dB"
     },
     {
       "variant": "V5_H4_3D_tensor",
       "category": "S1_thermal",
-      "test": "Térmica nominal viable (recalibrada si aplica)",
+      "test": "Viable nominal thermal (recalibrated if applicable)",
       "status": "PASS",
       "metric": null,
       "threshold": null,
@@ -534,25 +534,25 @@
     {
       "variant": "V5_H4_3D_tensor",
       "category": "S1_duty",
-      "test": "Duty peor-caso seguro > 0 para PCM (o n/a)",
+      "test": "Safe worst-case duty > 0 for PCM (or n/a)",
       "status": "PASS",
       "metric": 0.18,
-      "threshold": ">0 si PCM",
+      "threshold": ">0 if PCM",
       "detail": "max_duty_worst=0.18"
     },
     {
       "variant": "V5_H4_3D_tensor",
       "category": "S4_yield",
-      "test": "Retención capacidad efectiva >=0.7",
+      "test": "Effective capacity retention >=0.7",
       "status": "PASS",
       "metric": 0.7399,
       "threshold": ">=0.7",
-      "detail": "retención=0.7399, yield_model=0.7398"
+      "detail": "retention=0.7399, yield_model=0.7398"
     },
     {
       "variant": "V5_H4_3D_tensor",
       "category": "S4_overhead",
-      "test": "Overhead energía razonable (<=1.15x)",
+      "test": "Reasonable energy overhead (<=1.15x)",
       "status": "PASS",
       "metric": 1.109,
       "threshold": "<=1.15",
@@ -561,7 +561,7 @@
     {
       "variant": "V5_H4_3D_tensor",
       "category": "Accuracy",
-      "test": "Exactitud proxy INT8 (CNN, closed-loop) >=0.85",
+      "test": "INT8 proxy accuracy (CNN, closed-loop) >=0.85",
       "status": "PASS",
       "metric": 0.9527,
       "threshold": ">=0.85",
@@ -570,7 +570,7 @@
     {
       "variant": "V5_H4_3D_tensor",
       "category": "Reliability",
-      "test": "Reconfig dinámica sostenible (sin throttling severo)",
+      "test": "Sustainable dynamic reconfiguration (no severe throttling)",
       "status": "PASS",
       "metric": 1.0,
       "threshold": ">=0.5",
@@ -579,11 +579,11 @@
     {
       "variant": "V5_H4_3D_tensor",
       "category": "Fit",
-      "test": "Ajuste perfil dc >= media",
+      "test": "Profile fit dc >= medium",
       "status": "PASS",
       "metric": 0.982,
       "threshold": ">=0.55",
-      "detail": "fit=alta score=0.982 mods=11 layout=spread_out"
+      "detail": "fit=high score=0.982 mods=11 layout=spread_out"
     },
     {
       "variant": "V5_H4_3D_tensor",
@@ -592,7 +592,7 @@
       "status": "PASS",
       "metric": 2.3302,
       "threshold": "<10ms",
-      "detail": "best=D Blobs precompilados batched e2e=2.3302ms cov=0.6375"
+      "detail": "best=D Precompiled blobs batched e2e=2.3302ms cov=0.6375"
     },
     {
       "variant": "V5_H4_3D_tensor",
@@ -601,21 +601,21 @@
       "status": "PASS",
       "metric": 0.8626,
       "threshold": "<10ms",
-      "detail": "best=D Blobs precompilados batched e2e=0.8626ms cov=0.6562"
+      "detail": "best=D Precompiled blobs batched e2e=0.8626ms cov=0.6562"
     },
     {
       "variant": "V6_common_platform",
       "category": "S1_link",
-      "test": "Enlace óptico factible (margen>=3dB)",
+      "test": "Feasible optical link (margin>=3dB)",
       "status": "PASS",
       "metric": 10.6,
       "threshold": ">=3",
-      "detail": "margen=10.6 dB, IL=10.4 dB"
+      "detail": "margin=10.6 dB, IL=10.4 dB"
     },
     {
       "variant": "V6_common_platform",
       "category": "S1_thermal",
-      "test": "Térmica nominal viable (recalibrada si aplica)",
+      "test": "Viable nominal thermal (recalibrated if applicable)",
       "status": "PASS",
       "metric": null,
       "threshold": null,
@@ -624,25 +624,25 @@
     {
       "variant": "V6_common_platform",
       "category": "S1_duty",
-      "test": "Duty peor-caso seguro > 0 para PCM (o n/a)",
+      "test": "Safe worst-case duty > 0 for PCM (or n/a)",
       "status": "PASS",
       "metric": 0.12,
-      "threshold": ">0 si PCM",
+      "threshold": ">0 if PCM",
       "detail": "max_duty_worst=0.12"
     },
     {
       "variant": "V6_common_platform",
       "category": "S4_yield",
-      "test": "Retención capacidad efectiva >=0.7",
+      "test": "Effective capacity retention >=0.7",
       "status": "PASS",
       "metric": 0.86,
       "threshold": ">=0.7",
-      "detail": "retención=0.86, yield_model=0.86"
+      "detail": "retention=0.86, yield_model=0.86"
     },
     {
       "variant": "V6_common_platform",
       "category": "S4_overhead",
-      "test": "Overhead energía razonable (<=1.15x)",
+      "test": "Reasonable energy overhead (<=1.15x)",
       "status": "PASS",
       "metric": 1.061,
       "threshold": "<=1.15",
@@ -651,7 +651,7 @@
     {
       "variant": "V6_common_platform",
       "category": "Accuracy",
-      "test": "Exactitud proxy INT8 (CNN, closed-loop) >=0.85",
+      "test": "INT8 proxy accuracy (CNN, closed-loop) >=0.85",
       "status": "PASS",
       "metric": 0.9666,
       "threshold": ">=0.85",
@@ -660,7 +660,7 @@
     {
       "variant": "V6_common_platform",
       "category": "Reliability",
-      "test": "Reconfig dinámica sostenible (sin throttling severo)",
+      "test": "Sustainable dynamic reconfiguration (no severe throttling)",
       "status": "PASS",
       "metric": 1.0,
       "threshold": ">=0.5",
@@ -669,29 +669,29 @@
     {
       "variant": "V6_common_platform",
       "category": "Fit",
-      "test": "Ajuste perfil edge >= media",
+      "test": "Profile fit edge >= medium",
       "status": "PASS",
       "metric": 0.796,
       "threshold": ">=0.55",
-      "detail": "fit=alta score=0.796 mods=3 layout=baseline"
+      "detail": "fit=high score=0.796 mods=3 layout=baseline"
     },
     {
       "variant": "V6_common_platform",
       "category": "Fit",
-      "test": "Ajuste perfil ws >= media",
+      "test": "Profile fit ws >= medium",
       "status": "PASS",
       "metric": 0.776,
       "threshold": ">=0.55",
-      "detail": "fit=alta score=0.776 mods=7 layout=baseline"
+      "detail": "fit=high score=0.776 mods=7 layout=baseline"
     },
     {
       "variant": "V6_common_platform",
       "category": "Fit",
-      "test": "Ajuste perfil dc >= media",
+      "test": "Profile fit dc >= medium",
       "status": "PASS",
       "metric": 0.746,
       "threshold": ">=0.55",
-      "detail": "fit=media score=0.746 mods=27 layout=baseline"
+      "detail": "fit=medium score=0.746 mods=27 layout=baseline"
     },
     {
       "variant": "V6_common_platform",
@@ -700,7 +700,7 @@
       "status": "PASS",
       "metric": 2.3302,
       "threshold": "<10ms",
-      "detail": "best=D Blobs precompilados batched e2e=2.3302ms cov=0.6375"
+      "detail": "best=D Precompiled blobs batched e2e=2.3302ms cov=0.6375"
     },
     {
       "variant": "V6_common_platform",
@@ -709,48 +709,48 @@
       "status": "PASS",
       "metric": 0.8626,
       "threshold": "<10ms",
-      "detail": "best=D Blobs precompilados batched e2e=0.8626ms cov=0.6562"
+      "detail": "best=D Precompiled blobs batched e2e=0.8626ms cov=0.6562"
     },
     {
       "variant": "V1_H3_base_2p5D",
       "category": "Arch",
-      "test": "NV persistente (PCM) disponible",
+      "test": "Persistent NV (PCM) available",
       "status": "PASS",
       "metric": null,
       "threshold": null,
-      "detail": "H3 usa PCM NV para pesos/estado (M1) con control térmico por duty/layout"
+      "detail": "H3 uses PCM NV for weights/state (M1) with thermal control by duty/layout"
     },
     {
       "variant": "V2_G3_bw_nv_2p5D",
       "category": "Arch",
-      "test": "Mejor densidad efectiva que H3",
+      "test": "Better effective density than H3",
       "status": "PASS",
       "metric": null,
       "threshold": null,
-      "detail": "G3=0.1253 vs H3=0.066 TOPS/cm² ef."
+      "detail": "G3=0.1253 vs H3=0.066 TOPS/cm² eff."
     },
     {
       "variant": "V3_G2_eo_dynamic",
       "category": "Arch",
-      "test": "Reconfiguración rápida (clase EO)",
+      "test": "Fast reconfiguration (EO class)",
       "status": "PASS",
       "metric": null,
       "threshold": null,
-      "detail": "G2: reconfig EO rápida, sin escritura PCM 300°C; requiere refresco/buffer por retención de estado rápido"
+      "detail": "G2: fast EO reconfiguration, no 300°C PCM write; requires refresh/buffer due to fast state retention"
     },
     {
       "variant": "V4_H1_3D_partitioned",
       "category": "Arch",
-      "test": "Redundancia/re-mapeo reforzado para 3D",
+      "test": "Reinforced redundancy/remapping for 3D",
       "status": "PASS",
       "metric": null,
       "threshold": null,
-      "detail": "redundancia=0.22, retención=0.78"
+      "detail": "redundancy=0.22, retention=0.78"
     },
     {
       "variant": "V5_H4_3D_tensor",
       "category": "Arch",
-      "test": "Layout spread-out recomendado para margen térmico",
+      "test": "Spread-out layout recommended for thermal margin",
       "status": "PASS",
       "metric": null,
       "threshold": null,
@@ -759,16 +759,16 @@
     {
       "variant": "V6_common_platform",
       "category": "Arch",
-      "test": "Interfaz común y rutas OpenVINO heterogéneas definidas",
+      "test": "Common interface and heterogeneous OpenVINO routes defined",
       "status": "PASS",
       "metric": null,
       "threshold": null,
-      "detail": "Plataforma PCIe/DMA/MSI-X + ICD OpenCL común; rutas C/D iniciales con fallback, evolución a B/A"
+      "detail": "Common PCIe/DMA/MSI-X + OpenCL ICD platform; initial C/D routes with fallback, evolution to B/A"
     },
     {
       "variant": "V1_H3_base_2p5D",
       "category": "Pareto",
-      "test": "Pareto/coste-eficiencia evaluado (edge)",
+      "test": "Pareto/cost-efficiency evaluated (edge)",
       "status": "PASS",
       "metric": null,
       "threshold": null,
@@ -786,7 +786,7 @@
     {
       "variant": "V1_H3_base_2p5D",
       "category": "Pareto",
-      "test": "Pareto/coste-eficiencia evaluado (ws)",
+      "test": "Pareto/cost-efficiency evaluated (ws)",
       "status": "PASS",
       "metric": null,
       "threshold": null,
@@ -804,7 +804,7 @@
     {
       "variant": "V2_G3_bw_nv_2p5D",
       "category": "Pareto",
-      "test": "Pareto/coste-eficiencia evaluado (edge)",
+      "test": "Pareto/cost-efficiency evaluated (edge)",
       "status": "PASS",
       "metric": null,
       "threshold": null,
@@ -822,7 +822,7 @@
     {
       "variant": "V2_G3_bw_nv_2p5D",
       "category": "Pareto",
-      "test": "Pareto/coste-eficiencia evaluado (ws)",
+      "test": "Pareto/cost-efficiency evaluated (ws)",
       "status": "PASS",
       "metric": null,
       "threshold": null,
@@ -840,7 +840,7 @@
     {
       "variant": "V2_G3_bw_nv_2p5D",
       "category": "Pareto",
-      "test": "Pareto/coste-eficiencia evaluado (dc)",
+      "test": "Pareto/cost-efficiency evaluated (dc)",
       "status": "PASS",
       "metric": null,
       "threshold": null,
@@ -858,7 +858,7 @@
     {
       "variant": "V3_G2_eo_dynamic",
       "category": "Pareto",
-      "test": "Pareto/coste-eficiencia evaluado (edge)",
+      "test": "Pareto/cost-efficiency evaluated (edge)",
       "status": "PASS",
       "metric": null,
       "threshold": null,
@@ -876,7 +876,7 @@
     {
       "variant": "V3_G2_eo_dynamic",
       "category": "Pareto",
-      "test": "Pareto/coste-eficiencia evaluado (ws)",
+      "test": "Pareto/cost-efficiency evaluated (ws)",
       "status": "PASS",
       "metric": null,
       "threshold": null,
@@ -894,7 +894,7 @@
     {
       "variant": "V4_H1_3D_partitioned",
       "category": "Pareto",
-      "test": "Pareto/coste-eficiencia evaluado (ws)",
+      "test": "Pareto/cost-efficiency evaluated (ws)",
       "status": "PASS",
       "metric": null,
       "threshold": null,
@@ -912,7 +912,7 @@
     {
       "variant": "V4_H1_3D_partitioned",
       "category": "Pareto",
-      "test": "Pareto/coste-eficiencia evaluado (dc)",
+      "test": "Pareto/cost-efficiency evaluated (dc)",
       "status": "PASS",
       "metric": null,
       "threshold": null,
@@ -930,7 +930,7 @@
     {
       "variant": "V5_H4_3D_tensor",
       "category": "Pareto",
-      "test": "Pareto/coste-eficiencia evaluado (dc)",
+      "test": "Pareto/cost-efficiency evaluated (dc)",
       "status": "PASS",
       "metric": null,
       "threshold": null,
@@ -948,7 +948,7 @@
     {
       "variant": "V6_common_platform",
       "category": "Pareto",
-      "test": "Pareto/coste-eficiencia evaluado (edge)",
+      "test": "Pareto/cost-efficiency evaluated (edge)",
       "status": "PASS",
       "metric": null,
       "threshold": null,
@@ -966,7 +966,7 @@
     {
       "variant": "V6_common_platform",
       "category": "Pareto",
-      "test": "Pareto/coste-eficiencia evaluado (ws)",
+      "test": "Pareto/cost-efficiency evaluated (ws)",
       "status": "PASS",
       "metric": null,
       "threshold": null,
@@ -984,7 +984,7 @@
     {
       "variant": "V6_common_platform",
       "category": "Pareto",
-      "test": "Pareto/coste-eficiencia evaluado (dc)",
+      "test": "Pareto/cost-efficiency evaluated (dc)",
       "status": "PASS",
       "metric": null,
       "threshold": null,

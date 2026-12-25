@@ -71,13 +71,13 @@ os.replace(os.path.join(OUT,'pareto_multio bjective.json'), os.path.join(OUT,'pa
 cols=list(rows[0].keys())
 with open(os.path.join(OUT,'pareto_multiobjective.csv'),'w',newline='',encoding='utf-8') as f:
     w=csv.DictWriter(f,fieldnames=cols); w.writeheader(); w.writerows(rows)
-md=['# Optimización multiobjetivo Pareto (costo/TOPS/W/retención/área, conceptual)','',
-    '> Selección por perfil usando capacidad efectiva y overheads S4 + proxy de coste/potencia. No es BOM ni medición de energía.','',
-    '## Resultados','',
-    '| Candidato | Perfil | Módulos | TOPS total | Mem total (MB) | Área (cm²) | Coste idx | Potencia (W proxy) | TOPS/W | Retención | Cumple | Pareto | Score |','|---|---|---:|---:|---:|---:|---:|---:|---:|---:|:---:|:---:|---:|']
+md=['# Multi-objective Pareto optimization (cost/TOPS/W/retention/area, conceptual)','',
+    '> Per-profile selection using effective capacity and S4 overheads + cost/power proxy. Not a BOM or an energy measurement.','',
+    '## Results','',
+    '| Candidate | Profile | Modules | Total TOPS | Total mem (MB) | Area (cm²) | Cost idx | Power (W proxy) | TOPS/W | Retention | Meets | Pareto | Score |','|---|---|---:|---:|---:|---:|---:|---:|---:|---:|:---:|:---:|---:|']
 for r in rows:
-    md.append(f"| {r['candidate']} | {r['profile']} | {r['modules']} | {r['total_tops_eff']} | {r['total_mem_eff_mb']} | {r['total_area_cm2']} | {r['total_cost_index']} | {r['total_power_w_proxy']} | {r['tops_per_w_proxy']} | {r['capacity_retention']} | {'sí' if r['meets_targets'] else 'no'} | {'sí' if r['pareto_optimal'] else 'no'} | {r['pareto_score']} |")
-md+=['','## Recomendación por perfil (trade-off)','- **Edge:** G3/H3 destacan por eficiencia y retención con pocos módulos; H1/H4 viables en capacidad pero con mayor coste/área/complejidad 3D.','- **WS:** G3 ofrece buen balance TOPS/W/coste; H3 base abierta de menor riesgo.','- **DC:** G3 escala en módulos con mejor coste-eficiencia que 3D en este proxy; H1/H4 reducen conteo de módulos pero requieren madurez 3D y mayor área/coste.']
+    md.append(f"| {r['candidate']} | {r['profile']} | {r['modules']} | {r['total_tops_eff']} | {r['total_mem_eff_mb']} | {r['total_area_cm2']} | {r['total_cost_index']} | {r['total_power_w_proxy']} | {r['tops_per_w_proxy']} | {r['capacity_retention']} | {'yes' if r['meets_targets'] else 'no'} | {'yes' if r['pareto_optimal'] else 'no'} | {r['pareto_score']} |")
+md+=['','## Recommendation per profile (trade-off)','- **Edge:** G3/H3 stand out for efficiency and retention with few modules; H1/H4 are viable in capacity but with higher cost/area/3D complexity.','- **WS:** G3 offers a good TOPS/W/cost balance; H3 is the low-risk open base.','- **DC:** G3 scales in modules with better cost-efficiency than 3D in this proxy; H1/H4 reduce the module count but require 3D maturity and higher area/cost.']
 open(os.path.join(OUT,'pareto_multiobjective.md'),'w',encoding='utf-8').write('\n'.join(md)+'\n')
 try:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
@@ -88,7 +88,7 @@ try:
             m='*' if r['pareto_optimal'] else 'o'
             ax.scatter(r['total_cost_index'], r['tops_per_w_proxy'], s=80 if r['pareto_optimal'] else 40, marker=m)
             ax.annotate(r['candidate'], (r['total_cost_index'], r['tops_per_w_proxy']), fontsize=8, xytext=(3,3), textcoords='offset points')
-        ax.set_xlabel('Coste índice total (proxy)'); ax.set_ylabel('TOPS/W (proxy)'); ax.set_title(f'Pareto {pk}: eficiencia vs coste (★ óptimo)')
+        ax.set_xlabel('Total cost index (proxy)'); ax.set_ylabel('TOPS/W (proxy)'); ax.set_title(f'Pareto {pk}: efficiency vs cost (★ optimal)')
         fig.tight_layout(); fig.savefig(os.path.join(FIG,f'pareto_{pk}.png'),dpi=150); plt.close(fig)
 except Exception as e: print('figure_warning',e)
 print(json.dumps({'rows':len(rows),'out':'outputs/pareto_multiobjective.*'}))

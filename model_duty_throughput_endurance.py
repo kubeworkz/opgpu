@@ -69,19 +69,19 @@ json.dump(out,open(os.path.join(OUT,'duty_throughput_endurance.json'),'w',encodi
 cols=list(rows[0].keys())
 with open(os.path.join(OUT,'duty_throughput_endurance.csv'),'w',newline='',encoding='utf-8') as f:
     w=csv.DictWriter(f,fieldnames=cols); w.writeheader(); w.writerows(rows)
-md=['# Co-optimización duty ↔ throughput ↔ endurance por perfil (conceptual, weight-stationary)','',
-    '> Integra límites de duty térmico (S1), objetivos (S2) y endurance con fracción de celdas reescritas por evento (mapeo weight-stationary). Modelo simplificado.','',
-    '## Puntos recomendados por candidato/perfil','',
-    '| Candidato | Perfil | Patrón recomendado | Duty alcanzable | Fracción reescrita | Factor perf. | Endurance 5y OK | Score | Recomendación |','|---|---|---|---:|---:|---:|:---:|---:|---|']
+md=['# Duty ↔ throughput ↔ endurance co-optimization per profile (conceptual, weight-stationary)','',
+    '> Integrates thermal duty limits (S1), targets (S2), and endurance with the fraction of cells rewritten per event (weight-stationary mapping). Simplified model.','',
+    '## Recommended points per candidate/profile','',
+    '| Candidate | Profile | Recommended pattern | Achievable duty | Rewritten fraction | Perf. factor | Endurance 5y OK | Score | Recommendation |','|---|---|---|---:|---:|---:|:---:|---:|---|']
 for b in best:
-    md.append(f"| {b['candidate']} | {b['profile']} | {b['best_pattern']} | {b['achievable_duty']} | {b['rewrite_fraction']} | {b['perf_factor']} | {'sí' if b['endurance_ok_5y'] else 'no'} | {b['coopt_score']} | {b['recommendation']} |")
-md+=['','## Resumen por patrón (ejemplos)','',
-     '| Candidato | Perfil | Patrón | Duty | Rewrites 5y | Margen vida | Endurance OK |','|---|---|---|---:|---:|---:|:---:|']
+    md.append(f"| {b['candidate']} | {b['profile']} | {b['best_pattern']} | {b['achievable_duty']} | {b['rewrite_fraction']} | {b['perf_factor']} | {'yes' if b['endurance_ok_5y'] else 'no'} | {b['coopt_score']} | {b['recommendation']} |")
+md+=['','## Summary by pattern (examples)','',
+     '| Candidate | Profile | Pattern | Duty | 5y rewrites | Life margin | Endurance OK |','|---|---|---|---:|---:|---:|:---:|']
 for r in rows:
     if r['profile']=='ws' and r['pattern'] in ('weight_stationary_inference','periodic_update','continuous_learning'):
         lm=r['endurance_life_margin_x']
-        md.append(f"| {r['candidate']} | {r['profile']} | {r['pattern']} | {r['achievable_duty']} | {r['writes_5y_est']} | {lm} | {'sí' if r['endurance_ok_5y'] else 'no'} |")
-md+=['','## Lectura','- Con mapeo **weight-stationary** (baja fracción de reescritura), inferencia y actualizaciones periódicas son compatibles con endurance PCM en este modelo; cargas de aprendizaje continuo/adaptativas agresivas requieren wear-leveling, particionado térmico y/o reducción de rewrites.','- G2 favorece reconfiguración frecuente (alta endurance EO) pero necesita refresco/buffer por retención; candidatos PCM exigen minimizar escrituras en hot-cells (OMCC).','- Validar con estadísticas reales de ciclado/retención y patrones de actualización de pesos por aplicación.']
+        md.append(f"| {r['candidate']} | {r['profile']} | {r['pattern']} | {r['achievable_duty']} | {r['writes_5y_est']} | {lm} | {'yes' if r['endurance_ok_5y'] else 'no'} |")
+md+=['','## Reading','- With **weight-stationary** mapping (low rewrite fraction), inference and periodic updates are compatible with PCM endurance in this model; aggressive continuous-learning/adaptive loads require wear-leveling, thermal partitioning, and/or fewer rewrites.','- G2 favors frequent reconfiguration (high EO endurance) but needs refresh/buffering for retention; PCM candidates must minimize writes in hot cells (OMCC).','- Validate with real cycling/retention statistics and per-application weight update patterns.']
 open(os.path.join(OUT,'duty_throughput_endurance.md'),'w',encoding='utf-8').write('\n'.join(md)+'\n')
 try:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
@@ -91,7 +91,7 @@ try:
         vals=[next(r['coopt_score'] for r in rows if r['candidate']==c and r['profile']=='ws' and r['pattern']==p) for p in pats]
         ax.bar([xi+(i-2)*w for xi in x], vals, w, label=c)
     ax.set_xticks(list(x)); ax.set_xticklabels(pats, rotation=15); ax.set_ylim(0,1.1)
-    ax.set_ylabel('Score co-optimización'); ax.set_title('Duty-throughput-endurance weight-stationary (perfil ws, conceptual)'); ax.legend(ncol=5,fontsize=8)
+    ax.set_ylabel('Co-optimization score'); ax.set_title('Duty-throughput-endurance weight-stationary (ws profile, conceptual)'); ax.legend(ncol=5,fontsize=8)
     fig.tight_layout(); fig.savefig(os.path.join(FIG,'duty_throughput_endurance.png'),dpi=150); plt.close(fig)
 except Exception as e: print('figure_warning',e)
 print(json.dumps({'rows':len(rows),'best':len(best),'out':'outputs/duty_throughput_endurance.*'}))

@@ -1,60 +1,60 @@
-# Envolvente operativa integrada y sugerencias de arquitectura (S1–S4, conceptual)
+# Integrated operating envelope and architecture suggestions (S1–S4, conceptual)
 
-> Combina S1 (enlace/térmico, duty/layout), S2 (perfiles), S3 (colas/partición OpenVINO) y S4 (yield/coste). Planificación, no mediciones ni signoff.
+> Combines S1 (link/thermal, duty/layout), S2 (profiles), S3 (OpenVINO queues/partition) and S4 (yield/cost). Planning, not measurements or signoff.
 
-## Resumen por candidato y perfil
+## Summary by candidate and profile
 
-| Candidato | Perfil | Ajuste | Score | Layout | Duty máx nom | Duty máx peor | TOPS ef. módulo | Obj. TOPS | Módulos est. | Retención | Presupuesto write/reconfig | Ruta OpenVINO |
+| Candidate | Profile | Fit | Score | Layout | Max duty nom | Max duty worst | Module eff. TOPS | Target TOPS | Est. modules | Retention | Write/reconfig budget | OpenVINO route |
 |---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|---|
-| H3 | edge | alta | 0.796 | baseline | 0.18 | 0.12 | 3.01 | 8 | 3 | 0.86 | high | C/D (heterogéneo/compilado) |
-| H3 | ws | alta | 0.776 | baseline | 0.18 | 0.12 | 3.01 | 20 | 7 | 0.86 | high | C/D inicial → B/A con madurez |
-| H3 | dc | media | 0.746 | baseline | 0.18 | 0.12 | 3.01 | 80 | 27 | 0.86 | high | B/A objetivo (con fallback C en subgrafos mixtos) |
-| G2 | edge | alta | 0.8 | baseline | 0.0 | 0.0 | 4.933 | 8 | 2 | 0.8968 | n/a | C/D (heterogéneo/compilado) |
-| G2 | ws | media | 0.68 | baseline | 0.0 | 0.0 | 4.933 | 20 | 5 | 0.8968 | n/a | C/D inicial → B/A con madurez |
-| G2 | dc | media | 0.65 | baseline | 0.0 | 0.0 | 4.933 | 80 | 17 | 0.8968 | n/a | B/A objetivo (con fallback C en subgrafos mixtos) |
-| G3 | edge | alta | 0.899 | compact | 0.18 | 0.12 | 4.45 | 8 | 2 | 0.89 | high | C/D (heterogéneo/compilado) |
-| G3 | ws | alta | 0.779 | compact | 0.18 | 0.12 | 4.45 | 20 | 5 | 0.89 | high | C/D inicial → B/A con madurez |
-| G3 | dc | alta | 0.799 | compact | 0.18 | 0.12 | 4.45 | 80 | 18 | 0.89 | high | B/A objetivo (con fallback C en subgrafos mixtos) |
-| H1 | edge | alta | 0.837 | compact | 0.18 | 0.12 | 7.02 | 8 | 2 | 0.78 | high | C/D (heterogéneo/compilado) |
-| H1 | ws | alta | 0.967 | compact | 0.18 | 0.12 | 7.02 | 20 | 3 | 0.78 | high | C/D inicial → B/A con madurez |
-| H1 | dc | alta | 0.987 | compact | 0.18 | 0.12 | 7.02 | 80 | 12 | 0.78 | high | B/A objetivo (con fallback C en subgrafos mixtos) |
-| H4 | edge | alta | 0.832 | spread_out | 0.25 | 0.18 | 7.399 | 8 | 2 | 0.7399 | high | C/D (heterogéneo/compilado) |
-| H4 | ws | alta | 0.932 | spread_out | 0.25 | 0.18 | 7.399 | 20 | 3 | 0.7399 | high | C/D inicial → B/A con madurez |
-| H4 | dc | alta | 0.982 | spread_out | 0.25 | 0.18 | 7.399 | 80 | 11 | 0.7399 | high | B/A objetivo (con fallback C en subgrafos mixtos) |
+| H3 | edge | high | 0.796 | baseline | 0.18 | 0.12 | 3.01 | 8 | 3 | 0.86 | high | C/D (heterogeneous/compiled) |
+| H3 | ws | high | 0.776 | baseline | 0.18 | 0.12 | 3.01 | 20 | 7 | 0.86 | high | C/D initial → B/A with maturity |
+| H3 | dc | medium | 0.746 | baseline | 0.18 | 0.12 | 3.01 | 80 | 27 | 0.86 | high | B/A target (with C fallback in mixed subgraphs) |
+| G2 | edge | high | 0.8 | baseline | 0.0 | 0.0 | 4.933 | 8 | 2 | 0.8968 | n/a | C/D (heterogeneous/compiled) |
+| G2 | ws | medium | 0.68 | baseline | 0.0 | 0.0 | 4.933 | 20 | 5 | 0.8968 | n/a | C/D initial → B/A with maturity |
+| G2 | dc | medium | 0.65 | baseline | 0.0 | 0.0 | 4.933 | 80 | 17 | 0.8968 | n/a | B/A target (with C fallback in mixed subgraphs) |
+| G3 | edge | high | 0.899 | compact | 0.18 | 0.12 | 4.45 | 8 | 2 | 0.89 | high | C/D (heterogeneous/compiled) |
+| G3 | ws | high | 0.779 | compact | 0.18 | 0.12 | 4.45 | 20 | 5 | 0.89 | high | C/D initial → B/A with maturity |
+| G3 | dc | high | 0.799 | compact | 0.18 | 0.12 | 4.45 | 80 | 18 | 0.89 | high | B/A target (with C fallback in mixed subgraphs) |
+| H1 | edge | high | 0.837 | compact | 0.18 | 0.12 | 7.02 | 8 | 2 | 0.78 | high | C/D (heterogeneous/compiled) |
+| H1 | ws | high | 0.967 | compact | 0.18 | 0.12 | 7.02 | 20 | 3 | 0.78 | high | C/D initial → B/A with maturity |
+| H1 | dc | high | 0.987 | compact | 0.18 | 0.12 | 7.02 | 80 | 12 | 0.78 | high | B/A target (with C fallback in mixed subgraphs) |
+| H4 | edge | high | 0.832 | spread_out | 0.25 | 0.18 | 7.399 | 8 | 2 | 0.7399 | high | C/D (heterogeneous/compiled) |
+| H4 | ws | high | 0.932 | spread_out | 0.25 | 0.18 | 7.399 | 20 | 3 | 0.7399 | high | C/D initial → B/A with maturity |
+| H4 | dc | high | 0.982 | spread_out | 0.25 | 0.18 | 7.399 | 80 | 11 | 0.7399 | high | B/A target (with C fallback in mixed subgraphs) |
 
-## Cobertura OpenVINO por grafo (rutas clave, S3)
+## OpenVINO coverage per graph (key routes, S3)
 
-| Grafo | A (nativo, objetivo) | C (heterogéneo, corto plazo) | D (compilado, corto plazo) |
+| Graph | A (native, target) | C (heterogeneous, near term) | D (compiled, near term) |
 |---|---:|---:|---:|
 | CNN_inference | 0.8384 | 0.6178 | 0.6619 |
 | Transformer_encoder_block | 0.7363 | 0.5425 | 0.5813 |
 | MLP_classifier | 0.8645 | 0.637 | 0.6825 |
 
-## Sugerencias de arquitectura basadas en cálculos
+## Architecture suggestions based on calculations
 
-### **Base recomendada (menor riesgo, abierta): H3 2.5D (A1+G1+B3)**
-Edge/workstation: 1 módulo clase H3 (3.01 TOPS ef., 138 MB ef.) cubre objetivos S2 con margen; usar layout baseline/spread-out y OMCC con duty de escritura ≤0.12 (peor caso seguro)–0.18 (nominal) para respetar VO₂. Persistencia NV en PCM + pasivos G1 favorecen acceso abierto y estabilidad; ruta OpenVINO C/D inicial.
+### **Recommended base (lowest risk, open): H3 2.5D (A1+G1+B3)**
+Edge/workstation: 1 H3-class module (3.01 eff. TOPS, 138 MB eff.) covers S2 targets with margin; use baseline/spread-out layout and OMCC with write duty ≤0.12 (safe worst case)–0.18 (nominal) to respect VO₂. NV persistence in PCM + G1 passives favor open access and stability; initial OpenVINO C/D route.
 
-### **Rendimiento/BW con equilibrio NV: G3 2.5D (PCM+EO)**
-Cuando se requiera mayor BW/TOPS (workstation/datacenter) con NV: G3 ofrece 4.45 TOPS ef. y mejor densidad (0.125 TOPS/cm² ef.) con overhead bajo; requiere co-gestión térmica PCM/EO y layout spread-out para headroom de duty. Evolucionar a rutas B/A.
+### **Performance/BW with NV balance: G3 2.5D (PCM+EO)**
+When higher BW/TOPS (workstation/datacenter) with NV is required: G3 offers 4.45 eff. TOPS and better density (0.125 eff. TOPS/cm²) with low overhead; requires PCM/EO thermal co-management and spread-out layout for duty headroom. Evolve to B/A routes.
 
-### **Reconfiguración rápida (sin NV fuerte): G2 EO**
-Para cargas dinámicas donde prima velocidad de reconfiguración sobre persistencia, usar G2 con buffers/refresco M2–M3 y partición heterogénea (fallback para estado persistente si aplica).
+### **Fast reconfiguration (no strong NV): G2 EO**
+For dynamic workloads where reconfiguration speed matters more than persistence, use G2 with M2–M3 buffers/refresh and heterogeneous partitioning (fallback for persistent state if applicable).
 
-### **Capacidad/escalado (alto riesgo controlado): H1/H4 3D**
-Para datacenter/capacidad: H1/H4 alcanzan mayor TOPS/Mem efectivos por módulo tras optimización pero exigen particionado jerárquico, layout spread-out, manifold/vías térmicas, redundancia 22–26% y re-mapeo OMCC. Introducir gradualmente sobre base 2.5D validada (E2→E4).
+### **Capacity/scaling (high risk, controlled): H1/H4 3D**
+For datacenter/capacity: H1/H4 reach higher effective TOPS/Mem per module after optimization but require hierarchical partitioning, spread-out layout, manifold/thermal vias, 22–26% redundancy, and OMCC remapping. Introduce gradually on a validated 2.5D base (E2→E4).
 
-### **Plataforma común y software**
-Mantener interfaz PCIe/DMA/MSI-X + ICD OpenCL común; particionar grafos (CNN/MLP favorables en C/D, transformer con más fallback hasta madurar A/B). Usar colas profundas, batching y coalescing para sostener throughput (S3).
+### **Common platform and software**
+Keep a common PCIe/DMA/MSI-X + OpenCL ICD interface; partition graphs (CNN/MLP favorable in C/D, transformer with more fallback until A/B matures). Use deep queues, batching, and coalescing to sustain throughput (S3).
 
-### **Térmica/fiabilidad (condición habilitante)**
-Secuenciado OMCC y límites de duty por layout son obligatorios en candidatos PCM; co-optimizar redundancia con retención efectiva (S4) y calibración en lazo cerrado.
+### **Thermal/reliability (enabling condition)**
+OMCC sequencing and per-layout duty limits are mandatory in PCM candidates; co-optimize redundancy with effective retention (S4) and closed-loop calibration.
 
-## Simulaciones adicionales factibles (sin mediciones nuevas)
+## Additional feasible simulations (no new measurements)
 
-- **FEM térmico 3D transitorio** (herramienta externa) calibrado con layout real: cerrar márgenes VO₂/rings y densidad de escritura.
-- **Modelo de ruido/E/O-O/E y cuantización** acoplado a márgenes S1: estimar exactitud efectiva vs bit-depth y potencia óptica.
-- **Simulador funcional de runtime OpenCL/ICD + partición de grafos reales** (trazas): validar fallback, latencia de colas y BW efectivo (extiende S3).
-- **Barrido de fiabilidad temporal/endurance** con tasas de refresco M2 y write-rate limitados por duty térmico (extiende P2/S4).
-- **Optimización multiobjetivo (Pareto costo/TOPS/W/retención)** usando `objective_combo_analysis` + S4 coste para selección de configuración por perfil.
+- **Transient 3D thermal FEM** (external tool) calibrated with real layout: close VO₂/ring margins and write density.
+- **Noise/E-O-O/E and quantization model** coupled to S1 margins: estimate effective accuracy vs bit-depth and optical power.
+- **OpenCL/ICD runtime functional simulator + real graph partitioning** (traces): validate fallback, queue latency, and effective BW (extends S3).
+- **Temporal reliability/endurance sweep** with M2 refresh rates and write-rate limited by thermal duty (extends P2/S4).
+- **Multi-objective optimization (Pareto cost/TOPS/W/retention)** using `objective_combo_analysis` + S4 cost for per-profile configuration selection.
 

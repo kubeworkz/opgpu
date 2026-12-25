@@ -1,7 +1,7 @@
 // ============================================================================
-// Proyecto: Open Photonic GPU (OPGPU-TX-v1)
-// Archivo: plugins/opgpu_openvino_plugin.cpp
-// Licencia: CC0 1.0 Universal (Dominio Público)
+// Project: Open Photonic GPU (OPGPU-TX-v1)
+// File: plugins/opgpu_openvino_plugin.cpp
+// License: CC0 1.0 Universal (Public Domain)
 // ============================================================================
 
 #include <openvino/runtime/iplugin.hpp>

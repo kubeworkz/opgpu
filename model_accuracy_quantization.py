@@ -62,13 +62,13 @@ json.dump(out,open(os.path.join(OUT,'accuracy_quantization.json'),'w',encoding='
 cols=list(rows[0].keys())
 with open(os.path.join(OUT,'accuracy_quantization.csv'),'w',newline='',encoding='utf-8') as f:
     w=csv.DictWriter(f,fieldnames=cols); w.writeheader(); w.writerows(rows)
-md=['# Precisión analógica y cuantización (proxy, conceptual)','',
-    '> Combina márgenes S1 (enlace/IL) y estadísticas S4 (SNR, error de fase, IL) con ruido de cuantización para estimar exactitud relativa y bits efectivos. No son resultados de inferencia real.','',
-    '## Puntos recomendados (calibración en lazo cerrado, CNN)','',
-    '| Candidato | Acc. proxy INT8 | Acc. proxy INT6 | Bits efectivos (INT8) |','|---|---:|---:|---:|']
+md=['# Analog precision and quantization (proxy, conceptual)','',
+    '> Combines S1 margins (link/IL) and S4 statistics (SNR, phase error, IL) with quantization noise to estimate relative accuracy and effective bits. These are not real inference results.','',
+    '## Recommended points (closed-loop calibration, CNN)','',
+    '| Candidate | INT8 proxy acc. | INT6 proxy acc. | Effective bits (INT8) |','|---|---:|---:|---:|']
 for r in recs:
     md.append(f"| {r['candidate']} | {r['acc_cnn_int8_closed_loop']} | {r['acc_cnn_int6_closed_loop']} | {r['eff_bits_int8']} |")
-md+=['','## Lectura','- INT8 con calibración en lazo cerrado ofrece el mejor compromiso para H3/G3; INT6 es viable con mayor sensibilidad en cargas mixtas/Transformer.','- H1/H4 requieren mejor control de fase/IL y calibración para sostener bits efectivos altos debido a mayor varianza (S4).','- Calibrar con mediciones E/O-O/E, ruido de fotodetección/ADC/DAC y exactitud de inferencia por modelo.']
+md+=['','## Reading','- INT8 with closed-loop calibration gives the best trade-off for H3/G3; INT6 is viable with higher sensitivity on mixed/Transformer workloads.','- H1/H4 require better phase/IL control and calibration to sustain high effective bits due to higher variance (S4).','- Calibrate with E/O-O/E measurements, photodetection/ADC/DAC noise, and per-model inference accuracy.']
 open(os.path.join(OUT,'accuracy_quantization.md'),'w',encoding='utf-8').write('\n'.join(md)+'\n')
 try:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
@@ -81,7 +81,7 @@ try:
                     r=next((x for x in rows if x['candidate']==k and x['bit_depth']==bits and x['calibration']==calib and x['workload']==wname),None)
                     if r: xs.append(k); ys.append(r['accuracy_proxy'])
                 if xs: ax.plot(xs,ys,marker=m,ls=ls,label=f'{bits}b {calib}')
-        ax.set_ylim(0.5,1.02); ax.set_ylabel('Accuracy proxy'); ax.set_title(f'Exactitud proxy vs cuantización/calibración ({wname})')
+        ax.set_ylim(0.5,1.02); ax.set_ylabel('Accuracy proxy'); ax.set_title(f'Proxy accuracy vs quantization/calibration ({wname})')
         ax.legend(fontsize=7,ncol=2); fig.tight_layout(); fig.savefig(os.path.join(FIG,f'accuracy_quant_{wname}.png'),dpi=150); plt.close(fig)
 except Exception as e: print('figure_warning',e)
 print(json.dumps({'rows':len(rows),'out':'outputs/accuracy_quantization.*'}))

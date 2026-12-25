@@ -184,26 +184,26 @@ def main():
         w=csv.DictWriter(f,fieldnames=cols); w.writeheader(); w.writerows(csv_rows)
 
     def rowtbl(rs, title):
-        md=[f"### {title}", "", "| Candidato | Dim | Variante | Proceso | Yield bruto | Yield efectivo | SNR medio (dB) | SNR p5 | Err fase p95 | IL p95 (dB) | >=70% | >=85% |",
+        md=[f"### {title}", "", "| Candidate | Dim | Variant | Process | Raw yield | Effective yield | Mean SNR (dB) | SNR p5 | Phase err p95 | IL p95 (dB) | >=70% | >=85% |",
             "|---|---|---|---|---:|---:|---:|---:|---:|---:|:---:|:---:|"]
         for r in rs:
-            md.append(f"| {r['key']} | {r['dimensionality']} | {r['variant']} | {r['process']} | {r['raw_yield']} | {r['effective_yield_after_redundancy']} | {r['snr_db']['mean']} | {r['snr_db']['p5']} | {r['phase_error']['p95']} | {r['insertion_loss_db']['p95']} | {'sí' if r['meets_yield_target_0_7'] else 'no'} | {'sí' if r['meets_yield_target_0_85'] else 'no'} |")
+            md.append(f"| {r['key']} | {r['dimensionality']} | {r['variant']} | {r['process']} | {r['raw_yield']} | {r['effective_yield_after_redundancy']} | {r['snr_db']['mean']} | {r['snr_db']['p5']} | {r['phase_error']['p95']} | {r['insertion_loss_db']['p95']} | {'yes' if r['meets_yield_target_0_7'] else 'no'} | {'yes' if r['meets_yield_target_0_85'] else 'no'} |")
         md.append("")
         return md
 
-    md=["# S4 — Variabilidad de proceso y yield (Monte Carlo calibrado + optimizaciones)", "",
-        f"> {N_SAMPLES} muestras por caso. Conceptual (no mediciones). Perfiles de proceso y optimizaciones para H3/G3/H1/H4.", ""]
-    md += rowtbl(baseline_focus, "Línea base (proceso actual, baseline vs optimizado)")
-    md += rowtbl(improved_opt, "Proceso mejorado + diseño optimizado")
-    md += ["## Mejor ruta optimizada por candidato", "",
-           "| Candidato | Proceso | Yield bruto | Yield efectivo | SNR p5 | Err fase p95 | IL p95 | Optimización |",
+    md=["# S4 — Process variability and yield (calibrated Monte Carlo + optimizations)", "",
+        f"> {N_SAMPLES} samples per case. Conceptual (not measurements). Process profiles and optimizations for H3/G3/H1/H4.", ""]
+    md += rowtbl(baseline_focus, "Baseline (current process, baseline vs optimized)")
+    md += rowtbl(improved_opt, "Improved process + optimized design")
+    md += ["## Best optimized path per candidate", "",
+           "| Candidate | Process | Raw yield | Effective yield | SNR p5 | Phase err p95 | IL p95 | Optimization |",
            "|---|---|---:|---:|---:|---:|---:|---|"]
     for r in best_path:
         md.append(f"| {r['key']} | {r['process']} | {r['raw_yield']} | {r['effective_yield_after_redundancy']} | {r['snr_db']['p5']} | {r['phase_error']['p95']} | {r['insertion_loss_db']['p95']} | {r['optimization']} |")
-    md += ["", "## Lectura y optimizaciones", 
-           "- **H3/G3 (2.5D):** ya cumplen objetivos con proceso base; optimización (particionado, calibración en lazo cerrado, spares) mejora margen y reduce sensibilidad térmica.",
-           "- **H1/H4 (3D):** baseline efectivo insuficiente para 85% (H4 crítico); particionado jerárquico/modular, re-mapeo de spares, calibración/alineación y control térmico elevan yield bruto y efectivo en perfiles mejorados.",
-           "- **Pendiente de calibración real:** reemplazar σ(n,d,acoplo,IL,térmica) con metrología; validar RAS/re-mapeo en OMCC y costo de redundancia en área/energía."]
+    md += ["", "## Reading and optimizations", 
+           "- **H3/G3 (2.5D):** already meet targets with the baseline process; optimization (partitioning, closed-loop calibration, spares) improves margin and reduces thermal sensitivity.",
+           "- **H1/H4 (3D):** effective baseline insufficient for 85% (H4 critical); hierarchical/modular partitioning, spare remapping, calibration/alignment, and thermal control raise raw and effective yield under improved profiles.",
+           "- **Pending real calibration:** replace σ(n, d, coupling, IL, thermal) with metrology; validate RAS/remapping in OMCC and redundancy cost in area/energy."]
     with open(os.path.join(OUT,"s4_variability_yield.md"),"w",encoding="utf-8") as f: f.write("\n".join(md)+"\n")
 
     try:
@@ -214,21 +214,21 @@ def main():
         def get(pk,var,field):
             return [next(r[field] for r in all_results if r['key']==k and r['process']==PROFILES[pk]['label'] and r['variant']==var) for k in keys]
         fig,ax=plt.subplots(figsize=(9,4.2))
-        ax.bar([i-1.5*width for i in x], get('baseline','baseline','raw_yield'), width, label='Base bruto')
-        ax.bar([i-0.5*width for i in x], get('baseline','optimized','raw_yield'), width, label='Base+opt bruto')
-        ax.bar([i+0.5*width for i in x], get('improved_process','optimized','raw_yield'), width, label='Proceso mej.+opt bruto')
-        ax.bar([i+1.5*width for i in x], get('improved_process','optimized','effective_yield_after_redundancy'), width, label='Proc.mej.+opt efectivo')
+        ax.bar([i-1.5*width for i in x], get('baseline','baseline','raw_yield'), width, label='Baseline raw')
+        ax.bar([i-0.5*width for i in x], get('baseline','optimized','raw_yield'), width, label='Baseline+opt raw')
+        ax.bar([i+0.5*width for i in x], get('improved_process','optimized','raw_yield'), width, label='Improved process+opt raw')
+        ax.bar([i+1.5*width for i in x], get('improved_process','optimized','effective_yield_after_redundancy'), width, label='Improved proc.+opt effective')
         ax.axhline(0.7,color='orange',ls='--',lw=1); ax.axhline(0.85,color='green',ls='--',lw=1)
         ax.set_xticks(list(x)); ax.set_xticklabels(keys); ax.set_ylim(0,1.08); ax.set_ylabel('Yield')
-        ax.set_title('S4: Yield por variabilidad/proceso y optimización (calibrado conceptual)')
+        ax.set_title('S4: Yield by variability/process and optimization (conceptual calibrated)')
         ax.legend(fontsize=7,ncol=2); fig.tight_layout()
         fig.savefig(os.path.join(FIG,'s4_variability_yield.png'),dpi=150)
         # extra: best path
         fig2,ax2=plt.subplots(figsize=(6,3.8))
-        ax2.bar(keys,[r['raw_yield'] for r in best_path], color='#4c78a8', label='bruto (mejor ruta opt)')
-        ax2.bar(keys,[r['effective_yield_after_redundancy'] for r in best_path], color='#72b7b2', alpha=0.8, label='efectivo')
+        ax2.bar(keys,[r['raw_yield'] for r in best_path], color='#4c78a8', label='raw (best opt path)')
+        ax2.bar(keys,[r['effective_yield_after_redundancy'] for r in best_path], color='#72b7b2', alpha=0.8, label='effective')
         ax2.axhline(0.85,color='green',ls='--',lw=1); ax2.set_ylim(0,1.08); ax2.set_ylabel('Yield')
-        ax2.set_title('S4: Mejor ruta optimizada por candidato'); ax2.legend(fontsize=8)
+        ax2.set_title('S4: Best optimized path per candidate'); ax2.legend(fontsize=8)
         fig2.tight_layout(); fig2.savefig(os.path.join(FIG,'s4_variability_yield_optimized.png'),dpi=150)
         plt.close(fig); plt.close(fig2)
     except Exception as e:

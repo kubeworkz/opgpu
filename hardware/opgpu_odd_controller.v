@@ -1,7 +1,7 @@
 // ============================================================================
-// Proyecto: Open Photonic GPU (OPGPU-TX-v1)
-// Archivo: rtl/opgpu_odd_controller.v
-// Licencia: CC0 1.0 Universal (Dominio Público / Prior Art)
+// Project: Open Photonic GPU (OPGPU-TX-v1)
+// File: rtl/opgpu_odd_controller.v
+// License: CC0 1.0 Universal (Public Domain / Prior Art)
 // ============================================================================
 
 module opgpu_odd_controller (

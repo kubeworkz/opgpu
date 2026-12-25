@@ -7,7 +7,7 @@
         "decoder_assumption": "linear",
         "word_accuracy": 1.0,
         "symbol_error_rate": 0.0,
-        "mse_state_estimate": 2.766792089380247e-32,
+        "mse_state_estimate": 2.699962862724492e-32,
         "trials": 400
       },
       {

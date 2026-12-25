@@ -278,19 +278,19 @@ def main():
 
     # Markdown report
     lines = [
-        "# Dimensiones teóricas mínimas por propuesta (con handicap por fallos)",
+        "# Minimum theoretical dimensions per proposal (with failure handicap)",
         "",
-        "> Estimaciones conceptuales de primer orden (no listas para fabricación). Consideran confinamiento óptico, interacción luz-compuesto y márgenes por fallos/tolerancias.",
+        "> First-order conceptual estimates (not fabrication-ready). They consider optical confinement, light-compound interaction, and failure/tolerance margins.",
         "",
-        "## Supuestos clave",
-        f"- Señal: λ={LAMBDA_SIGNAL_NM} nm (NIR). Controles: 365/450/520/650/800 nm.",
-        "- Índices: Sb2S3 2.70/3.30, VO2 2.50/2.00, azo 1.56/1.54, espiropirano 1.54/1.60, SiN 2.00, SiO2 1.45, TiO2 2.45, TFLN 2.20.",
-        f"- Térmica (P1): escritura Sb2S3 ~300°C vs umbral VO2 68°C → pitch lateral seguro ~{PITCH_THERMAL_SAFE_UM} µm, separación axial ~{ZSEP_AXIAL_UM} µm.",
-        f"- Handicap por fallos (multiplicativo): {HANDICAP}.",
+        "## Key assumptions",
+        f"- Signal: λ={LAMBDA_SIGNAL_NM} nm (NIR). Controls: 365/450/520/650/800 nm.",
+        "- Indices: Sb2S3 2.70/3.30, VO2 2.50/2.00, azo 1.56/1.54, spiropyran 1.54/1.60, SiN 2.00, SiO2 1.45, TiO2 2.45, TFLN 2.20.",
+        f"- Thermal (P1): Sb2S3 write ~300°C vs VO2 threshold 68°C → safe lateral pitch ~{PITCH_THERMAL_SAFE_UM} µm, axial separation ~{ZSEP_AXIAL_UM} µm.",
+        f"- Failure handicap (multiplicative): {HANDICAP}.",
         "",
-        "## Tabla comparativa",
+        "## Comparison table",
         "",
-        "| Propuesta | Composición | Feature mín (nm) | Pitch lat mín (µm) | Long. activa mín (µm) | Capa mín (nm) | Pitch vert mín (µm) | Área celda (µm²) | Vol celda (µm³) | Handicap | Área efect. (µm²) | Vol efect. (µm³) | Limitantes |",
+        "| Proposal | Composition | Min feature (nm) | Min lateral pitch (µm) | Min active length (µm) | Min layer (nm) | Min vertical pitch (µm) | Cell area (µm²) | Cell volume (µm³) | Handicap | Effective area (µm²) | Effective volume (µm³) | Limiting factors |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
     for p in props:
@@ -299,19 +299,19 @@ def main():
             f"{p.min_layer_thickness_nm} | {p.min_vertical_pitch_um} | {p.min_cell_area_um2} | {p.min_cell_volume_um3} | "
             f"{p.failure_handicap_factor} | {p.effective_min_cell_area_um2} | {p.effective_min_cell_volume_um3} | {p.limiting_factors} |"
         )
-    lines += ["", "## Comportamiento luz-compuesto (resumen por propuesta)", ""]
+    lines += ["", "## Light-compound behavior (summary per proposal)", ""]
     for p in props:
         lines.append(f"### {p.key} — {p.name}")
-        lines.append(f"- **Interacción:** {p.material_light_behavior}")
-        lines.append(f"- **Supuestos:** {p.assumptions}")
-        lines.append(f"- **Handicap efectivo:** ×{p.failure_handicap_factor} → área {p.effective_min_cell_area_um2} µm², volumen {p.effective_min_cell_volume_um3} µm³ por celda/elemento mínimo.")
+        lines.append(f"- **Interaction:** {p.material_light_behavior}")
+        lines.append(f"- **Assumptions:** {p.assumptions}")
+        lines.append(f"- **Effective handicap:** ×{p.failure_handicap_factor} → area {p.effective_min_cell_area_um2} µm², volume {p.effective_min_cell_volume_um3} µm³ per minimum cell/element.")
         lines.append("")
     lines += [
-        "## Notas",
-        "- *Mínimo teórico* ≠ mínimo fabricable: litografía, rugosidad, pérdidas, uniformidad y rendimiento fijan límites mayores según proceso.",
-        "- Donde domina la térmica (PCM 300°C cerca de VO₂ 68°C), el pitch no baja de ~6–10 µm sin aislamiento avanzado (consistente con P1).",
-        "- En membranas G1/G2/G3, el espesor por capa puede ser sub-µm (λ/4n), pero el volumen efectivo crece por apilado, alineación y redundancia.",
-        "- Las propuestas 3D (H1/H4) reducen huella por función al apilar, pero el handicap aumenta por yield/alineación compuesta.",
+        "## Notes",
+        "- *Theoretical minimum* ≠ manufacturable minimum: lithography, roughness, losses, uniformity, and yield set larger limits depending on the process.",
+        "- Where thermal effects dominate (PCM 300°C near VO₂ 68°C), the pitch does not go below ~6–10 µm without advanced isolation (consistent with P1).",
+        "- In G1/G2/G3 membranes, the thickness per layer can be sub-µm (λ/4n), but the effective volume grows due to stacking, alignment, and redundancy.",
+        "- 3D proposals (H1/H4) reduce footprint per function by stacking, but the handicap increases due to compounded yield/alignment.",
     ]
     with open(os.path.join(OUT_DIR, "min_dimensions.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")

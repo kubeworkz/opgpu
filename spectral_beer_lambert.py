@@ -198,9 +198,9 @@ def selectivity_analysis(out_dir: Path, data_dir: Path | None = None, concentrat
     # mark key wavelengths
     for m in COMPOUNDS:
         plt.axvline(m.write_nm, color='k', alpha=0.08)
-    plt.xlabel('Longitud de onda (nm)')
-    plt.ylabel('Contribución α (1/µm, ilustrativa)')
-    plt.title('Espectros de absorción ilustrativos por especie/conformero (mezcla 50/50)')
+    plt.xlabel('Wavelength (nm)')
+    plt.ylabel('α contribution (1/µm, illustrative)')
+    plt.title('Illustrative absorption spectra per species/conformer (50/50 mixture)')
     plt.legend(ncol=4, fontsize=8)
     plt.tight_layout()
     plt.savefig(out_dir.parent / 'figures' / 'beer_lambert_spectra_conformers.png', dpi=160)
@@ -213,8 +213,8 @@ def selectivity_analysis(out_dir: Path, data_dir: Path | None = None, concentrat
     vals = [r['selectivity_intended_over_absorbed'] if r['selectivity_intended_over_absorbed'] is not None else 0 for r in sw]
     plt.bar(labels, vals, color='#4C72B0')
     plt.ylim(0,1.05)
-    plt.ylabel('Selectividad (absorción destinada / total)')
-    plt.title('Selectividad espectral en escritura (Beer-Lambert, mezcla ilustrativa)')
+    plt.ylabel('Selectivity (intended absorption / total)')
+    plt.title('Spectral selectivity on write (Beer-Lambert, illustrative mixture)')
     plt.tight_layout()
     plt.savefig(out_dir.parent / 'figures' / 'beer_lambert_write_selectivity.png', dpi=160)
     plt.close()

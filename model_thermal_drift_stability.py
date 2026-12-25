@@ -66,13 +66,13 @@ json.dump(out,open(os.path.join(OUT,'thermal_drift_stability.json'),'w',encoding
 cols=list(rows[0].keys())
 with open(os.path.join(OUT,'thermal_drift_stability.csv'),'w',newline='',encoding='utf-8') as f:
     w=csv.DictWriter(f,fieldnames=cols); w.writeheader(); w.writerows(rows)
-md=['# Deriva térmica temporal y estabilidad de resonancias (conceptual, informado por referencia)','',
-    f"> Sensibilidad de referencia: {DRIFT_PM_K} pm/K, tuning ~{TUNE_NM_MW} nm/mW (Si ring típico). Modelo transitorio simplificado; calibrar con respuesta medida y lazo de control.",'',
-    '## Resumen','',
-    '| Candidato | Control | Detuning medio (nm) | Detuning p95 (nm) | Potencia tuning media (mW) | Potencia tuning p95 (mW) | Fracción estable | Estable (>=95%) |','|---|---|---:|---:|---:|---:|---:|:---:|']
+md=['# Transient thermal drift and resonance stability (conceptual, reference-informed)','',
+    f"> Reference sensitivity: {DRIFT_PM_K} pm/K, tuning ~{TUNE_NM_MW} nm/mW (typical Si ring). Simplified transient model; calibrate with measured response and control loop.",'',
+    '## Summary','',
+    '| Candidate | Control | Mean detuning (nm) | p95 detuning (nm) | Mean tuning power (mW) | p95 tuning power (mW) | Stable fraction | Stable (>=95%) |','|---|---|---:|---:|---:|---:|---:|:---:|']
 for r in rows:
-    md.append(f"| {r['candidate']} | {r['control']} | {r['avg_detuning_nm']} | {r['p95_detuning_nm']} | {r['avg_tuning_power_mw']} | {r['p95_tuning_power_mw']} | {r['stability_fraction']} | {'sí' if r['stable'] else 'no'} |")
-md+=['','## Lectura','- Sin control en lazo cerrado, los candidatos con escritura PCM/anillos muestran mayor detuning transitorio; lazos cerrados (A/B) recuperan estabilidad a costa de potencia de control.','- G2 (sin escrituras PCM 300°C) reduce pulsos térmicos pero sigue requiriendo estabilización EO/anillos.','- H1/H4 concentran mayor carga térmica; necesitan aislamiento, secuenciado y control rápido para mantener resonancias dentro de tolerancia.']
+    md.append(f"| {r['candidate']} | {r['control']} | {r['avg_detuning_nm']} | {r['p95_detuning_nm']} | {r['avg_tuning_power_mw']} | {r['p95_tuning_power_mw']} | {r['stability_fraction']} | {'yes' if r['stable'] else 'no'} |")
+md+=['','## Reading','- Without closed-loop control, candidates with PCM writes/rings show higher transient detuning; closed loops (A/B) recover stability at the cost of control power.','- G2 (no 300°C PCM writes) reduces thermal pulses but still requires EO/ring stabilization.','- H1/H4 concentrate higher thermal load; they need isolation, sequencing, and fast control to keep resonances within tolerance.']
 open(os.path.join(OUT,'thermal_drift_stability.md'),'w',encoding='utf-8').write('\n'.join(md)+'\n')
 try:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
@@ -82,7 +82,7 @@ try:
         vals=[next(r['stability_fraction'] for r in rows if r['candidate']==c and r['control']==ct) for c in cands]
         ax.bar([xi+(i-1.5)*w for xi in x], vals, w, label=ct)
     ax.set_xticks(list(x)); ax.set_xticklabels(cands); ax.set_ylim(0,1.05); ax.axhline(0.95,color='k',ls='--',lw=1)
-    ax.set_ylabel('Fracción estable'); ax.set_title('Estabilidad de resonancia vs control térmico (conceptual)'); ax.legend(fontsize=7,ncol=2)
+    ax.set_ylabel('Stable fraction'); ax.set_title('Resonance stability vs thermal control (conceptual)'); ax.legend(fontsize=7,ncol=2)
     fig.tight_layout(); fig.savefig(os.path.join(FIG,'thermal_drift_stability.png'),dpi=150); plt.close(fig)
 except Exception as e: print('figure_warning',e)
 print(json.dumps({'rows':len(rows),'out':'outputs/thermal_drift_stability.*'}))

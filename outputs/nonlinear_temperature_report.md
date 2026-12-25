@@ -1,12 +1,12 @@
-# Análisis: validez del modelo lineal y dependencia de temperatura
+# Analysis: linear model validity and temperature dependence
 
-## 1. ¿Funciona el modelo lineal o se requiere no linealidad?
+## 1. Does the linear model work, or is nonlinearity required?
 
-**Conclusión:** el modelo lineal es una aproximación de primer orden útil, pero **no debe asumirse universalmente**. En materiales fotosensibles reales es plausible encontrar saturación/no linealidad en la relación control/estado → Δn efectivo, además de histéresis, fatiga o dependencia espectral.
+**Conclusion:** the linear model is a useful first-order approximation, but **it must not be assumed universally**. In real photosensitive materials it is plausible to find saturation/nonlinearity in the control/state → effective Δn relation, plus hysteresis, fatigue, or spectral dependence.
 
-Comparación (decodificador asumiendo linealidad vs respuesta efectiva no lineal ilustrativa):
+Comparison (decoder assuming linearity vs illustrative nonlinear effective response):
 
-| Respuesta efectiva | Supuesto del decodificador | Exactitud palabra | SER | MSE estado |
+| Effective response | Decoder assumption | Word accuracy | SER | State MSE |
 |---|---|---:|---:|---:|
 | linear | linear | 1.000 | 0.000 | 0.0000 |
 | saturating_k2 | linear | 0.058 | 0.512 | 0.0894 |
@@ -14,20 +14,20 @@ Comparación (decodificador asumiendo linealidad vs respuesta efectiva no lineal
 | saturating_k2 | calibrated_nonlinear_inverse | 1.000 | 0.000 | 0.0000 |
 | logistic_s6 | calibrated_nonlinear_inverse | 1.000 | 0.000 | 0.0000 |
 
-Implicación: si la respuesta real es no lineal y el decodificador usa el modelo lineal sin calibración, aparecen errores de cuantización/decodificación. Con **calibración e inversa no lineal** (mapeo caracterizado) se puede recuperar desempeño en la medida en que la respuesta sea monotónica y estable.
+Implication: if the real response is nonlinear and the decoder uses the linear model without calibration, quantization/decoding errors appear. With **calibration and nonlinear inverse** (characterized mapping), performance can be recovered as long as the response is monotonic and stable.
 
-**Recomendación:** medir/ajustar `Δn_eff(c, λ, T, historial)`; usar LUT o modelo inverso calibrado por canal/material; verificar linealidad por rangos de operación.
+**Recommendation:** measure/fit `Δn_eff(c, λ, T, history)`; use a LUT or calibrated inverse model per channel/material; verify linearity over operating ranges.
 
-## 2. ¿Hay que considerar la temperatura?
+## 2. Must temperature be considered?
 
-**Conclusión: sí.** La temperatura afecta al menos (i) la **fase leída** vía efecto termo-óptico (deriva) y (ii) la **retención/estado** vía cinética térmica (back-reaction).
+**Conclusion: yes.** Temperature affects at least (i) the **read phase** via the thermo-optic effect (drift) and (ii) **retention/state** via thermal kinetics (back-reaction).
 
-- Deriva termo-óptica (modelo, dn/dT=1e-05/K, L=100 µm, Γ=0.35): para mantener deriva ≤ 10% del medio paso, el peor caso entre canales requiere estabilidad aproximada mejor que **50.00 K** (ver `temperature_stability_budget.csv`).
-- Retención (Arrhenius ilustrativo, Ea asumida): la vida media disminuye rápidamente al aumentar T; los valores reales dependen del material/matriz y deben medirse (ver `temperature_retention_arrhenius.csv`, `figures/thermal_retention_arrhenius.png`).
+- Thermo-optic drift (model, dn/dT=1e-05/K, L=100 µm, Γ=0.35): to keep drift ≤ 10% of the half-step, the worst case across channels requires temperature stability better than about **50.00 K** (see `temperature_stability_budget.csv`).
+- Retention (illustrative Arrhenius, assumed Ea): half-life decreases rapidly as T increases; real values depend on the material/matrix and must be measured (see `temperature_retention_arrhenius.csv`, `figures/thermal_retention_arrhenius.png`).
 
-**Recomendación:** control/estabilización térmica o compensación en lectura; calibración dependiente de temperatura; caracterización de dn/dT y cinética (Ea, tasas) por compuesto.
+**Recommendation:** thermal control/stabilization or readout compensation; temperature-dependent calibration; characterization of dn/dT and kinetics (Ea, rates) per compound.
 
-## Artefactos
+## Artifacts
 - `outputs/nonlinear_model_comparison.csv`
 - `outputs/temperature_thermo_optic.csv`, `outputs/temperature_retention_arrhenius.csv`, `outputs/temperature_stability_budget.csv`
 - `outputs/nonlinear_temperature_summary.json`

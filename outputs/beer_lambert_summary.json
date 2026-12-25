@@ -5,12 +5,7 @@
   "spectral_sources": [
     "illustrative"
   ],
-  "available_spectra_files": {
-    "photochemcad/azobenzene_trans_benzene_J01": "C:\\Users\\PC\\Documents\\Proyecto predeterminado\\open-photonic-gpu\\data\\spectra\\photochemcad\\azobenzene_trans_benzene_J01.csv",
-    "azobenzene_trans_benzene_J01": "C:\\Users\\PC\\Documents\\Proyecto predeterminado\\open-photonic-gpu\\data\\spectra\\photochemcad\\azobenzene_trans_benzene_J01.csv",
-    "photochemcad/merocyanine540_ethanol_K17": "C:\\Users\\PC\\Documents\\Proyecto predeterminado\\open-photonic-gpu\\data\\spectra\\photochemcad\\merocyanine540_ethanol_K17.csv",
-    "merocyanine540_ethanol_K17": "C:\\Users\\PC\\Documents\\Proyecto predeterminado\\open-photonic-gpu\\data\\spectra\\photochemcad\\merocyanine540_ethanol_K17.csv"
-  },
+  "available_spectra_files": {},
   "mean_write_selectivity_all_state_A": 0.7920065870536773,
   "max_read_absorbed_fraction": 0.07792843429311103,
   "note": "Explicit \u03b5(\u03bb) and conformer populations enable quantitative selectivity/crosstalk; replace with measured spectra and user-supplied concentrations for real compounds."

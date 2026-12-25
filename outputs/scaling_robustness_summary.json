@@ -6,7 +6,7 @@
     "p05_phase_step_rad": 2.1603884397915163,
     "p95_phase_step_rad": 3.435448018217519,
     "mean_cond_A": 1.2035915959864816,
-    "p95_cond_A": 1.266445359617431,
+    "p95_cond_A": 1.2664453596174308,
     "mean_word_accuracy": 1.0,
     "p05_word_accuracy": 1.0,
     "pass_rate_word_accuracy_ge_0_99": 1.0

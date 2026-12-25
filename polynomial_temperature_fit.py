@@ -196,10 +196,10 @@ def model_selection(out_dir: Path):
     # plots
     degs = [r['degree'] for r in results]
     plt.figure(figsize=(7,4))
-    plt.plot(degs, [r['rmse_val'] for r in results], marker='o', label='RMSE validación')
-    plt.plot(degs, [r['rmse_train'] for r in results], marker='s', label='RMSE entrenamiento')
-    plt.xlabel('Grado del polinomio'); plt.ylabel('RMSE (pesos efectivos)')
-    plt.title('Selección de grado polinómico (modelo no lineal con temperatura)')
+    plt.plot(degs, [r['rmse_val'] for r in results], marker='o', label='Validation RMSE')
+    plt.plot(degs, [r['rmse_train'] for r in results], marker='s', label='Training RMSE')
+    plt.xlabel('Polynomial degree'); plt.ylabel('RMSE (effective weights)')
+    plt.title('Polynomial degree selection (nonlinear model with temperature)')
     plt.grid(True, alpha=0.3); plt.legend(); plt.tight_layout()
     plt.savefig(out_dir.parent / 'figures' / 'polynomial_degree_selection.png', dpi=160)
     plt.close()
@@ -209,8 +209,8 @@ def model_selection(out_dir: Path):
     for p in range(deg + 1):
         ys = [per_temp[T][0, p] for T in temps]
         plt.plot(temps, ys, marker='o', label=f'a{p} (c^{p})')
-    plt.xlabel('Temperatura (°C)'); plt.ylabel('Coeficiente (material M1)')
-    plt.title(f'Coeficientes polinómicos vs temperatura (grado {deg})')
+    plt.xlabel('Temperature (°C)'); plt.ylabel('Coefficient (material M1)')
+    plt.title(f'Polynomial coefficients vs temperature (degree {deg})')
     plt.grid(True, alpha=0.3); plt.legend(); plt.tight_layout()
     plt.savefig(out_dir.parent / 'figures' / 'polynomial_coeffs_vs_temperature.png', dpi=160)
     plt.close()

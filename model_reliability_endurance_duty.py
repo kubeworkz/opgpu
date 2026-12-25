@@ -61,13 +61,13 @@ json.dump(out,open(os.path.join(OUT,'reliability_endurance_duty.json'),'w',encod
 cols=list(rows[0].keys())
 with open(os.path.join(OUT,'reliability_endurance_duty.csv'),'w',newline='',encoding='utf-8') as f:
     w=csv.DictWriter(f,fieldnames=cols); w.writeheader(); w.writerows(rows)
-md=['# Fiabilidad/endurance bajo restricción térmica de duty (conceptual)','',
-    '> Proyecta escrituras/reconfiguraciones sostenibles usando límites de duty S1 (peor caso) y parámetros de endurance/retención. No son mediciones.','',
-    '## Resumen','',
-    '| Candidato | Carga | Duty deseado | Límite térmico (peor) | Duty alcanzable | Throttling | Factor perf. | Endurance OK (5y, margen) | Refresh necesario |','|---|---|---:|---:|---:|:---:|---:|:---:|:---:|']
+md=['# Reliability/endurance under thermal duty constraint (conceptual)','',
+    '> Projects sustainable writes/reconfigurations using S1 duty limits (worst case) and endurance/retention parameters. These are not measurements.','',
+    '## Summary','',
+    '| Candidate | Workload | Desired duty | Thermal limit (worst) | Achievable duty | Throttling | Perf. factor | Endurance OK (5y, margin) | Refresh needed |','|---|---|---:|---:|---:|:---:|---:|:---:|:---:|']
 for r in rows:
-    md.append(f"| {r['candidate']} | {r['workload']} | {r['desired_write_duty']} | {r['thermal_duty_cap_worst']} | {r['achievable_write_duty']} | {'sí' if r['throttled'] else 'no'} | {r['perf_factor_under_duty']} | {'sí' if r['endurance_ok_5y_margin'] else 'no'} | {'sí' if r['refresh_needed'] else 'no'} |")
-md+=['','## Lectura','- Cargas estáticas/periódicas son compatibles con límites térmicos PCM (H3/G3/H1/H4) y preservan endurance; adaptación dinámica agresiva puede requerir throttling o particionado/alternancia térmica.','- G2 (EO) no está limitado por escritura térmica PCM pero requiere refresco/buffer por baja retención efectiva de estado rápido; adecuado a reconfiguración frecuente.','- Integrar con OMCC (scheduling térmico, wear-leveling, re-mapeo) y validar con caracterización de ciclos/retención.']
+    md.append(f"| {r['candidate']} | {r['workload']} | {r['desired_write_duty']} | {r['thermal_duty_cap_worst']} | {r['achievable_write_duty']} | {'yes' if r['throttled'] else 'no'} | {r['perf_factor_under_duty']} | {'yes' if r['endurance_ok_5y_margin'] else 'no'} | {'yes' if r['refresh_needed'] else 'no'} |")
+md+=['','## Reading','- Static/periodic loads are compatible with PCM thermal limits (H3/G3/H1/H4) and preserve endurance; aggressive dynamic adaptation may require throttling or thermal partitioning/alternation.','- G2 (EO) is not limited by PCM thermal writes but requires refresh/buffering due to low effective fast-state retention; suitable for frequent reconfiguration.','- Integrate with OMCC (thermal scheduling, wear-leveling, remapping) and validate with cycle/retention characterization.']
 open(os.path.join(OUT,'reliability_endurance_duty.md'),'w',encoding='utf-8').write('\n'.join(md)+'\n')
 try:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
@@ -77,7 +77,7 @@ try:
         vals=[next(r['perf_factor_under_duty'] for r in rows if r['candidate']==c and r['workload']==wl) for wl in workloads]
         ax.bar([xi+(i-2)*w for xi in x], vals, w, label=c)
     ax.set_xticks(list(x)); ax.set_xticklabels(workloads, rotation=10); ax.set_ylim(0,1.1)
-    ax.set_ylabel('Factor de desempeño (duty alcanzable/deseado)'); ax.set_title('Impacto de límite térmico de duty en reconfiguración (conceptual)')
+    ax.set_ylabel('Performance factor (achievable/desired duty)'); ax.set_title('Impact of thermal duty limit on reconfiguration (conceptual)')
     ax.legend(ncol=5,fontsize=8); fig.tight_layout(); fig.savefig(os.path.join(FIG,'reliability_endurance_duty.png'),dpi=150); plt.close(fig)
 except Exception as e: print('figure_warning',e)
 print(json.dumps({'rows':len(rows),'out':'outputs/reliability_endurance_duty.*'}))

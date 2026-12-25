@@ -23,7 +23,7 @@ TRACES=[
   ('Add/Mul (eltwise)',0.12,128,0,0.6),('FullyConnected',0.35,64,32,0.7),('MatMul/GEMM',0.25,32,16,0.8),('Quantize/Dequantize',0.08,16,16,0.9)
  ]},
  {'name':'BERT_base_block','graph':'Transformer_encoder_block','seq':[
-  ('MatMul/GEMM',1.3,512,256,0.9),('Attention (compuesto)',2.2,256,256,0.6),('Softmax/LayerNorm',1.1,128,128,0.3),
+  ('MatMul/GEMM',1.3,512,256,0.9),('Attention (compound)',2.2,256,256,0.6),('Softmax/LayerNorm',1.1,128,128,0.3),
   ('Add/Mul (eltwise)',0.25,128,0,0.7),('FullyConnected',0.9,256,128,0.9),('Activation (ReLU/GELU approx)',0.12,0,0,0.8),
   ('FullyConnected',0.85,128,128,0.9),('MatMul/GEMM',0.6,128,64,0.9),('Quantize/Dequantize',0.1,64,64,0.9)
  ]},
@@ -32,7 +32,7 @@ TRACES=[
   ('Add/Mul (eltwise)',0.08,64,0,0.7),('FullyConnected',0.4,64,32,0.9),('MatMul/GEMM',0.3,32,16,0.9),('Quantize/Dequantize',0.05,16,16,0.9)
  ]},
  {'name':'ViT_patch_head','graph':'Transformer_encoder_block','seq':[
-  ('Convolution',1.0,512,256,0.95),('MatMul/GEMM',1.4,256,256,0.9),('Attention (compuesto)',1.8,256,256,0.6),
+  ('Convolution',1.0,512,256,0.95),('MatMul/GEMM',1.4,256,256,0.9),('Attention (compound)',1.8,256,256,0.6),
   ('Softmax/LayerNorm',0.9,128,128,0.3),('FullyConnected',0.6,128,64,0.9),('Activation (ReLU/GELU approx)',0.1,0,0,0.8),('MatMul/GEMM',0.4,64,32,0.9)
  ]},
 ]
@@ -81,13 +81,13 @@ json.dump(out,open(os.path.join(OUT,'openvino_realistic_traces.json'),'w',encodi
 cols=list(rows[0].keys())
 with open(os.path.join(OUT,'openvino_realistic_traces.csv'),'w',newline='',encoding='utf-8') as f:
     w=csv.DictWriter(f,fieldnames=cols); w.writeheader(); w.writerows(rows)
-md=['# Trazas OpenVINO más realistas y políticas de memoria (conceptual)','',
-    '> Extiende S3 con secuencias tipo ResNet50/BERT/MLP/ViT, reutilización y políticas de colocación de memoria (host, pesos residentes, tiling, pipeline on-device).','',
-    '## Mejores resultados por traza','',
-    '| Traza | Horizonte | Mejor ruta | Mejor política memoria | Cobertura | Copias (ms) | E2E (ms) |','|---|---|---|---|---:|---:|---:|']
+md=['# More realistic OpenVINO traces and memory policies (conceptual)','',
+    '> Extends S3 with ResNet50/BERT/MLP/ViT-like sequences, reuse, and memory placement policies (host, resident weights, tiling, on-device pipeline).','',
+    '## Best results per trace','',
+    '| Trace | Horizon | Best route | Best memory policy | Coverage | Copies (ms) | E2E (ms) |','|---|---|---|---|---:|---:|---:|']
 for s in summary:
     md.append(f"| {s['trace']} | {s['class']} | {s['best_route']} | {s['best_memory_policy']} | {s['coverage']} | {s['copy_ms']} | {s['e2e_ms']} |")
-md+=['','## Lectura','- Políticas con pesos residentes/tiling/pipeline on-device reducen copias H2D/D2H y E2E, especialmente en CNN/MLP; Transformer sigue penalizado por fallback en atención/softmax/norm.','- La memoria NV (PCM, M1/M3) favorece `device_resident_weights` y reduce tráfico PCIe; requiere gestión de coherencia y actualización térmicamente limitada.','- Calibrar con grafos IR reales, tamaños de tensores, layout DMA y mapa de memoria M0–M3/host.']
+md+=['','## Reading','- Policies with resident weights/tiling/on-device pipeline reduce H2D/D2H copies and E2E, especially on CNN/MLP; Transformer is still penalized by fallback in attention/softmax/norm.','- NV memory (PCM, M1/M3) favors `device_resident_weights` and reduces PCIe traffic; it requires coherence management and thermally limited updates.','- Calibrate with real IR graphs, tensor sizes, DMA layout, and the M0–M3/host memory map.']
 open(os.path.join(OUT,'openvino_realistic_traces.md'),'w',encoding='utf-8').write('\n'.join(md)+'\n')
 try:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
@@ -98,7 +98,7 @@ try:
         vals=[next(r['e2e_ms'] for r in rows if r['trace']==t and r['route']=='C_hetero' and r['memory_policy']==p) for t in traces]
         ax.bar([xi+(i-1.5)*w for xi in x], vals, w, label=p)
     ax.set_xticks(list(x)); ax.set_xticklabels(traces, rotation=10); ax.set_ylabel('E2E (ms)')
-    ax.set_title('Trazas realistas: E2E por política de memoria (ruta C)'); ax.legend(fontsize=7,ncol=2)
+    ax.set_title('Realistic traces: E2E per memory policy (route C)'); ax.legend(fontsize=7,ncol=2)
     fig.tight_layout(); fig.savefig(os.path.join(FIG,'openvino_realistic_traces.png'),dpi=150); plt.close(fig)
 except Exception as e: print('figure_warning',e)
 print(json.dumps({'rows':len(rows),'out':'outputs/openvino_realistic_traces.*'}))

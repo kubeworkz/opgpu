@@ -1,7 +1,7 @@
 // ============================================================================
-// Proyecto: Open Photonic GPU (OPGPU-TX-v1)
-// Archivo: rtl/tb_opgpu_odd_controller.v
-// Licencia: CC0 1.0 Universal (Dominio Público)
+// Project: Open Photonic GPU (OPGPU-TX-v1)
+// File: rtl/tb_opgpu_odd_controller.v
+// License: CC0 1.0 Universal (Public Domain)
 // ============================================================================
 `timescale 1ns / 1ps
 
@@ -30,13 +30,13 @@ module tb_opgpu_odd_controller;
     always #5 clk = ~clk;
 
     initial begin
-        $display("=== INICIANDO TESTBENCH RTL (SUITE S2) ===");
+        $display("=== STARTING RTL TESTBENCH (SUITE S2) ===");
         #20 rst_n = 1;
         #10_050_000;
         if (sys_mode == 2'b10 && opt_loopback == 1'b1)
-            $display("[PASS] Prueba 1: Cross-Loopback activado (ODD: 0x%h)", odd_desc);
+            $display("[PASS] Test 1: Cross-Loopback enabled (ODD: 0x%h)", odd_desc);
         else
-            $display("[FAIL] Prueba 1: Fallo en deteccion.");
+            $display("[FAIL] Test 1: Detection failed.");
 
         reprobe = 1; #20; reprobe = 0;
         #100;
@@ -46,9 +46,9 @@ module tb_opgpu_odd_controller;
         #50;
 
         if (sys_mode == 2'b01 && opt_loopback == 1'b0 && odd_desc == 32'h07380811)
-            $display("[PASS] Prueba 2: Tanque 8 laminas reconocido. Laser DAC: 0x%h", laser_dac);
+            $display("[PASS] Test 2: 8-sheet tank recognized. Laser DAC: 0x%h", laser_dac);
         else
-            $display("[FAIL] Prueba 2: Error lectura ODD.");
+            $display("[FAIL] Test 2: ODD read error.");
         $finish;
     end
 endmodule

@@ -100,18 +100,18 @@ for ck in ['H3','G2','G3','H1','H4']:
         if pk=='dc' and ck in ('H1','H4','G3'): score += 0.05
         # yield/cost simplicity
         score += 0.1 * min(1.0, ret/0.9)
-        fit = 'alta' if score>=0.75 else ('media' if score>=0.55 else 'baja')
+        fit = 'high' if score>=0.75 else ('medium' if score>=0.55 else 'low')
         # OV route suggestion
-        if pk=='edge': ov='C/D (heterogéneo/compilado)'
-        elif pk=='ws': ov='C/D inicial → B/A con madurez'
-        else: ov='B/A objetivo (con fallback C en subgrafos mixtos)'
+        if pk=='edge': ov='C/D (heterogeneous/compiled)'
+        elif pk=='ws': ov='C/D initial → B/A with maturity'
+        else: ov='B/A target (with C fallback in mixed subgraphs)'
         # architecture suggestion
         if ck in ('H3','G3'):
-            arch='2.5D modular (tiles WDM/membrana), OMCC secuenciado, PCIe+OpenCL ICD; pesos NV en PCM, control térmico por duty/layout'
+            arch='Modular 2.5D (WDM/membrane tiles), OMCC sequencing, PCIe+OpenCL ICD; NV weights in PCM, thermal control by duty/layout'
         elif ck=='G2':
-            arch='2.5D EO de alta velocidad (menor NV), buffers M2/M3 y refresh; ideal reconfig dinámica con gestión térmica EO'
+            arch='High-speed 2.5D EO (less NV), M2/M3 buffers and refresh; ideal for dynamic reconfiguration with EO thermal management'
         else:
-            arch='3D particionado jerárquico, spread-out + manifold/vías térmicas, redundancia/re-mapeo OMCC, integración gradual desde 2.5D'
+            arch='Hierarchically partitioned 3D, spread-out + manifold/thermal vias, OMCC redundancy/remapping, gradual integration from 2.5D'
         rows.append({
             'candidate': ck, 'profile': pk, 'fit': fit, 'fit_score': round(score,3),
             'link_feasible': link_ok, 'link_margin_db': link_margin,
@@ -139,40 +139,40 @@ with open(os.path.join(OUT,'architecture_operating_envelope.csv'),'w',newline=''
     w=csv.DictWriter(f,fieldnames=cols); w.writeheader(); w.writerows(rows)
 
 # markdown report
-md=['# Envolvente operativa integrada y sugerencias de arquitectura (S1–S4, conceptual)','',
-    '> Combina S1 (enlace/térmico, duty/layout), S2 (perfiles), S3 (colas/partición OpenVINO) y S4 (yield/coste). Planificación, no mediciones ni signoff.','',
-    '## Resumen por candidato y perfil','',
-    '| Candidato | Perfil | Ajuste | Score | Layout | Duty máx nom | Duty máx peor | TOPS ef. módulo | Obj. TOPS | Módulos est. | Retención | Presupuesto write/reconfig | Ruta OpenVINO |',
+md=['# Integrated operating envelope and architecture suggestions (S1–S4, conceptual)','',
+    '> Combines S1 (link/thermal, duty/layout), S2 (profiles), S3 (OpenVINO queues/partition) and S4 (yield/cost). Planning, not measurements or signoff.','',
+    '## Summary by candidate and profile','',
+    '| Candidate | Profile | Fit | Score | Layout | Max duty nom | Max duty worst | Module eff. TOPS | Target TOPS | Est. modules | Retention | Write/reconfig budget | OpenVINO route |',
     '|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|---|']
 for r in rows:
     md.append(f"| {r['candidate']} | {r['profile']} | {r['fit']} | {r['fit_score']} | {r['recommended_layout']} | {r['max_duty_nominal']} | {r['max_duty_worst']} | {r['module_tops_effective']} | {r['profile_target_tops']} | {r['modules_est_for_target']} | {r['capacity_retention']} | {r['write_reconfig_budget']} | {r['suggested_openvino_route']} |")
 
-md+=['','## Cobertura OpenVINO por grafo (rutas clave, S3)','',
-     '| Grafo | A (nativo, objetivo) | C (heterogéneo, corto plazo) | D (compilado, corto plazo) |',
+md+=['','## OpenVINO coverage per graph (key routes, S3)','',
+     '| Graph | A (native, target) | C (heterogeneous, near term) | D (compiled, near term) |',
      '|---|---:|---:|---:|']
 for o in ov_summary:
     md.append(f"| {o['graph']} | {o['A']} | {o['C']} | {o['D']} |")
 
 # recommendations
-md+=['','## Sugerencias de arquitectura basadas en cálculos','']
+md+=['','## Architecture suggestions based on calculations','']
 recs=[
- ('**Base recomendada (menor riesgo, abierta): H3 2.5D (A1+G1+B3)**','Edge/workstation: 1 módulo clase H3 (3.01 TOPS ef., 138 MB ef.) cubre objetivos S2 con margen; usar layout baseline/spread-out y OMCC con duty de escritura ≤0.12 (peor caso seguro)–0.18 (nominal) para respetar VO₂. Persistencia NV en PCM + pasivos G1 favorecen acceso abierto y estabilidad; ruta OpenVINO C/D inicial.'),
- ('**Rendimiento/BW con equilibrio NV: G3 2.5D (PCM+EO)**','Cuando se requiera mayor BW/TOPS (workstation/datacenter) con NV: G3 ofrece 4.45 TOPS ef. y mejor densidad (0.125 TOPS/cm² ef.) con overhead bajo; requiere co-gestión térmica PCM/EO y layout spread-out para headroom de duty. Evolucionar a rutas B/A.'),
- ('**Reconfiguración rápida (sin NV fuerte): G2 EO**','Para cargas dinámicas donde prima velocidad de reconfiguración sobre persistencia, usar G2 con buffers/refresco M2–M3 y partición heterogénea (fallback para estado persistente si aplica).'),
- ('**Capacidad/escalado (alto riesgo controlado): H1/H4 3D**','Para datacenter/capacidad: H1/H4 alcanzan mayor TOPS/Mem efectivos por módulo tras optimización pero exigen particionado jerárquico, layout spread-out, manifold/vías térmicas, redundancia 22–26% y re-mapeo OMCC. Introducir gradualmente sobre base 2.5D validada (E2→E4).'),
- ('**Plataforma común y software**','Mantener interfaz PCIe/DMA/MSI-X + ICD OpenCL común; particionar grafos (CNN/MLP favorables en C/D, transformer con más fallback hasta madurar A/B). Usar colas profundas, batching y coalescing para sostener throughput (S3).'),
- ('**Térmica/fiabilidad (condición habilitante)**','Secuenciado OMCC y límites de duty por layout son obligatorios en candidatos PCM; co-optimizar redundancia con retención efectiva (S4) y calibración en lazo cerrado.'),
+ ('**Recommended base (lowest risk, open): H3 2.5D (A1+G1+B3)**','Edge/workstation: 1 H3-class module (3.01 eff. TOPS, 138 MB eff.) covers S2 targets with margin; use baseline/spread-out layout and OMCC with write duty ≤0.12 (safe worst case)–0.18 (nominal) to respect VO₂. NV persistence in PCM + G1 passives favor open access and stability; initial OpenVINO C/D route.'),
+ ('**Performance/BW with NV balance: G3 2.5D (PCM+EO)**','When higher BW/TOPS (workstation/datacenter) with NV is required: G3 offers 4.45 eff. TOPS and better density (0.125 eff. TOPS/cm²) with low overhead; requires PCM/EO thermal co-management and spread-out layout for duty headroom. Evolve to B/A routes.'),
+ ('**Fast reconfiguration (no strong NV): G2 EO**','For dynamic workloads where reconfiguration speed matters more than persistence, use G2 with M2–M3 buffers/refresh and heterogeneous partitioning (fallback for persistent state if applicable).'),
+ ('**Capacity/scaling (high risk, controlled): H1/H4 3D**','For datacenter/capacity: H1/H4 reach higher effective TOPS/Mem per module after optimization but require hierarchical partitioning, spread-out layout, manifold/thermal vias, 22–26% redundancy, and OMCC remapping. Introduce gradually on a validated 2.5D base (E2→E4).'),
+ ('**Common platform and software**','Keep a common PCIe/DMA/MSI-X + OpenCL ICD interface; partition graphs (CNN/MLP favorable in C/D, transformer with more fallback until A/B matures). Use deep queues, batching, and coalescing to sustain throughput (S3).'),
+ ('**Thermal/reliability (enabling condition)**','OMCC sequencing and per-layout duty limits are mandatory in PCM candidates; co-optimize redundancy with effective retention (S4) and closed-loop calibration.'),
 ]
 for t,b in recs:
     md.append(f"### {t}")
     md.append(b); md.append('')
 
-md+=['## Simulaciones adicionales factibles (sin mediciones nuevas)','',
-     '- **FEM térmico 3D transitorio** (herramienta externa) calibrado con layout real: cerrar márgenes VO₂/rings y densidad de escritura.',
-     '- **Modelo de ruido/E/O-O/E y cuantización** acoplado a márgenes S1: estimar exactitud efectiva vs bit-depth y potencia óptica.',
-     '- **Simulador funcional de runtime OpenCL/ICD + partición de grafos reales** (trazas): validar fallback, latencia de colas y BW efectivo (extiende S3).',
-     '- **Barrido de fiabilidad temporal/endurance** con tasas de refresco M2 y write-rate limitados por duty térmico (extiende P2/S4).',
-     '- **Optimización multiobjetivo (Pareto costo/TOPS/W/retención)** usando `objective_combo_analysis` + S4 coste para selección de configuración por perfil.','']
+md+=['## Additional feasible simulations (no new measurements)','',
+     '- **Transient 3D thermal FEM** (external tool) calibrated with real layout: close VO₂/ring margins and write density.',
+     '- **Noise/E-O-O/E and quantization model** coupled to S1 margins: estimate effective accuracy vs bit-depth and optical power.',
+     '- **OpenCL/ICD runtime functional simulator + real graph partitioning** (traces): validate fallback, queue latency, and effective BW (extends S3).',
+     '- **Temporal reliability/endurance sweep** with M2 refresh rates and write-rate limited by thermal duty (extends P2/S4).',
+     '- **Multi-objective optimization (Pareto cost/TOPS/W/retention)** using `objective_combo_analysis` + S4 cost for per-profile configuration selection.','']
 
 with open(os.path.join(OUT,'architecture_operating_envelope.md'),'w',encoding='utf-8') as f: f.write('\n'.join(md)+'\n')
 
@@ -187,8 +187,8 @@ try:
         ys=[next(r['fit_score'] for r in rows if r['candidate']==c and r['profile']==pk) for c in cands]
         ax.scatter(xs,ys,label=pk,marker=marker)
         for i,c in enumerate(cands): ax.annotate(c,(xs[i],ys[i]),fontsize=7,xytext=(3,3),textcoords='offset points')
-    ax.set_xlabel('Retención de capacidad efectiva (S4)'); ax.set_ylabel('Score de ajuste integrado (S1–S4)')
-    ax.set_title('Envolvente integrada: ajuste por candidato/perfil (conceptual)'); ax.legend(); ax.grid(alpha=0.2)
+    ax.set_xlabel('Effective capacity retention (S4)'); ax.set_ylabel('Integrated fit score (S1–S4)')
+    ax.set_title('Integrated envelope: fit by candidate/profile (conceptual)'); ax.legend(); ax.grid(alpha=0.2)
     fig.tight_layout(); fig.savefig(os.path.join(FIG,'architecture_operating_envelope.png'),dpi=150); plt.close(fig)
 except Exception as e:
     print('figure_warning',e)

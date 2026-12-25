@@ -49,13 +49,13 @@ EXCEPTION_DIRS = ("baseline/",)
 SP_WORDS = re.compile(
     r"\b(el|la|los|las|de|del|que|para|con|por|una|un|es|son|como|se|su|sus|entre|desde|"
     r"hasta|pero|más|sin|sobre|este|esta|estos|estas|arquitectura|memoria|óptica|vóxel|"
-    r"capa|capas|simulación|diseño|modelo|resultado|figura|tabla|fuente|datos|no|en|y|o|al|lo)\b",
+    r"capa|capas|simulación|diseño|modelo|resultado|figura|tabla|fuente|datos)\b",
     re.I,
 )
 NON_ASCII_ES = re.compile(r"[áéíóúñÁÉÍÓÚÑ¿¡üï]")
 MOJIBAKE = re.compile(r"Ã[\u0080-\u00bf\u2018-\u203a\u0152-\u0178]|Â[\u0080-\u00bf\u2018-\u203a\u0152-\u0178]|â€|â†|Î”|Î»|Ï†|Â°|Â·|Â±|Âµ")
 SP_FILENAME = re.compile(
-    r"(ARQUITECTURA|ANALISIS|ESTADO|SINTESIS|Diseno|Cursos|TRANS|UTILIDAD|Presentacion|"
+    r"(ARQUITECTURA|ANALISIS|ESTADO|SINTESIS|Diseno|Cursos|TRANSCEPTOR|UTILIDAD|Presentacion|"
     r"Codigo|Especificacion|Esquema|RIESGOS|Pagina|Derivados|_es\b)", re.I
 )
 

@@ -315,36 +315,36 @@ def main():
         w.writerows(csv_rows)
 
     # Markdown
-    md = ["# S1 — Presupuesto de enlace óptico y márgenes térmicos (conceptual)", "",
-          "> Modelo paramétrico S1. No son mediciones; requiere calibración con IL/FEM/ruido medidos.", "",
-          "## Resumen por candidato", "",
-          "| Candidato | IL (dB) | Rx (dBm) | Margen enlace (dB) | Margen sens. (dB) | Enlace ok (>=3dB) | Vecino nominal (C) | Margen VO2 nom (C) | Vecino peor caso (C) | Margen VO2 peor (C) | Térmica nominal | Térmica peor caso |",
+    md = ["# S1 — Optical link budget and thermal margins (conceptual)", "",
+          "> Parametric S1 model. Not measurements; requires calibration with measured IL/FEM/noise.", "",
+          "## Summary by candidate", "",
+          "| Candidate | IL (dB) | Rx (dBm) | Link margin (dB) | Sens. margin (dB) | Link ok (>=3dB) | Nominal neighbor (C) | VO2 margin nom (C) | Worst-case neighbor (C) | VO2 margin worst (C) | Thermal nominal | Thermal worst case |",
           "|---|---:|---:|---:|---:|:---:|---:|---:|---:|---:|:---:|:---:|"]
     for r in rows:
-        md.append(f"| {r['key']} | {r['insertion_loss_db']} | {r['rx_signal_dbm']} | {r['link_margin_db']} | {r['sensitivity_margin_db']} | {'sí' if r['link_feasible'] else 'no'} | {r['neighbor_nominal_c']} | {r['margin_nominal_c']} | {r['neighbor_worst_c']} | {r['margin_worst_c']} | {'sí' if r['thermal_feasible_nominal'] else 'no'} | {'sí' if r['thermal_feasible_worst_case'] else 'no'} |")
-    md += ["", "## Recalibración térmica (secuenciado/enfriamiento, PCM candidatos)", "",
-          "| Candidato | Escenario | Vecino nom (C) | Margen nom (C) | Vecino peor (C) | Margen peor (C) | Nom | Peor |",
+        md.append(f"| {r['key']} | {r['insertion_loss_db']} | {r['rx_signal_dbm']} | {r['link_margin_db']} | {r['sensitivity_margin_db']} | {'yes' if r['link_feasible'] else 'no'} | {r['neighbor_nominal_c']} | {r['margin_nominal_c']} | {r['neighbor_worst_c']} | {r['margin_worst_c']} | {'yes' if r['thermal_feasible_nominal'] else 'no'} | {'yes' if r['thermal_feasible_worst_case'] else 'no'} |")
+    md += ["", "## Thermal recalibration (sequencing/cooling, PCM candidates)", "",
+          "| Candidate | Scenario | Neighbor nom (C) | Margin nom (C) | Neighbor worst (C) | Margin worst (C) | Nom | Worst |",
           "|---|---|---:|---:|---:|---:|:---:|:---:|"]
     for r in rows:
         if r.get("recalibrated"):
             rc = r["recalibrated"]
-            md.append(f"| {r['key']} | {rc['scenario']} | {rc['neighbor_nominal_c']} | {rc['margin_nominal_c']} | {rc['neighbor_worst_c']} | {rc['margin_worst_c']} | {'sí' if rc['thermal_feasible_nominal'] else 'no'} | {'sí' if rc['thermal_feasible_worst_case'] else 'no'} |")
-    md += ["", "## Notas", ""]
+            md.append(f"| {r['key']} | {rc['scenario']} | {rc['neighbor_nominal_c']} | {rc['margin_nominal_c']} | {rc['neighbor_worst_c']} | {rc['margin_worst_c']} | {'yes' if rc['thermal_feasible_nominal'] else 'no'} | {'yes' if rc['thermal_feasible_worst_case'] else 'no'} |")
+    md += ["", "## Notes", ""]
     for r in rows:
         md.append(f"- **{r['key']}**: {r['notes']}")
     # layout/duty-aware transient sweep summary (PCM candidates)
     if sweep_rows:
-        md += ["", "## Barrido layout/duty transitorio (conceptual, candidatos PCM)", "",
-               "| Candidato | Layout | Duty | Vecino nom (°C) | Margen nom (°C) | Vecino peor (°C) | Margen peor (°C) | Nom | Peor |",
+        md += ["", "## Transient layout/duty sweep (conceptual, PCM candidates)", "",
+               "| Candidate | Layout | Duty | Neighbor nom (°C) | Margin nom (°C) | Neighbor worst (°C) | Margin worst (°C) | Nom | Worst |",
                "|---|---|---:|---:|---:|---:|---:|:---:|:---:|"]
         # show selected duty points
         show_duties = {0.03, 0.05, 0.08, 0.12, 0.18}
         for sr in sweep_rows:
             if sr["duty_cycle"] in show_duties and sr["layout"] in ("compact","baseline","spread_out"):
-                md.append(f"| {sr['candidate']} | {sr['layout']} | {sr['duty_cycle']} | {sr['neighbor_nominal_c']} | {sr['margin_nominal_c']} | {sr['neighbor_worst_c']} | {sr['margin_worst_c']} | {'sí' if sr['feasible_nominal'] else 'no'} | {'sí' if sr['feasible_worst_case'] else 'no'} |")
+                md.append(f"| {sr['candidate']} | {sr['layout']} | {sr['duty_cycle']} | {sr['neighbor_nominal_c']} | {sr['margin_nominal_c']} | {sr['neighbor_worst_c']} | {sr['margin_worst_c']} | {'yes' if sr['feasible_nominal'] else 'no'} | {'yes' if sr['feasible_worst_case'] else 'no'} |")
         # max feasible duty summary
-        md += ["", "### Duty máximo factible por layout (margen VO2 ≥ 0 °C)", "",
-               "| Candidato | Layout | Max duty nominal | Max duty peor caso |",
+        md += ["", "### Maximum feasible duty per layout (VO2 margin ≥ 0 °C)", "",
+               "| Candidate | Layout | Max nominal duty | Max worst-case duty |",
                "|---|---|---:|---:|"]
         for k in sorted({r['candidate'] for r in sweep_rows}):
             for layout in ("compact","baseline","spread_out"):
@@ -353,19 +353,19 @@ def main():
                 dw = max([r['duty_cycle'] for r in sub if r['feasible_worst_case']] or [0.0])
                 md.append(f"| {k} | {layout} | {dn} | {dw} |")
         # separate sweep report
-        smd = ["# S1 — Barrido layout/duty-aware transitorio (conceptual)", "",
-               "> Aproximación paramétrica (aislamiento efectivo, duty OMCC, factor transitorio por layout). No sustituye FEM 3D transitorio.", "",
-               "| Candidato | Layout | Duty | Vecino nom (°C) | Margen nom (°C) | Vecino peor (°C) | Margen peor (°C) | Nom | Peor |",
+        smd = ["# S1 — Transient layout/duty-aware sweep (conceptual)", "",
+               "> Parametric approximation (effective isolation, OMCC duty, transient factor per layout). Does not replace transient 3D FEM.", "",
+               "| Candidate | Layout | Duty | Neighbor nom (°C) | Margin nom (°C) | Neighbor worst (°C) | Margin worst (°C) | Nom | Worst |",
                "|---|---|---:|---:|---:|---:|---:|:---:|:---:|"]
         for sr in sweep_rows:
-            smd.append(f"| {sr['candidate']} | {sr['layout']} | {sr['duty_cycle']} | {sr['neighbor_nominal_c']} | {sr['margin_nominal_c']} | {sr['neighbor_worst_c']} | {sr['margin_worst_c']} | {'sí' if sr['feasible_nominal'] else 'no'} | {'sí' if sr['feasible_worst_case'] else 'no'} |")
+            smd.append(f"| {sr['candidate']} | {sr['layout']} | {sr['duty_cycle']} | {sr['neighbor_nominal_c']} | {sr['margin_nominal_c']} | {sr['neighbor_worst_c']} | {sr['margin_worst_c']} | {'yes' if sr['feasible_nominal'] else 'no'} | {'yes' if sr['feasible_worst_case'] else 'no'} |")
         with open(os.path.join(OUT, "s1_layout_duty.md"), "w", encoding="utf-8") as f:
             f.write("\n".join(smd) + "\n")
 
-    md += ["", "## Recomendaciones S1", "- Refinar IL con datos de proceso (acoplos, propagación, rings/membranas/MZI) y presupuesto de ruido del receptor.",
-           "- Ejecutar FEM térmico 3D transitorio con layout real (trench, pitch, duty cycle OMCC) para validar márgenes VO2 y estabilidad de resonancias; usar barrido layout/duty como guía de secuenciado.",
-           "- Para H1/H4, co-optimizar ruta óptica (cruces/longitud) y distribución térmica (manifold/secuenciado, layouts spread-out) antes de E2/E4.",
-           "- Aplicar escenarios recalibrados y validar duty cycle efectivo y densidad de escritura por layout en S2/E2."]
+    md += ["", "## S1 recommendations", "- Refine IL with process data (coupling, propagation, rings/membranes/MZI) and the receiver noise budget.",
+           "- Run transient 3D thermal FEM with the real layout (trench, pitch, OMCC duty cycle) to validate VO2 margins and resonance stability; use the layout/duty sweep as a sequencing guide.",
+           "- For H1/H4, co-optimize the optical path (crossings/length) and thermal distribution (manifold/sequencing, spread-out layouts) before E2/E4.",
+           "- Apply recalibrated scenarios and validate effective duty cycle and write density per layout in S2/E2."]
 
     with open(os.path.join(OUT, "s1_link_thermal.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(md) + "\n")
@@ -377,14 +377,14 @@ def main():
         keys = [r["key"] for r in rows]
         fig, axes = plt.subplots(1, 2, figsize=(10, 4))
         axes[0].bar(keys, [r["link_margin_db"] for r in rows], color="#4c78a8")
-        axes[0].axhline(3.0, color="red", ls="--", lw=1, label="umbral 3 dB")
-        axes[0].set_title("Margen de enlace óptico (dB)")
+        axes[0].axhline(3.0, color="red", ls="--", lw=1, label="3 dB threshold")
+        axes[0].set_title("Optical link margin (dB)")
         axes[0].set_ylabel("dB")
         axes[0].legend()
         axes[1].bar(keys, [r["margin_nominal_c"] for r in rows], color="#54a24b", label="nominal")
-        axes[1].bar(keys, [r["margin_worst_c"] for r in rows], color="#e45756", alpha=0.6, label="peor caso")
+        axes[1].bar(keys, [r["margin_worst_c"] for r in rows], color="#e45756", alpha=0.6, label="worst case")
         axes[1].axhline(0.0, color="black", ls="--", lw=1)
-        axes[1].set_title("Margen térmico vs VO2 68C (°C)")
+        axes[1].set_title("Thermal margin vs VO2 68C (°C)")
         axes[1].set_ylabel("°C")
         axes[1].legend()
         fig.tight_layout()
@@ -400,10 +400,10 @@ def main():
                     sub = [r for r in sweep_rows if r['candidate']==cand and r['layout']=='baseline']
                     sub = sorted(sub, key=lambda x: x['duty_cycle'])
                     ax.plot([r['duty_cycle'] for r in sub], [r['margin_nominal_c'] for r in sub], marker='o', label=f"{cand} nom")
-                    ax.plot([r['duty_cycle'] for r in sub], [r['margin_worst_c'] for r in sub], marker='x', ls='--', label=f"{cand} peor")
+                    ax.plot([r['duty_cycle'] for r in sub], [r['margin_worst_c'] for r in sub], marker='x', ls='--', label=f"{cand} worst")
                 ax.axhline(0.0, color='black', ls='--', lw=1)
-                ax.set_xlabel('Duty cycle (OMCC)'); ax.set_ylabel('Margen VO2 (°C)')
-                ax.set_title('Layout baseline: margen vs duty ' + ('(H3,G3)' if cands[0]=='H3' else '(H1,H4)'))
+                ax.set_xlabel('Duty cycle (OMCC)'); ax.set_ylabel('VO2 margin (°C)')
+                ax.set_title('Layout baseline: margin vs duty ' + ('(H3,G3)' if cands[0]=='H3' else '(H1,H4)'))
                 ax.legend(fontsize=7)
             fig2.tight_layout()
             fig2.savefig(os.path.join(FIG, "s1_layout_duty.png"), dpi=150)

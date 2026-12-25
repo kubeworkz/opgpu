@@ -1,10 +1,10 @@
-# S3 — PCIe/E2E, colas/DMA y compatibilidad/partición OpenVINO (conceptual)
+# S3 — PCIe/E2E, queues/DMA, and OpenVINO compatibility/partition (conceptual)
 
-> Modelo funcional para planificación S3. No son mediciones; validar con bring-up FPGA, trazas de driver y grafos reales.
+> Functional model for S3 planning. Not measurements; validate with FPGA bring-up, driver traces, and real graphs.
 
-## Latencia E2E estimada (µs)
+## Estimated E2E latency (µs)
 
-| PCIe | Carga | H2D (µs) | Cómputo (µs) | D2H (µs) | Fijo (µs) | Solape (µs) | Total (µs) | Total (ms) |
+| PCIe | Workload | H2D (µs) | Compute (µs) | D2H (µs) | Fixed (µs) | Overlap (µs) | Total (µs) | Total (ms) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | Gen3 x8 | GEMM_small | 81.92 | 100.0 | 20.48 | 6.0 | 0.0 | 208.4 | 0.2084 |
 | Gen3 x8 | GEMM_large | 5242.88 | 10000.0 | 1310.72 | 6.0 | 1966.08 | 14593.52 | 14.5935 |
@@ -27,9 +27,9 @@
 | Gen5 x16 | Attention_block_proxy | 312.076 | 6000.0 | 78.019 | 6.0 | 117.029 | 6279.067 | 6.2791 |
 | Gen5 x16 | Batched_inference_8 | 156.038 | 4000.0 | 19.505 | 6.0 | 52.663 | 4128.88 | 4.1289 |
 
-## Contención de colas/DMA (Gen4 x8, conceptual)
+## Queue/DMA contention (Gen4 x8, conceptual)
 
-| Escenario | Carga | Prof. cola | Concurrencia | DMA | MSI-X | Utiliz. | Servicio eff (ms) | Espera cola (ms) | E2E est. (ms) | Throughput rel. |
+| Scenario | Workload | Queue depth | Concurrency | DMA | MSI-X | Util. | Eff. service (ms) | Queue wait (ms) | E2E est. (ms) | Rel. throughput |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | single_stream | GEMM_small | 1 | 1 | 1 | 1 | 0.45 | 0.156 | 0.0638 | 0.2198 | 0.7097 |
 | single_stream | GEMM_large | 1 | 1 | 1 | 1 | 0.47 | 12.244 | 5.4289 | 17.6729 | 0.6928 |
@@ -52,47 +52,47 @@
 | multi_tenant | Attention_block_proxy | 32 | 8 | 4 | 4 | 0.98 | 11.3701 | 668.5604 | 599.7032 | 0.0119 |
 | multi_tenant | Batched_inference_8 | 32 | 8 | 4 | 4 | 0.98 | 7.1971 | 423.187 | 379.6016 | 0.0119 |
 
-## Partición/cobertura OpenVINO (grafos representativos)
+## OpenVINO partition/coverage (representative graphs)
 
-| Grafo | Ruta | Cobertura offload | Fallback | Rend. relativo (proxy) | Riesgo exactitud | Recomendado (S3) |
+| Graph | Route | Offload coverage | Fallback | Relative perf. (proxy) | Accuracy risk | Recommended (S3) |
 |---|---|---:|---:|---:|---|:---:|
-| CNN_inference | A Plugin nativo (maduro objetivo) | 0.8384 | 0.1616 | 0.9789 | bajo-medio | sí |
-| CNN_inference | B Backend OpenCL/ICD | 0.706 | 0.294 | 0.951 | medio | sí |
-| CNN_inference | C Heterogéneo OPGPU+fallback | 0.6178 | 0.3822 | 0.9009 | medio | sí |
-| CNN_inference | D Blobs precompilados | 0.6619 | 0.3381 | 0.9693 | medio | sí |
-| Transformer_encoder_block | A Plugin nativo (maduro objetivo) | 0.7363 | 0.2637 | 0.9656 | medio | sí |
-| Transformer_encoder_block | B Backend OpenCL/ICD | 0.62 | 0.38 | 0.9367 | medio | no |
-| Transformer_encoder_block | C Heterogéneo OPGPU+fallback | 0.5425 | 0.4575 | 0.8814 | medio | sí |
-| Transformer_encoder_block | D Blobs precompilados | 0.5813 | 0.4187 | 0.9619 | medio | sí |
-| MLP_classifier | A Plugin nativo (maduro objetivo) | 0.8645 | 0.1355 | 0.9823 | bajo-medio | sí |
-| MLP_classifier | B Backend OpenCL/ICD | 0.728 | 0.272 | 0.9547 | medio | sí |
-| MLP_classifier | C Heterogéneo OPGPU+fallback | 0.637 | 0.363 | 0.9059 | medio | sí |
-| MLP_classifier | D Blobs precompilados | 0.6825 | 0.3175 | 0.9711 | medio | sí |
+| CNN_inference | A Native plugin (target: mature) | 0.8384 | 0.1616 | 0.9789 | low-medium | yes |
+| CNN_inference | B OpenCL/ICD backend | 0.706 | 0.294 | 0.951 | medium | yes |
+| CNN_inference | C Heterogeneous OPGPU+fallback | 0.6178 | 0.3822 | 0.9009 | medium | yes |
+| CNN_inference | D Precompiled blobs | 0.6619 | 0.3381 | 0.9693 | medium | yes |
+| Transformer_encoder_block | A Native plugin (target: mature) | 0.7363 | 0.2637 | 0.9656 | medium | yes |
+| Transformer_encoder_block | B OpenCL/ICD backend | 0.62 | 0.38 | 0.9367 | medium | no |
+| Transformer_encoder_block | C Heterogeneous OPGPU+fallback | 0.5425 | 0.4575 | 0.8814 | medium | yes |
+| Transformer_encoder_block | D Precompiled blobs | 0.5813 | 0.4187 | 0.9619 | medium | yes |
+| MLP_classifier | A Native plugin (target: mature) | 0.8645 | 0.1355 | 0.9823 | low-medium | yes |
+| MLP_classifier | B OpenCL/ICD backend | 0.728 | 0.272 | 0.9547 | medium | yes |
+| MLP_classifier | C Heterogeneous OPGPU+fallback | 0.637 | 0.363 | 0.9059 | medium | yes |
+| MLP_classifier | D Precompiled blobs | 0.6825 | 0.3175 | 0.9711 | medium | yes |
 
-## Rutas de compatibilidad OpenVINO
+## OpenVINO compatibility routes
 
-| Ruta | Madurez | Cobertura objetivo | Precisión | Dependencia | Rendimiento | Fase |
+| Route | Maturity | Target coverage | Precision | Dependency | Performance | Phase |
 |---|---|---|---|---|---|---|
-| A Plugin OpenVINO nativo | medio plazo | alto (subgrafos MatMul/Conv/FC y fusiones objetivo) | INT8/FP16 calibrado + verificación de exactitud analógica | runtime/driver estable y compilador de microprogramas | mejor (control directo, tiling/fusión) | S3→E3 evolución |
-| B Vía backend OpenCL de OpenVINO (ICD OPGPU) | condicionada | media (lo que genere el plugin OpenCL y soporte el compilador OPGPU) | formatos soportados por ICD + calibración | ICD OpenCL Nivel 2 suficientemente compatible | media | tras S3 Nivel 1→2 |
-| C Heterogéneo (OPGPU + CPU/GPU fallback) | corto plazo | parcial en OPGPU, resto fallback | mixta; validar partición y acumulación | runtime y particionado de grafo | dependiente de partición | S3 demostración inicial |
-| D Blobs/redes precompiladas | corto plazo | topologías fijas soportadas | calibración por modelo | toolchain de compilación offline | buena en casos fijos | S3/E3 demos |
+| A Native OpenVINO plugin | medium term | high (MatMul/Conv/FC subgraphs and target fusions) | calibrated INT8/FP16 + analog accuracy verification | stable runtime/driver and microprogram compiler | best (direct control, tiling/fusion) | S3→E3 evolution |
+| B Via OpenVINO OpenCL backend (OPGPU ICD) | conditional | medium (what the OpenCL plugin generates and the OPGPU compiler supports) | formats supported by ICD + calibration | sufficiently compatible OpenCL Level 2 ICD | medium | after S3 Level 1→2 |
+| C Heterogeneous (OPGPU + CPU/GPU fallback) | short term | partial on OPGPU, rest fallback | mixed; validate partition and accumulation | runtime and graph partitioning | partition-dependent | S3 initial demonstration |
+| D Precompiled blobs/networks | short term | supported fixed topologies | per-model calibration | offline compilation toolchain | good in fixed cases | S3/E3 demos |
 
-## Cobertura inicial de operadores (objetivo)
+## Initial operator coverage (target)
 
-| Operador | Prioridad | Estado | Rutas |
+| Operator | Priority | Status | Routes |
 |---|---|---|---|
-| MatMul/GEMM | P0 | objetivo directo (núcleo óptico) | A/B/C/D |
-| Convolution | P0 | vía im2col+GEMM/tiling | A/B/C/D |
+| MatMul/GEMM | P0 | direct target (optical core) | A/B/C/D |
+| Convolution | P0 | via im2col+GEMM/tiling | A/B/C/D |
 | FullyConnected | P0 | GEMM | A/B/C/D |
-| Add/Mul (eltwise) | P1 | posible en dominio óptico/mixto | A/B/C |
-| Activation (ReLU/GELU approx) | P1 | aprox. óptica/LUT o borde/host | A/C |
-| Softmax/LayerNorm | P1 | preferente fallback o bloque mixto | C (A futuro) |
-| Attention (compuesto) | P2 | descomposición (MatMul+softmax+eltwise) | C/A |
-| Quantize/Dequantize | P1 | en frontera E/O-O/E y runtime | A/B/C/D |
+| Add/Mul (eltwise) | P1 | possible in optical/mixed domain | A/B/C |
+| Activation (ReLU/GELU approx) | P1 | optical approx./LUT or edge/host | A/C |
+| Softmax/LayerNorm | P1 | prefer fallback or mixed block | C (A future) |
+| Attention (compound) | P2 | decomposition (MatMul+softmax+eltwise) | C/A |
+| Quantize/Dequantize | P1 | at E/O-O/E boundary and runtime | A/B/C/D |
 
-## Recomendaciones S3
-- **Corto plazo:** rutas C/D para demo funcional (GEMM/Conv/MLP, CNN con fallback) con cuantización/calibración y reporte de exactitud.
-- **Evolución:** ruta B (ICD OpenCL maduro) y luego A (plugin nativo) para mayor cobertura/fusión y menor fallback en transformer/attention.
-- **Colas/DMA:** usar colas profundas + batching + coalescing MSI-X y múltiples canales DMA para sostener throughput; validar contención real en FPGA/driver.
-- Definir particionado de grafo y métricas de exactitud vs referencia por operador/subgrafo.
+## S3 recommendations
+- **Short term:** routes C/D for a functional demo (GEMM/Conv/MLP, CNN with fallback) with quantization/calibration and accuracy reporting.
+- **Evolution:** route B (mature OpenCL ICD) and then A (native plugin) for higher coverage/fusion and less fallback in transformer/attention.
+- **Queues/DMA:** use deep queues + batching + MSI-X coalescing and multiple DMA channels to sustain throughput; validate real contention on FPGA/driver.
+- Define graph partitioning and accuracy metrics vs reference per operator/subgraph.

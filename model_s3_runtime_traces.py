@@ -29,7 +29,7 @@ TRACES=[
  ]},
  {'name':'Transformer_block_trace','graph':'Transformer_encoder_block','ops':[
    {'op':'MatMul/GEMM','ms':1.0,'h2d_kb':256,'d2h_kb':128},
-   {'op':'Attention (compuesto)','ms':1.6,'h2d_kb':128,'d2h_kb':128},
+   {'op':'Attention (compound)','ms':1.6,'h2d_kb':128,'d2h_kb':128},
    {'op':'Softmax/LayerNorm','ms':0.9,'h2d_kb':64,'d2h_kb':64},
    {'op':'Add/Mul (eltwise)','ms':0.2,'h2d_kb':0,'d2h_kb':0},
    {'op':'FullyConnected','ms':0.7,'h2d_kb':128,'d2h_kb':64},
@@ -98,13 +98,13 @@ json.dump(out,open(os.path.join(OUT,'s3_runtime_traces.json'),'w',encoding='utf-
 cols=list(rows[0].keys())
 with open(os.path.join(OUT,'s3_runtime_traces.csv'),'w',newline='',encoding='utf-8') as f:
     w=csv.DictWriter(f,fieldnames=cols); w.writeheader(); w.writerows(rows)
-md=['# S3 — Simulación funcional de runtime sobre trazas (partición/fallback, colas, copias)','',
-    '> Conceptual (sin trazas reales de driver/RTL). Extiende S3 con secuencias de operadores, partición por ruta A–D y scheduling por colas/batching/DMA.','',
-    '## Resumen (mejores configs por traza)','',
-    '| Traza | Horizonte | Mejor ruta | Cola | Cobertura offload | Fallback (ms) | E2E (ms) |','|---|---|---|---|---:|---:|---:|']
+md=['# S3 — Functional runtime simulation on traces (partitioning/fallback, queues, copies)','',
+    '> Conceptual (no real driver/RTL traces). Extends S3 with operator sequences, A–D route partitioning, and queue/batching/DMA scheduling.','',
+    '## Summary (best configs per trace)','',
+    '| Trace | Horizon | Best route | Queue | Offload coverage | Fallback (ms) | E2E (ms) |','|---|---|---|---|---:|---:|---:|']
 for s in summary:
     md.append(f"| {s['trace']} | {s['class']} | {s['best_route']} | {s['best_queue']} | {s['coverage']} | {s['fallback_ms']} | {s['e2e_ms']} |")
-md+=['','## Lectura','- CNN/MLP logran menor E2E y mayor cobertura efectiva en C/D (corto plazo) y mejor aún en A/B; Transformer mantiene mayor fracción en fallback (softmax/norm/attention) y se beneficia de batching/pipelining.','- Colas profundas + batching + coalescing reducen espera relativa; el coste H2D/D2H y fallback dominan cuando la partición es incompleta.','- Validar con grafos OpenVINO reales y trazas FPGA/driver para latencias y contención reales.']
+md+=['','## Reading','- CNN/MLP achieve lower E2E and higher effective coverage in C/D (near term) and even better in A/B; Transformer keeps a larger fallback fraction (softmax/norm/attention) and benefits from batching/pipelining.','- Deep queues + batching + coalescing reduce relative wait; H2D/D2H and fallback cost dominate when partitioning is incomplete.','- Validate with real OpenVINO graphs and FPGA/driver traces for real latencies and contention.']
 open(os.path.join(OUT,'s3_runtime_traces.md'),'w',encoding='utf-8').write('\n'.join(md)+'\n')
 try:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
@@ -117,7 +117,7 @@ try:
     ax.bar([i+0.5*w for i in x], get('B_opencl','batched','e2e_ms'), w, label='B batched')
     ax.bar([i+1.5*w for i in x], get('A_native','batched','e2e_ms'), w, label='A batched')
     ax.set_xticks(list(x)); ax.set_xticklabels([t.replace('_trace','') for t in traces], rotation=10)
-    ax.set_ylabel('E2E (ms)'); ax.set_title('S3 runtime trazas: E2E por ruta (batched)'); ax.legend(fontsize=8)
+    ax.set_ylabel('E2E (ms)'); ax.set_title('S3 runtime traces: E2E per route (batched)'); ax.legend(fontsize=8)
     fig.tight_layout(); fig.savefig(os.path.join(FIG,'s3_runtime_traces.png'),dpi=150); plt.close(fig)
 except Exception as e: print('figure_warning',e)
 print(json.dumps({'rows':len(rows),'out':'outputs/s3_runtime_traces.*'}))

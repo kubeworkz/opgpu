@@ -3,7 +3,7 @@
     {
       "candidate": "H3",
       "profile": "edge",
-      "fit": "alta",
+      "fit": "high",
       "fit_score": 0.796,
       "link_feasible": true,
       "link_margin_db": 10.6,
@@ -22,13 +22,13 @@
       "latency_overhead_x": 1.044,
       "reconfig_class": "PCM NV (slow write)",
       "nonvolatile": true,
-      "suggested_openvino_route": "C/D (heterogéneo/compilado)",
-      "architecture_recommendation": "2.5D modular (tiles WDM/membrana), OMCC secuenciado, PCIe+OpenCL ICD; pesos NV en PCM, control térmico por duty/layout"
+      "suggested_openvino_route": "C/D (heterogeneous/compiled)",
+      "architecture_recommendation": "Modular 2.5D (WDM/membrane tiles), OMCC sequencing, PCIe+OpenCL ICD; NV weights in PCM, thermal control by duty/layout"
     },
     {
       "candidate": "H3",
       "profile": "ws",
-      "fit": "alta",
+      "fit": "high",
       "fit_score": 0.776,
       "link_feasible": true,
       "link_margin_db": 10.6,
@@ -47,13 +47,13 @@
       "latency_overhead_x": 1.044,
       "reconfig_class": "PCM NV (slow write)",
       "nonvolatile": true,
-      "suggested_openvino_route": "C/D inicial → B/A con madurez",
-      "architecture_recommendation": "2.5D modular (tiles WDM/membrana), OMCC secuenciado, PCIe+OpenCL ICD; pesos NV en PCM, control térmico por duty/layout"
+      "suggested_openvino_route": "C/D initial → B/A with maturity",
+      "architecture_recommendation": "Modular 2.5D (WDM/membrane tiles), OMCC sequencing, PCIe+OpenCL ICD; NV weights in PCM, thermal control by duty/layout"
     },
     {
       "candidate": "H3",
       "profile": "dc",
-      "fit": "media",
+      "fit": "medium",
       "fit_score": 0.746,
       "link_feasible": true,
       "link_margin_db": 10.6,
@@ -72,13 +72,13 @@
       "latency_overhead_x": 1.044,
       "reconfig_class": "PCM NV (slow write)",
       "nonvolatile": true,
-      "suggested_openvino_route": "B/A objetivo (con fallback C en subgrafos mixtos)",
-      "architecture_recommendation": "2.5D modular (tiles WDM/membrana), OMCC secuenciado, PCIe+OpenCL ICD; pesos NV en PCM, control térmico por duty/layout"
+      "suggested_openvino_route": "B/A target (with C fallback in mixed subgraphs)",
+      "architecture_recommendation": "Modular 2.5D (WDM/membrane tiles), OMCC sequencing, PCIe+OpenCL ICD; NV weights in PCM, thermal control by duty/layout"
     },
     {
       "candidate": "G2",
       "profile": "edge",
-      "fit": "alta",
+      "fit": "high",
       "fit_score": 0.8,
       "link_feasible": true,
       "link_margin_db": 14.3,
@@ -97,13 +97,13 @@
       "latency_overhead_x": 1.038,
       "reconfig_class": "EO-tuned fast",
       "nonvolatile": false,
-      "suggested_openvino_route": "C/D (heterogéneo/compilado)",
-      "architecture_recommendation": "2.5D EO de alta velocidad (menor NV), buffers M2/M3 y refresh; ideal reconfig dinámica con gestión térmica EO"
+      "suggested_openvino_route": "C/D (heterogeneous/compiled)",
+      "architecture_recommendation": "High-speed 2.5D EO (less NV), M2/M3 buffers and refresh; ideal for dynamic reconfiguration with EO thermal management"
     },
     {
       "candidate": "G2",
       "profile": "ws",
-      "fit": "media",
+      "fit": "medium",
       "fit_score": 0.68,
       "link_feasible": true,
       "link_margin_db": 14.3,
@@ -122,13 +122,13 @@
       "latency_overhead_x": 1.038,
       "reconfig_class": "EO-tuned fast",
       "nonvolatile": false,
-      "suggested_openvino_route": "C/D inicial → B/A con madurez",
-      "architecture_recommendation": "2.5D EO de alta velocidad (menor NV), buffers M2/M3 y refresh; ideal reconfig dinámica con gestión térmica EO"
+      "suggested_openvino_route": "C/D initial → B/A with maturity",
+      "architecture_recommendation": "High-speed 2.5D EO (less NV), M2/M3 buffers and refresh; ideal for dynamic reconfiguration with EO thermal management"
     },
     {
       "candidate": "G2",
       "profile": "dc",
-      "fit": "media",
+      "fit": "medium",
       "fit_score": 0.65,
       "link_feasible": true,
       "link_margin_db": 14.3,
@@ -147,13 +147,13 @@
       "latency_overhead_x": 1.038,
       "reconfig_class": "EO-tuned fast",
       "nonvolatile": false,
-      "suggested_openvino_route": "B/A objetivo (con fallback C en subgrafos mixtos)",
-      "architecture_recommendation": "2.5D EO de alta velocidad (menor NV), buffers M2/M3 y refresh; ideal reconfig dinámica con gestión térmica EO"
+      "suggested_openvino_route": "B/A target (with C fallback in mixed subgraphs)",
+      "architecture_recommendation": "High-speed 2.5D EO (less NV), M2/M3 buffers and refresh; ideal for dynamic reconfiguration with EO thermal management"
     },
     {
       "candidate": "G3",
       "profile": "edge",
-      "fit": "alta",
+      "fit": "high",
       "fit_score": 0.899,
       "link_feasible": true,
       "link_margin_db": 13.9,
@@ -172,13 +172,13 @@
       "latency_overhead_x": 1.041,
       "reconfig_class": "PCM+EO hybrid",
       "nonvolatile": true,
-      "suggested_openvino_route": "C/D (heterogéneo/compilado)",
-      "architecture_recommendation": "2.5D modular (tiles WDM/membrana), OMCC secuenciado, PCIe+OpenCL ICD; pesos NV en PCM, control térmico por duty/layout"
+      "suggested_openvino_route": "C/D (heterogeneous/compiled)",
+      "architecture_recommendation": "Modular 2.5D (WDM/membrane tiles), OMCC sequencing, PCIe+OpenCL ICD; NV weights in PCM, thermal control by duty/layout"
     },
     {
       "candidate": "G3",
       "profile": "ws",
-      "fit": "alta",
+      "fit": "high",
       "fit_score": 0.779,
       "link_feasible": true,
       "link_margin_db": 13.9,
@@ -197,13 +197,13 @@
       "latency_overhead_x": 1.041,
       "reconfig_class": "PCM+EO hybrid",
       "nonvolatile": true,
-      "suggested_openvino_route": "C/D inicial → B/A con madurez",
-      "architecture_recommendation": "2.5D modular (tiles WDM/membrana), OMCC secuenciado, PCIe+OpenCL ICD; pesos NV en PCM, control térmico por duty/layout"
+      "suggested_openvino_route": "C/D initial → B/A with maturity",
+      "architecture_recommendation": "Modular 2.5D (WDM/membrane tiles), OMCC sequencing, PCIe+OpenCL ICD; NV weights in PCM, thermal control by duty/layout"
     },
     {
       "candidate": "G3",
       "profile": "dc",
-      "fit": "alta",
+      "fit": "high",
       "fit_score": 0.799,
       "link_feasible": true,
       "link_margin_db": 13.9,
@@ -222,13 +222,13 @@
       "latency_overhead_x": 1.041,
       "reconfig_class": "PCM+EO hybrid",
       "nonvolatile": true,
-      "suggested_openvino_route": "B/A objetivo (con fallback C en subgrafos mixtos)",
-      "architecture_recommendation": "2.5D modular (tiles WDM/membrana), OMCC secuenciado, PCIe+OpenCL ICD; pesos NV en PCM, control térmico por duty/layout"
+      "suggested_openvino_route": "B/A target (with C fallback in mixed subgraphs)",
+      "architecture_recommendation": "Modular 2.5D (WDM/membrane tiles), OMCC sequencing, PCIe+OpenCL ICD; NV weights in PCM, thermal control by duty/layout"
     },
     {
       "candidate": "H1",
       "profile": "edge",
-      "fit": "alta",
+      "fit": "high",
       "fit_score": 0.837,
       "link_feasible": true,
       "link_margin_db": 9.9,
@@ -247,13 +247,13 @@
       "latency_overhead_x": 1.056,
       "reconfig_class": "3D NV (PCM/VO2)",
       "nonvolatile": true,
-      "suggested_openvino_route": "C/D (heterogéneo/compilado)",
-      "architecture_recommendation": "3D particionado jerárquico, spread-out + manifold/vías térmicas, redundancia/re-mapeo OMCC, integración gradual desde 2.5D"
+      "suggested_openvino_route": "C/D (heterogeneous/compiled)",
+      "architecture_recommendation": "Hierarchically partitioned 3D, spread-out + manifold/thermal vias, OMCC redundancy/remapping, gradual integration from 2.5D"
     },
     {
       "candidate": "H1",
       "profile": "ws",
-      "fit": "alta",
+      "fit": "high",
       "fit_score": 0.967,
       "link_feasible": true,
       "link_margin_db": 9.9,
@@ -272,13 +272,13 @@
       "latency_overhead_x": 1.056,
       "reconfig_class": "3D NV (PCM/VO2)",
       "nonvolatile": true,
-      "suggested_openvino_route": "C/D inicial → B/A con madurez",
-      "architecture_recommendation": "3D particionado jerárquico, spread-out + manifold/vías térmicas, redundancia/re-mapeo OMCC, integración gradual desde 2.5D"
+      "suggested_openvino_route": "C/D initial → B/A with maturity",
+      "architecture_recommendation": "Hierarchically partitioned 3D, spread-out + manifold/thermal vias, OMCC redundancy/remapping, gradual integration from 2.5D"
     },
     {
       "candidate": "H1",
       "profile": "dc",
-      "fit": "alta",
+      "fit": "high",
       "fit_score": 0.987,
       "link_feasible": true,
       "link_margin_db": 9.9,
@@ -297,13 +297,13 @@
       "latency_overhead_x": 1.056,
       "reconfig_class": "3D NV (PCM/VO2)",
       "nonvolatile": true,
-      "suggested_openvino_route": "B/A objetivo (con fallback C en subgrafos mixtos)",
-      "architecture_recommendation": "3D particionado jerárquico, spread-out + manifold/vías térmicas, redundancia/re-mapeo OMCC, integración gradual desde 2.5D"
+      "suggested_openvino_route": "B/A target (with C fallback in mixed subgraphs)",
+      "architecture_recommendation": "Hierarchically partitioned 3D, spread-out + manifold/thermal vias, OMCC redundancy/remapping, gradual integration from 2.5D"
     },
     {
       "candidate": "H4",
       "profile": "edge",
-      "fit": "alta",
+      "fit": "high",
       "fit_score": 0.832,
       "link_feasible": true,
       "link_margin_db": 8.6,
@@ -322,13 +322,13 @@
       "latency_overhead_x": 1.062,
       "reconfig_class": "3D tensor (mixed)",
       "nonvolatile": true,
-      "suggested_openvino_route": "C/D (heterogéneo/compilado)",
-      "architecture_recommendation": "3D particionado jerárquico, spread-out + manifold/vías térmicas, redundancia/re-mapeo OMCC, integración gradual desde 2.5D"
+      "suggested_openvino_route": "C/D (heterogeneous/compiled)",
+      "architecture_recommendation": "Hierarchically partitioned 3D, spread-out + manifold/thermal vias, OMCC redundancy/remapping, gradual integration from 2.5D"
     },
     {
       "candidate": "H4",
       "profile": "ws",
-      "fit": "alta",
+      "fit": "high",
       "fit_score": 0.932,
       "link_feasible": true,
       "link_margin_db": 8.6,
@@ -347,13 +347,13 @@
       "latency_overhead_x": 1.062,
       "reconfig_class": "3D tensor (mixed)",
       "nonvolatile": true,
-      "suggested_openvino_route": "C/D inicial → B/A con madurez",
-      "architecture_recommendation": "3D particionado jerárquico, spread-out + manifold/vías térmicas, redundancia/re-mapeo OMCC, integración gradual desde 2.5D"
+      "suggested_openvino_route": "C/D initial → B/A with maturity",
+      "architecture_recommendation": "Hierarchically partitioned 3D, spread-out + manifold/thermal vias, OMCC redundancy/remapping, gradual integration from 2.5D"
     },
     {
       "candidate": "H4",
       "profile": "dc",
-      "fit": "alta",
+      "fit": "high",
       "fit_score": 0.982,
       "link_feasible": true,
       "link_margin_db": 8.6,
@@ -372,8 +372,8 @@
       "latency_overhead_x": 1.062,
       "reconfig_class": "3D tensor (mixed)",
       "nonvolatile": true,
-      "suggested_openvino_route": "B/A objetivo (con fallback C en subgrafos mixtos)",
-      "architecture_recommendation": "3D particionado jerárquico, spread-out + manifold/vías térmicas, redundancia/re-mapeo OMCC, integración gradual desde 2.5D"
+      "suggested_openvino_route": "B/A target (with C fallback in mixed subgraphs)",
+      "architecture_recommendation": "Hierarchically partitioned 3D, spread-out + manifold/thermal vias, OMCC redundancy/remapping, gradual integration from 2.5D"
     }
   ],
   "openvino_graph_coverage": [

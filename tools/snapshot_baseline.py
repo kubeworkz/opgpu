@@ -11,9 +11,12 @@ capture:
       * for CSV and JSON: the list of numeric values (normalized) and a digest
         of that list, so translation can be checked to change no numbers.
 
-verify:
+verify [--rtol R] [--atol A]:
     Recomputes the snapshot and compares it with the manifest.
-    * numeric digest changes in CSV/JSON are failures (exit 1)
+    * numeric digest changes in CSV/JSON are failures (exit 1). With --rtol or
+      --atol, values are compared elementwise with that tolerance and tiny
+      floating-point differences (for example from a different NumPy/BLAS
+      version) are reported as info, not failures.
     * PNG/SVG figure hash changes are reported as warnings (matplotlib or
       font changes can alter bytes without changing content)
     * non-numeric file changes (e.g. translated Markdown) are reported as info.
@@ -132,7 +135,30 @@ def capture():
           f"{numeric_files} with numbers, {total_numbers} numeric values")
 
 
-def verify():
+def _numbers_valid(p: pathlib.Path):
+    if p.suffix.lower() == ".csv":
+        return extract_csv_numbers(p)
+    return extract_json_numbers(p)
+
+
+def _within_tolerance(old_nums, new_nums, rtol: float, atol: float):
+    if len(old_nums) != len(new_nums):
+        return False, None, None
+    max_abs = 0.0
+    max_rel = 0.0
+    for a_s, b_s in zip(old_nums, new_nums):
+        a, b = float(a_s), float(b_s)
+        if a == b:
+            continue
+        d = abs(a - b)
+        max_abs = max(max_abs, d)
+        max_rel = max(max_rel, d / max(abs(a), abs(b), 1e-300))
+        if d > atol + rtol * max(abs(a), abs(b)):
+            return False, max_abs, max_rel
+    return True, max_abs, max_rel
+
+
+def verify(rtol: float = 0.0, atol: float = 0.0):
     if not MANIFEST.exists():
         print("manifest missing; run 'capture' first")
         return 1
@@ -141,6 +167,7 @@ def verify():
     failures = []
     warnings = []
     infos = []
+    tol_info = []
     for rel in sorted(set(old) | set(new)):
         if rel not in new:
             failures.append(f"missing file: {rel}")
@@ -151,9 +178,21 @@ def verify():
         o, n = old[rel], new[rel]
         if "numeric_digest" in o:
             if o.get("numeric_digest") != n.get("numeric_digest"):
-                failures.append(
-                    f"numeric change: {rel} "
-                    f"(baseline {o.get('numeric_count')} values, now {n.get('numeric_count')})")
+                if (rtol or atol) and "numbers" in o and "numeric_digest" in n:
+                    nums_new = _numbers_valid(ROOT / rel)
+                    ok, max_abs, max_rel = _within_tolerance(o["numbers"], nums_new, rtol, atol)
+                    if ok:
+                        tol_info.append(f"tiny numeric difference within tolerance: {rel} "
+                                        f"(max_abs={max_abs:.2e}, max_rel={max_rel:.2e})")
+                    else:
+                        failures.append(
+                            f"numeric change beyond tolerance: {rel} "
+                            f"(baseline {o.get('numeric_count')} values, now {n.get('numeric_count')}, "
+                            f"max_abs={max_abs}, max_rel={max_rel})")
+                else:
+                    failures.append(
+                        f"numeric change: {rel} "
+                        f"(baseline {o.get('numeric_count')} values, now {n.get('numeric_count')})")
             if o["sha256"] != n["sha256"]:
                 infos.append(f"text/bytes changed (numbers match): {rel}")
         elif rel.lower().endswith((".png", ".svg")):
@@ -162,6 +201,8 @@ def verify():
         else:
             if o["sha256"] != n["sha256"]:
                 infos.append(f"file changed: {rel}")
+    if tol_info:
+        infos.extend(tol_info)
     print(f"verify: {len(failures)} failure(s), {len(warnings)} warning(s), {len(infos)} info")
     for m in failures:
         print("  FAIL ", m)
@@ -173,13 +214,25 @@ def verify():
 
 
 def main() -> int:
-    if len(sys.argv) != 2 or sys.argv[1] not in ("capture", "verify"):
+    args = sys.argv[1:]
+    if not args or args[0] not in ("capture", "verify"):
         print(__doc__)
         return 2
-    if sys.argv[1] == "capture":
+    if args[0] == "capture":
         capture()
         return 0
-    return verify()
+    rtol = atol = 0.0
+    rest = args[1:]
+    i = 0
+    while i < len(rest):
+        if rest[i] == "--rtol" and i + 1 < len(rest):
+            rtol = float(rest[i + 1]); i += 2
+        elif rest[i] == "--atol" and i + 1 < len(rest):
+            atol = float(rest[i + 1]); i += 2
+        else:
+            print(f"unknown argument: {rest[i]}")
+            return 2
+    return verify(rtol=rtol, atol=atol)
 
 
 if __name__ == "__main__":
