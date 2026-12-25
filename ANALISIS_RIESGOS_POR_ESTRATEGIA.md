@@ -1,177 +1,177 @@
-# OPGPU — Análisis de riesgos, estado del arte y mitigaciones por estrategia
+# OPGPU — Risk analysis, state of the art, and mitigations by strategy
 
-> **Fecha:** 2026-11-19
-> **Alcance:** trabajo conceptual/simulado (S1–S4). No son mediciones, ni BOM, ni FTO, ni garantía de rendimiento/fabricación. Las estimaciones numéricas provienen de los modelos del repositorio `open-photonic-gpu` (commit `499b613`, rama `main`).
-> **Autores/titulares referenciados:** eremosisima; Contreras, Francisco Javier (sujeto a confirmación de consentimiento/CC0).
+> **Date:** 2026-11-19
+> **Scope:** conceptual/simulated work (S1–S4). These are not measurements, a BOM, FTO, or a guarantee of performance/fabrication. Numerical estimates come from the models in the `open-photonic-gpu` repository (commit `499b613`, branch `main`).
+> **Authors/rights holders referenced:** eremosisima; Contreras, Francisco Javier (subject to confirmation of consent/CC0).
 
 ---
 
-## 0. Resumen comparativo de riesgo
+## 0. Comparative risk summary
 
-**Actualización 2026-11-19 (v0.9-disaggregated):** arquitectura revisada a "transceptor PCIe + módulo fotónico remoto por fibra con refrigeración líquida". Esto resuelve el riesgo térmico como limitante principal y relaja el factor forma.
+**2026-11-19 update (v0.9-disaggregated):** architecture revised to "PCIe transceiver + remote photonic module over fiber with liquid cooling". This resolves the thermal risk as the main limit and relaxes the form factor.
 
-| Candidato | Dimensión | Viabilidad actual (S4) | Yield efectivo (mejor ruta) | Riesgo global estimado | Probabilidad de éxito E2E (conceptual, 0–1) | Prioridad recomendada |
+| Candidate | Dimension | Current viability (S4) | Effective yield (best route) | Estimated overall risk | E2E success probability (conceptual, 0–1) | Recommended priority |
 |---|---|---:|---:|:---:|:---:|---:|
-| **H3** Open WDM-PCM | 2.5D | 0.676 | 0.86 | **Moderado-bajo** | **0.70–0.85** ↑ | **P1 (base)** |
-| **G3** Membrana PCM+EO | 2.5D | 0.630 | 0.89 | **Moderado** | **0.60–0.75** ↑ | P1 (balance) |
-| **G2** Membrana EO | 2.5D | 0.656 | 0.90 | **Moderado** | **0.55–0.70** ↑ | P1 (velocidad) |
-| **H1** Brush NV 3D | 3D | 0.531 | 0.78 | **Alto** | **0.35–0.55** ↑ | P1 tras validar 2.5D |
-| **H4** Tensor volumétrico 3D | 3D | 0.484 | 0.74 | **Muy alto** | **0.25–0.45** ↑ | P1 tras H1 |
+| **H3** Open WDM-PCM | 2.5D | 0.676 | 0.86 | **Moderate-low** | **0.70–0.85** ↑ | **P1 (base)** |
+| **G3** PCM+EO Membrane | 2.5D | 0.630 | 0.89 | **Moderate** | **0.60–0.75** ↑ | P1 (balance) |
+| **G2** EO Membrane | 2.5D | 0.656 | 0.90 | **Moderate** | **0.55–0.70** ↑ | P1 (speed) |
+| **H1** Brush NV 3D | 3D | 0.531 | 0.78 | **High** | **0.35–0.55** ↑ | P1 after validating 2.5D |
+| **H4** 3D volumetric tensor | 3D | 0.484 | 0.74 | **Very high** | **0.25–0.45** ↑ | P1 after H1 |
 
-*Probabilidades orientativas (conceptuales): combinan yield modelado, viabilidad de integración, madurez de plataforma, riesgo térmico, alineación 3D, FTO y dependencia de proceso. Las probabilidades aumentaron ~10–15% con arquitectura disaggregated (térmica resuelta, factor forma relajado). No son predicciones estadísticas.*
+*Orientational (conceptual) probabilities: they combine modeled yield, integration viability, platform maturity, thermal risk, 3D alignment, FTO, and process dependency. Probabilities increased by ~10–15% with the disaggregated architecture (thermal resolved, form factor relaxed). They are not statistical predictions.*
 
 ---
 
 ## 1. H3 — Open WDM-PCM (A1+G1+B3, 2.5D)
 
-**Perfil:** ruta base de menor riesgo. Pasivos dieléctricos + referencia A1, NV, menor dependencia EO/RF sensible, acceso abierto.
+**Profile:** lowest-risk base route. Dielectric passives + A1 reference, NV, lower dependence on sensitive EO/RF, open access.
 
-**Cambio con arquitectura disaggregated:** el módulo fotónico H3 ahora reside en un módulo remoto con refrigeración líquida (cold plate o inmersión). Esto resuelve el riesgo térmico como limitante principal: duty-cycle PCM factible sube de ~0.12 a **0.5–1.0** (escritura continua sin violar margen VO2). Yield mejora (chip más grande o múltiples chips pequeños interconectados ópticamente). Acoplamiento fibra-chip con lentes/GRIN permite margen ±5 µm (IL 0.5–1.5 dB vs 2–5 dB en tarjeta PCIe).
+**Change with the disaggregated architecture:** the H3 photonic module now resides in a remote module with liquid cooling (cold plate or immersion). This resolves the thermal risk as the main limit: feasible PCM duty cycle rises from ~0.12 to **0.5–1.0** (continuous writing without violating the VO2 margin). Yield improves (larger chip or multiple small optically interconnected chips). Fiber-chip coupling with lenses/GRIN allows ±5 µm margin (IL 0.5–1.5 dB vs 2–5 dB on a PCIe card).
 
-### Principales riesgos
-| # | Riesgo | Categoría | Impacto | Prob. | Mitigación | Estado del arte |
+### Main risks
+| # | Risk | Category | Impact | Prob. | Mitigation | State of the art |
 |---|---|---|---:|---:|---|---|
-| 1 | **Térmica: escrituras PCM (~300 °C) afectan anillos/VO2 vecinos** | Térmica | **Bajo** (resuelto) | Baja | **Refrigeración líquida en módulo remoto** (cold plate/Fluorinert), duty-cycle 0.5–1.0 factible, secuenciado OMCC opcional. | Térmica era el limitante principal en tarjeta integrada. Con refrigeración líquida, el margen VO2 se mantiene incluso con escritura PCM continua. |
-| 2 | **Deriva térmica de resonadores (anillos/WDM)** | Óptica/fase | Medio | Media | Calibración en lazo cerrado (A/B); diseño robusto a dn/dT (~80 pm/K). | Sintonía térmica de anillos es conocida; estabilización activa usada en PICs comerciales, pero consume potencia. |
-| 3 | **Endurance PCM (ciclos hasta degradación)** | Fiabilidad | Medio | Baja-Media | Weight-stationary (baja fracción de reescritura); wear-leveling/re-mapeo OMCC. | PCM fotónica reporta ~10⁶ ciclos (modelo usado); suficiente para inferencia, limitada para entrenamiento continuo. |
-| 4 | **IL acumulado y pérdida de enlace** | Óptica | Medio | Baja | MZIs + bancos WDM; IL modelado ~10.4 dB con margen de enlace ≥10.6 dB (S1). | PIs con IL ≤10 dB son factibles; el margen se reduce con cruces y longitud. |
-| 5 | **Variabilidad de proceso (n, d, acoplamientos)** | Fabricación | Medio | Media | Monte Carlo + ECC + spares (S4: yield efectivo 0.86 con optimización). | 2.5D con procesos SiPh estándar (foundry abierta) es maduro; variabilidad de PCM es el factor dominante. |
-| 6 | **FTO / patentes de terceros (PCM fotónica, WDM banks)** | Legal/IP | Medio | Media | Divulgación defensiva (TDCommons, Zenodo, GitHub), arquitectura abierta, uso de referencias públicas (A1, B3). | Existe IP activa en PCM fotónica y resonadores; la apertura + prior art reduce riesgo pero no lo elimina. |
-| 7 | **Escalado a WS/DC (más módulos)** | Sistema | Bajo | Baja | Plataforma común PCIe/DMA + colas OMCC (S3). | Escalado multi-chip con PCIe/Gen4 es conocido; latencia E2E modelada 0.16–12 ms por carga. |
+| 1 | **Thermal: PCM writes (~300 °C) affect neighboring rings/VO2** | Thermal | **Low** (resolved) | Low | **Liquid cooling in the remote module** (cold plate/Fluorinert), duty cycle 0.5–1.0 feasible, optional OMCC sequencing. | Thermal was the main limit on an integrated card. With liquid cooling, the VO2 margin holds even with continuous PCM writing. |
+| 2 | **Thermal drift of resonators (rings/WDM)** | Optical/phase | Medium | Medium | Closed-loop calibration (A/B); design robust to dn/dT (~80 pm/K). | Thermal tuning of rings is well known; active stabilization is used in commercial PICs, but it consumes power. |
+| 3 | **PCM endurance (cycles until degradation)** | Reliability | Medium | Low-Medium | Weight-stationary (low rewrite fraction); OMCC wear-leveling/re-mapping. | Photonic PCM is reported at ~10⁶ cycles (model used); sufficient for inference, limited for continuous training. |
+| 4 | **Accumulated IL and link loss** | Optical | Medium | Low | MZIs + WDM banks; modeled IL ~10.4 dB with link margin ≥10.6 dB (S1). | PICs with IL ≤10 dB are feasible; the margin shrinks with crossings and length. |
+| 5 | **Process variability (n, d, couplings)** | Fabrication | Medium | Medium | Monte Carlo + ECC + spares (S4: effective yield 0.86 with optimization). | 2.5D with standard SiPh processes (open foundry) is mature; PCM variability is the dominant factor. |
+| 6 | **FTO / third-party patents (photonic PCM, WDM banks)** | Legal/IP | Medium | Medium | Defensive disclosure (TDCommons, Zenodo, GitHub), open architecture, use of public references (A1, B3). | Active IP exists in photonic PCM and resonators; openness + prior art reduces risk but does not eliminate it. |
+| 7 | **Scaling to WS/DC (more modules)** | System | Low | Low | Common PCIe/DMA platform + OMCC queues (S3). | Multi-chip scaling with PCIe/Gen4 is well known; modeled E2E latency 0.16–12 ms per workload. |
 
-**Atenuación de señales (riesgo óptico):**
-- IL total ruta: **~10.4 dB** (modelo S1). Principal fuente: cruces, acoplamientos, propagación.
-- ER objetivo: **≥10 dB** para BER ≤1e-9 con láser ≥8 dBm (S1 sensitivity).
-- SNR medio modelado: **~13.2 dB** (p5: 12.6 dB); calibración en lazo cerrado recupera margen.
-- Pérdida dominante en peor caso: térmica cruzada entre celdas PCM y anillos vecinos.
+**Signal attenuation (optical risk):**
+- Total path IL: **~10.4 dB** (S1 model). Main source: crossings, couplings, propagation.
+- Target ER: **≥10 dB** for BER ≤1e-9 with laser ≥8 dBm (S1 sensitivity).
+- Modeled average SNR: **~13.2 dB** (p5: 12.6 dB); closed-loop calibration recovers margin.
+- Dominant loss in the worst case: cross-thermal coupling between PCM cells and neighboring rings.
 
 ---
 
-## 2. G3 — Membrana PCM+EO híbrida (2.5D)
+## 2. G3 — Hybrid PCM+EO membrane (2.5D)
 
-**Perfil:** equilibrio NV + ajuste rápido. Co-integración PCM (NV) + EO (trim/reconfig rápida).
+**Profile:** balance of NV + fast tuning. PCM (NV) co-integration + EO (fast trim/reconfiguration).
 
-### Principales riesgos
-| # | Riesgo | Categoría | Impacto | Prob. | Mitigación | Estado del arte |
+### Main risks
+| # | Risk | Category | Impact | Prob. | Mitigation | State of the art |
 |---|---|---|---:|---:|---|---|
-| 1 | **Co-integración térmica PCM/EO (aislamiento local)** | Térmica/fabricación | Alto | Media-Alta | Trenches locales, duty-cycled writes, secuenciado OMCC; aislamiento entre zonas PCM y EO. | Membranas híbridas PCM+EO son emergentes; co-integración monolítica reportada en prototipos, pero térmica PCM sigue siendo limitante. |
-| 2 | **Degradación cruzada PCM→EO (estrés térmico en materiales EO)** | Fiabilidad | Alto | Media | Secuenciado estricto, buffers térmicos, caracterización de deriva post-escritura. | Materiales EO (p. ej. LiNbO3 thin-film, polímeros) son sensibles a 300 °C; compatibilidad depende de stack. |
-| 3 | **IL mayor que H3 (rutas híbridas más complejas)** | Óptica | Medio | Media | Diseño de acopladores optimizado; IL modelado ~7.1 dB (mejor que H3 en ruta directa). | Membranas delgadas reducen longitud efectiva; acoplamientos fibra-chip siguen siendo reto en PICs. |
-| 4 | **Repetibilidad multinivel PCM** | Fiabilidad | Medio | Media | Calibración en lazo cerrado, niveles cuantizados, ECC. | Multinivel PCM fotónica reportada experimentalmente (4–5 bits/celda en demostradores); repetibilidad a largo plazo aún en estudio. |
-| 5 | **Yield de proceso (variabilidad híbrida)** | Fabricación | Medio | Media | Optimización (EO trim + scheduling PCM + improved coupling): yield efectivo 0.89 (S4). | Procesos híbridos (SiPh + PCM + EO) requieren más pasos y metrología; yield típico menor que SiPh puro. |
-| 6 | **FTO / IP en EO thin-film (LiNbO3, BaTiO3, polímeros)** | Legal/IP | Medio | Media | Uso de plataformas abiertas (A1/G1) + divulgación defensiva. | LiNbO3 thin-film tiene IP activa; polímeros EO y BaTiO3 tienen menos restricciones pero madurez variable. |
-| 7 | **Dependencia de drivers EO/RF** | Sistema | Bajo-Medio | Media | Plataforma común; drivers discretos o integrados según volumen. | Drivers EO de alta velocidad son comerciales pero costosos; integración monolítica es investigación activa. |
+| 1 | **PCM/EO thermal co-integration (local isolation)** | Thermal/fabrication | High | Medium-High | Local trenches, duty-cycled writes, OMCC sequencing; isolation between PCM and EO zones. | Hybrid PCM+EO membranes are emerging; monolithic co-integration is reported in prototypes, but PCM thermal behavior remains a limit. |
+| 2 | **Cross degradation PCM→EO (thermal stress on EO materials)** | Reliability | High | Medium | Strict sequencing, thermal buffers, post-write drift characterization. | EO materials (e.g. thin-film LiNbO3, polymers) are sensitive to 300 °C; compatibility depends on the stack. |
+| 3 | **Higher IL than H3 (more complex hybrid routes)** | Optical | Medium | Medium | Optimized coupler design; modeled IL ~7.1 dB (better than H3 on the direct route). | Thin membranes reduce effective length; fiber-chip couplings remain a challenge in PICs. |
+| 4 | **PCM multilevel repeatability** | Reliability | Medium | Medium | Closed-loop calibration, quantized levels, ECC. | Photonic multilevel PCM is reported experimentally (4–5 bits/cell in demonstrators); long-term repeatability is still under study. |
+| 5 | **Process yield (hybrid variability)** | Fabrication | Medium | Medium | Optimization (EO trim + PCM scheduling + improved coupling): effective yield 0.89 (S4). | Hybrid processes (SiPh + PCM + EO) need more steps and metrology; typical yield is lower than pure SiPh. |
+| 6 | **FTO / IP in EO thin-film (LiNbO3, BaTiO3, polymers)** | Legal/IP | Medium | Medium | Use of open platforms (A1/G1) + defensive disclosure. | Thin-film LiNbO3 has active IP; EO polymers and BaTiO3 have fewer restrictions but variable maturity. |
+| 7 | **Dependence on EO/RF drivers** | System | Low-Medium | Medium | Common platform; discrete or integrated drivers depending on volume. | High-speed EO drivers are commercial but expensive; monolithic integration is active research. |
 
-**Atenuación de señales:**
-- IL total ruta: **~7.1 dB** (mejor que H3).
-- ER objetivo: **≥10 dB**, láser ≥4 dBm (S1).
-- SNR medio modelado: **~14.8 dB** (p5: 14.1 dB); mejor margen que H3.
-- Principal pérdida: acoplamiento híbrido y cruces PCM↔EO.
+**Signal attenuation:**
+- Total path IL: **~7.1 dB** (better than H3).
+- Target ER: **≥10 dB**, laser ≥4 dBm (S1).
+- Modeled average SNR: **~14.8 dB** (p5: 14.1 dB); better margin than H3.
+- Main loss: hybrid coupling and PCM↔EO crossings.
 
 ---
 
-## 3. G2 — Membrana EO sintonizada (2.5D)
+## 3. G2 — Tuned EO membrane (2.5D)
 
-**Perfil:** máxima velocidad de reconfiguración (EO, ps–ns). Sin escritura PCM 300 °C. Capacidad NV limitada.
+**Profile:** maximum reconfiguration speed (EO, ps–ns). No 300 °C PCM writing. Limited NV capacity.
 
-### Principales riesgos
-| # | Riesgo | Categoría | Impacto | Prob. | Mitigación | Estado del arte |
+### Main risks
+| # | Risk | Category | Impact | Prob. | Mitigation | State of the art |
 |---|---|---|---:|---:|---|---|
-| 1 | **Persistencia NV limitada (volatilidad EO)** | Memoria | Alto | Alta | Refresco M2 (VO2), buffer externo, weight-stationary con reload periódico. | EO es intrínsecamente volátil; persistencia depende de arquitectura de refresco. |
-| 2 | **Dependencia de plataforma/driver EO** | Sistema/Fabricación | Alto | Media | Plataforma común; drivers comerciales o discretos; aislamiento modular. | LiNbO3 thin-film, polímeros EO, BaTiO3: madurez y coste variables. |
-| 3 | **Consumo de drivers EO/RF a alta velocidad** | Energía | Medio | Media | Diseño de bajo consumo, duty-cycle, batching. | Drivers EO de alta velocidad consumen significativo; optimización activa en PICs. |
-| 4 | **Estabilidad de resonadores bajo sintonía EO** | Óptica | Medio | Media | EO trim + resonator stabilization + spare channels (S4); yield efectivo 0.90. | Sintonía EO de resonadores es bien estudiada; deriva por envejecimiento/temperatura requiere calibración. |
-| 5 | **IL y acoplamiento en membranas EO** | Óptica | Medio | Baja-Media | Diseño de acopladores; IL modelado ~6.7 dB (mejor entre candidatos). | Membranas EO delgadas tienen acoplamiento eficiente en demostradores; escalado industrial en progreso. |
-| 6 | **FTO / IP en LiNbO3 thin-film y drivers EO** | Legal/IP | Medio | Media | Plataformas alternativas (polímeros EO) + divulgación defensiva. | IP activa en LiNbO3 thin-film (procesos patentados); polímeros EO tienen menos restricciones. |
-| 7 | **Sensibilidad a ruido de fase/jitter en alta velocidad** | Óptica/sistema | Medio | Media | Diseño de margen, calibración, ECC. | Ruido de fase en moduladores EO de alta velocidad es conocido; mitigación con diseño y calibración. |
+| 1 | **Limited NV persistence (EO volatility)** | Memory | High | High | M2 refresh (VO2), external buffer, weight-stationary with periodic reload. | EO is intrinsically volatile; persistence depends on the refresh architecture. |
+| 2 | **Dependence on EO platform/driver** | System/Fabrication | High | Medium | Common platform; commercial or discrete drivers; modular isolation. | Thin-film LiNbO3, EO polymers, BaTiO3: variable maturity and cost. |
+| 3 | **EO/RF driver power at high speed** | Energy | Medium | Medium | Low-power design, duty cycle, batching. | High-speed EO drivers consume significant power; active optimization in PICs. |
+| 4 | **Resonator stability under EO tuning** | Optical | Medium | Medium | EO trim + resonator stabilization + spare channels (S4); effective yield 0.90. | EO tuning of resonators is well studied; aging/temperature drift requires calibration. |
+| 5 | **IL and coupling in EO membranes** | Optical | Medium | Low-Medium | Coupler design; modeled IL ~6.7 dB (best among candidates). | Thin EO membranes have efficient coupling in demonstrators; industrial scaling is in progress. |
+| 6 | **FTO / IP in thin-film LiNbO3 and EO drivers** | Legal/IP | Medium | Medium | Alternative platforms (EO polymers) + defensive disclosure. | Active IP in thin-film LiNbO3 (patented processes); EO polymers have fewer restrictions. |
+| 7 | **Sensitivity to phase noise/jitter at high speed** | Optical/system | Medium | Medium | Margin design, calibration, ECC. | Phase noise in high-speed EO modulators is well known; mitigation through design and calibration. |
 
-**Atenuación de señales:**
-- IL total ruta: **~6.7 dB** (mejor entre candidatos 2.5D).
-- ER objetivo: **≥10 dB**, láser ≥4 dBm (S1).
-- SNR medio modelado: **~13.5–14 dB** (depende de configuración EO).
-- Principal ventaja: sin pérdida térmica PCM; principal debilidad: volatilidad.
+**Signal attenuation:**
+- Total path IL: **~6.7 dB** (best among 2.5D candidates).
+- Target ER: **≥10 dB**, laser ≥4 dBm (S1).
+- Modeled average SNR: **~13.5–14 dB** (depends on EO configuration).
+- Main advantage: no PCM thermal loss; main weakness: volatility.
 
 ---
 
 ## 4. H1 — Membrane-Brush NV 3D (A1+G3+3D)
 
-**Perfil:** alta capacidad volumétrica NV. Mayor riesgo por integración 3D, alineación, térmica y yield.
+**Profile:** high volumetric NV capacity. Higher risk due to 3D integration, alignment, thermal behavior, and yield.
 
-### Principales riesgos
-| # | Riesgo | Categoría | Impacto | Prob. | Mitigación | Estado del arte |
+### Main risks
+| # | Risk | Category | Impact | Prob. | Mitigation | State of the art |
 |---|---|---|---:|---:|---|---|
-| 1 | **Integración 3D (alineación interplano, yield por plano)** | Fabricación | Muy alto | Alta | Modular 3D partitioning + re-mapping spares + thermal vias/manifold; proceso mejorado (metrología/calibrada). | 3D photonic integration es investigación activa; demostradores limitados, yield y alineación son retos principales. |
-| 2 | **Extracción de calor 3D (manifold, secuenciado estricto)** | Térmica | Muy alto | Alta | Strict OMCC sequencing + vertical/lateral isolation + manifold cooling; duty ≤0.12 en peor caso (S1). | Disipación 3D es limitante conocida en electrónica y fotónica; manifold cooling es solución emergente. |
-| 3 | **IL acumulado por planos (cruces, vías, longitud)** | Óptica | Alto | Alta | Diseño de rutas cortas, acopladores eficientes; IL modelado ~11.1 dB. | IL en 3D crece con planos; demostradores reportan 10–15 dB en stacks simples. |
-| 4 | **Yield efectivo bajo en baseline (0.796)** | Fabricación | Alto | Alta | Proceso mejorado + optimización: yield efectivo 0.78 (S4, aún bajo vs 2.5D). | Yield en 3D fotónica es típicamente menor que 2.5D; requiere control de proceso estricto. |
-| 5 | **Crosstalk térmico/óptico entre planos** | Térmica/óptica | Alto | Media-Alta | Aislamiento vertical/lateral, secuenciado, layout spread-out. | Crosstalk 3D es reportado en literatura; mitigación con diseño y espaciado. |
-| 6 | **FTO / IP en integración 3D fotónica** | Legal/IP | Medio | Media | Divulgación defensiva, uso de referencias abiertas. | 3D integration tiene IP activa en empaquetado y procesos; menos en arquitecturas específicas. |
-| 7 | **Empaquetado y termomecánica (CTE, estrés)** | Fabricación | Medio | Media | Diseño de CTE匹配, buffers, caracterización. | Empaquetado 3D fotónico es reto industrial; soluciones en progreso. |
+| 1 | **3D integration (inter-plane alignment, yield per plane)** | Fabrication | Very high | High | Modular 3D partitioning + re-mapping spares + thermal vias/manifold; improved (metrology/calibrated) process. | 3D photonic integration is active research; limited demonstrators, yield and alignment are the main challenges. |
+| 2 | **3D heat extraction (manifold, strict sequencing)** | Thermal | Very high | High | Strict OMCC sequencing + vertical/lateral isolation + manifold cooling; duty ≤0.12 in the worst case (S1). | 3D dissipation is a known limit in electronics and photonics; manifold cooling is an emerging solution. |
+| 3 | **Accumulated IL across planes (crossings, vias, length)** | Optical | High | High | Short route design, efficient couplers; modeled IL ~11.1 dB. | IL in 3D grows with the number of planes; demonstrators report 10–15 dB in simple stacks. |
+| 4 | **Low effective yield in baseline (0.796)** | Fabrication | High | High | Improved process + optimization: effective yield 0.78 (S4, still low vs 2.5D). | Yield in 3D photonics is typically lower than 2.5D; it requires strict process control. |
+| 5 | **Thermal/optical crosstalk between planes** | Thermal/optical | High | Medium-High | Vertical/lateral isolation, sequencing, spread-out layout. | 3D crosstalk is reported in the literature; mitigation through design and spacing. |
+| 6 | **FTO / IP in 3D photonic integration** | Legal/IP | Medium | Medium | Defensive disclosure, use of open references. | 3D integration has active IP in packaging and processes; less in specific architectures. |
+| 7 | **Packaging and thermomechanics (CTE, stress)** | Fabrication | Medium | Medium | CTE matching design, buffers, characterization. | 3D photonic packaging is an industrial challenge; solutions are in progress. |
 
-**Atenuación de señales:**
-- IL total ruta: **~11.1 dB** (mayor que 2.5D).
-- ER objetivo: **≥10 dB**, láser ≥8 dBm (S1).
-- SNR medio modelado: **~11.3 dB** (p5: 10.5 dB); menor margen que 2.5D.
-- Principal pérdida: cruces interplano y longitud acumulada.
+**Signal attenuation:**
+- Total path IL: **~11.1 dB** (higher than 2.5D).
+- Target ER: **≥10 dB**, laser ≥8 dBm (S1).
+- Modeled average SNR: **~11.3 dB** (p5: 10.5 dB); lower margin than 2.5D.
+- Main loss: inter-plane crossings and accumulated length.
 
 ---
 
 ## 5. H4 — Volumetric Tensor Membrane (G2/G3+F2+A1, 3D)
 
-**Perfil:** techo de capacidad/throughput. Mayor riesgo y sensibilidad de proceso. Integración muy exigente.
+**Profile:** capacity/throughput ceiling. Highest risk and process sensitivity. Very demanding integration.
 
-### Principales riesgos
-| # | Riesgo | Categoría | Impacto | Prob. | Mitigación | Estado del arte |
+### Main risks
+| # | Risk | Category | Impact | Prob. | Mitigation | State of the art |
 |---|---|---|---:|---:|---|---|
-| 1 | **Integración 3D compleja (híbrida: G2/G3+F2+A1)** | Fabricación | Muy alto | Muy alta | Hierarchical partitioning + alignment/calibration loops + higher redundancy; pilot-line stabilized. | Integración híbrida 3D (EO+PCM+diffractiva) no tiene demostradores maduros; es exploratoria. |
-| 2 | **Térmica distribuida y activa (múltiples fuentes)** | Térmica | Muy alto | Muy alta | Aggressive sequencing + high-capacity spreading/manifold + active stabilization; duty ≤0.18 spread-out (S1). | Disipación en stacks híbridos es limitante crítico; active stabilization consume potencia. |
-| 3 | **IL muy alto (rutas complejas, difractiva)** | Óptica | Muy alto | Alta | Diseño optimizado; IL modelado ~12.4 dB (mayor entre candidatos). | IL en sistemas difractivos 3D es alto; eficiencia de funciones difractivas depende de fabricación. |
-| 4 | **Yield efectivo muy bajo en baseline (0.592)** | Fabricación | Muy alto | Muy alta | Pilot-line stabilized + optimización: yield efectivo 0.74 (S4, aún bajo). | Yield en 3D híbrido es típicamente muy bajo; requiere control de proceso de vanguardia. |
-| 5 | **Alineación/calibración multi-eje** | Fabricación/sistema | Alto | Alta | Calibration loops + metrología; redundancia (26% área). | Alineación sub-micrométrica en 3D es reto; metrología avanzada necesaria. |
-| 6 | **Sensibilidad a variabilidad de proceso** | Fabricación | Alto | Alta | Proceso pilot-line stabilized; redundancia, ECC, re-mapeo. | Variabilidad en procesos híbridos 3D es alta; control estadístico necesario. |
-| 7 | **FTO / IP en difractiva 3D y metasuperficies** | Legal/IP | Medio-Alto | Media | Divulgación defensiva, uso de referencias abiertas. | Metasuperficies/diffractiva tienen IP activa; arquitecturas específicas pueden tener restricciones. |
-| 8 | **H4 no alcanza umbral BER en barrido láser/ER (modelo)** | Óptica/sistema | Alto | Media | Requiere mayor ER, láser más potente, calibración fina; validación con mediciones. | Modelo S1 indica H4 no alcanza BER ≤1e-9 en barrido nominal; requiere optimización. |
+| 1 | **Complex 3D integration (hybrid: G2/G3+F2+A1)** | Fabrication | Very high | Very high | Hierarchical partitioning + alignment/calibration loops + higher redundancy; pilot-line stabilized. | Hybrid 3D integration (EO+PCM+diffractive) has no mature demonstrators; it is exploratory. |
+| 2 | **Distributed and active thermal load (multiple sources)** | Thermal | Very high | Very high | Aggressive sequencing + high-capacity spreading/manifold + active stabilization; duty ≤0.18 spread-out (S1). | Dissipation in hybrid stacks is a critical limit; active stabilization consumes power. |
+| 3 | **Very high IL (complex routes, diffractive)** | Optical | Very high | High | Optimized design; modeled IL ~12.4 dB (highest among candidates). | IL in 3D diffractive systems is high; efficiency of diffractive functions depends on fabrication. |
+| 4 | **Very low effective yield in baseline (0.592)** | Fabrication | Very high | Very high | Pilot-line stabilized + optimization: effective yield 0.74 (S4, still low). | Yield in hybrid 3D is typically very low; it requires state-of-the-art process control. |
+| 5 | **Multi-axis alignment/calibration** | Fabrication/system | High | High | Calibration loops + metrology; redundancy (26% area). | Sub-micrometer alignment in 3D is a challenge; advanced metrology is needed. |
+| 6 | **Sensitivity to process variability** | Fabrication | High | High | Pilot-line stabilized process; redundancy, ECC, re-mapping. | Variability in hybrid 3D processes is high; statistical control is needed. |
+| 7 | **FTO / IP in 3D diffractive and metasurfaces** | Legal/IP | Medium-High | Medium | Defensive disclosure, use of open references. | Metasurfaces/diffractives have active IP; specific architectures may have restrictions. |
+| 8 | **H4 does not reach the BER threshold in the laser/ER sweep (model)** | Optical/system | High | Medium | Requires higher ER, a more powerful laser, fine calibration; validation with measurements. | The S1 model indicates H4 does not reach BER ≤1e-9 in the nominal sweep; it requires optimization. |
 
-**Atenuación de señales:**
-- IL total ruta: **~12.4 dB** (mayor entre candidatos).
-- ER objetivo: **≥10 dB**, pero **H4 no alcanza umbral BER ≤1e-9** en barrido nominal (S1 sensitivity); requiere ER mayor, láser ≥10 dBm o calibración avanzada.
-- SNR medio modelado: **~10.5 dB** (p5: 9.6 dB); menor margen.
-- Principal pérdida: rutas complejas, difractiva, cruces 3D.
+**Signal attenuation:**
+- Total path IL: **~12.4 dB** (highest among candidates).
+- Target ER: **≥10 dB**, but **H4 does not reach the BER ≤1e-9 threshold** in the nominal sweep (S1 sensitivity); it requires higher ER, laser ≥10 dBm, or advanced calibration.
+- Modeled average SNR: **~10.5 dB** (p5: 9.6 dB); lower margin.
+- Main loss: complex routes, diffractive elements, 3D crossings.
 
 ---
 
-## 6. Riesgos transversales (todas las estrategias)
+## 6. Cross-cutting risks (all strategies)
 
-| # | Riesgo transversal | Categoría | Impacto | Prob. | Mitigación global |
+| # | Cross-cutting risk | Category | Impact | Prob. | Global mitigation |
 |---|---|---|---:|---:|---|
-| T1 | **Sin validación experimental (S1–S4 son simulaciones)** | Metodológico | Alto | 1.0 | Transición E1–E4 con metrología; recalibración de modelos. |
-| T2 | **Dependencia de proceso/foundry no definida** | Fabricación | Alto | Alta | Definir proceso objetivo (SiPh abierto, foundry comercial); caracterización E1. |
-| T3 | **FTO no garantizado (patentes de terceros)** | Legal/IP | Alto | Media | Divulgación defensiva (TDCommons, Zenodo, GitHub), prior art, búsqueda FTO específica antes de fabricación. |
-| T4 | **Sin BOM/coste real (estimaciones conceptuales)** | Económico | Medio | Alta | Definir BOM, volumen, cadena de suministro; cotización con foundries/fabricantes. |
-| T5 | **Sin certificación/compliance (laser safety, EMC, etc.)** | Regulatorio | Medio | Media | Evaluación de riesgos, EPP, compliance normativo en laboratorio/fabricación. |
-| T6 | **CC0 no efectiva aún (pendiente consentimiento titulares)** | Legal/IP | Medio | Media | Confirmar consentimiento, ejecutar `PUBLIC_DOMAIN_DEDICATION.md`. |
-| T7 | **Sin FEM 3D transitorio / FDTD / RTL real** | Técnico | Medio | Alta | Herramientas externas; validación con simuladores comerciales/académicos. |
-| T8 | **Escalado de sistema (colas, batching, partición OpenVINO)** | Sistema | Medio | Media | S3 modelado; validación con trazas reales de kernels (GEMM/conv/attention). |
+| T1 | **No experimental validation (S1–S4 are simulations)** | Methodological | High | 1.0 | E1–E4 transition with metrology; model recalibration. |
+| T2 | **Undefined process/foundry dependency** | Fabrication | High | High | Define the target process (open SiPh, commercial foundry); E1 characterization. |
+| T3 | **FTO not guaranteed (third-party patents)** | Legal/IP | High | Medium | Defensive disclosure (TDCommons, Zenodo, GitHub), prior art, specific FTO search before fabrication. |
+| T4 | **No real BOM/cost (conceptual estimates)** | Economic | Medium | High | Define BOM, volume, supply chain; quotes from foundries/manufacturers. |
+| T5 | **No certification/compliance (laser safety, EMC, etc.)** | Regulatory | Medium | Medium | Risk assessment, PPE, regulatory compliance in laboratory/fabrication. |
+| T6 | **CC0 not yet effective (pending rights-holder consent)** | Legal/IP | Medium | Medium | Confirm consent, execute `PUBLIC_DOMAIN_DEDICATION.md`. |
+| T7 | **No transient 3D FEM / FDTD / real RTL** | Technical | Medium | High | External tools; validation with commercial/academic simulators. |
+| T8 | **System scaling (queues, batching, OpenVINO partitioning)** | System | Medium | Medium | S3 modeled; validation with real kernel traces (GEMM/conv/attention). |
 
 ---
 
-## 7. Recomendaciones de priorización
+## 7. Prioritization recommendations
 
-1. **H3 (base):** menor riesgo global, mayor viabilidad, acceso abierto. Iniciar E1 con H3 para cerrar S1–S4 con datos medidos.
-2. **G3/G2 (balance/velocidad):** madurar en paralelo con H3; aislamiento modular de dependencias EO/RF.
-3. **H1/H4 (capacidad 3D):** solo tras validar 2.5D (H3/G3) y madurar térmica 3D, yield y empaquetado.
-4. **Divulgación defensiva:** mantener TDCommons/Zenodo/GitHub actualizados para fortalecer prior art.
-5. **Búsqueda FTO específica:** antes de cualquier inversión en fabricación, realizar búsqueda de patentes por candidato/región.
-
----
-
-## 8. Notas metodológicas
-
-- **Probabilidades de éxito:** estimaciones conceptuales basadas en yield modelado, viabilidad de integración, madurez de plataforma y riesgo térmico/óptico. No son predicciones estadísticas; sirven como guía de priorización.
-- **Atenuación de señales:** valores de IL, SNR, ER provienen de modelos S1 (enlace/térmica) y S4 (variabilidad/yield). Requieren recalibración con mediciones E1.
-- **Estado del arte:** referencias generales (Wuttig et al., 2017; Feldmann et al., 2019; literatura SiPh/PCM/EO). No es revisión sistemática.
-- **FTO:** la divulgación defensiva crea prior art pero no garantiza libertad de operación. Búsqueda de patentes específica es necesaria antes de fabricación/comercialización.
+1. **H3 (base):** lowest overall risk, highest viability, open access. Start E1 with H3 to close S1–S4 with measured data.
+2. **G3/G2 (balance/speed):** mature in parallel with H3; modular isolation of EO/RF dependencies.
+3. **H1/H4 (3D capacity):** only after validating 2.5D (H3/G3) and maturing 3D thermal behavior, yield, and packaging.
+4. **Defensive disclosure:** keep TDCommons/Zenodo/GitHub updated to strengthen prior art.
+5. **Specific FTO search:** before any investment in fabrication, perform a patent search by candidate/region.
 
 ---
 
-*Documento conceptual; no constituye asesoría legal, ni diseño listo para fabricación, ni garantía de rendimiento/FTO.*
+## 8. Methodological notes
+
+- **Success probabilities:** conceptual estimates based on modeled yield, integration viability, platform maturity, and thermal/optical risk. They are not statistical predictions; they serve as a prioritization guide.
+- **Signal attenuation:** IL, SNR, and ER values come from S1 (link/thermal) and S4 (variability/yield) models. They require recalibration with E1 measurements.
+- **State of the art:** general references (Wuttig et al., 2017; Feldmann et al., 2019; SiPh/PCM/EO literature). It is not a systematic review.
+- **FTO:** defensive disclosure creates prior art but does not guarantee freedom to operate. A specific patent search is necessary before fabrication/commercialization.
+
+---
+
+*Conceptual document; it is not legal advice, a design ready for fabrication, or a guarantee of performance/FTO.*

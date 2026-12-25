@@ -1,6 +1,6 @@
-# Release notes para GitHub (todas las versiones) — Zenodo
+# GitHub release notes (all versions) — Zenodo
 
-Tags ya publicados en `origin`. En GitHub: **Releases → Draft a new release → Choose a tag** (seleccionar el tag), pegar el título y notas correspondientes, marcar como *Latest* solo `v0.8.0-research` si se desea, y **Publish release**. Con Zenodo vinculado, cada release publicado se archivará (DOI de versión + Concept DOI).
+Tags already published on `origin`. On GitHub: **Releases → Draft a new release → Choose a tag** (select the tag), paste the corresponding title and notes, mark only `v0.8.0-research` as *Latest* if desired, and **Publish release**. With Zenodo linked, each published release will be archived (version DOI + Concept DOI).
 
 Repo: https://github.com/Eremosisima/multilambda-voxel-sim
 
@@ -110,7 +110,7 @@ Initial reproducible simulation package (linear model, 4x4 readout, MZI, sensiti
 
 ---
 
-## Nota común (todas las versiones)
-- **Estado:** conceptual/simulado, no validado experimentalmente, no listo para fabricación/certificación. Sin garantía, sin FTO.
-- **Dominio público / defensa:** intención de dominio público (CC0 1.0) y divulgación defensiva/arte previo (ver `PUBLIC_DOMAIN_DEDICATION.md`, `DEFENSIVE_DISCLOSURES/`, `PUBLISHING_ALL_VERSIONS_PLAN.md`); licencias vigentes del snapshot según archivos `LICENSE*` hasta transición por titulares.
-- **Publicación:** con Zenodo vinculado, publicar cada release para archivar todas las versiones (DOI por versión + Concept DOI).
+## Common note (all versions)
+- **Status:** conceptual/simulated, not experimentally validated, not ready for fabrication/certification. No warranty, no FTO.
+- **Public domain / defense:** public-domain intent (CC0 1.0) and defensive disclosure/prior art (see `PUBLIC_DOMAIN_DEDICATION.md`, `DEFENSIVE_DISCLOSURES/`, `PUBLISHING_ALL_VERSIONS_PLAN.md`); current snapshot licenses per `LICENSE*` files until transition by rights holders.
+- **Publication:** with Zenodo linked, publish each release to archive all versions (DOI per version + Concept DOI).

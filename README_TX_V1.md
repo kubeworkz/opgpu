@@ -1,13 +1,13 @@
-# Open Photonic GPU (OPGPU) — Especificación y Código Base (CC0 1.0)
+# Open Photonic GPU (OPGPU) — Specification and Base Code (CC0 1.0)
 
-Arquitectura abierta y arte previo defensivo (*Prior Art*) de acelerador fotónico desagregado capaz de operar como **RAM Óptica, GPU, NPU y TPU** mediante láminas poliméricas plegadas sumergidas en agua destilada, lógica ternaria por membranas Fabry-Pérot (`+1`, `-1`, `0`) y transductor PCIe basado en FPGA con puertos QSFP28.
+Open architecture and defensive prior art (*Prior Art*) for a disaggregated photonic accelerator that can operate as **Optical RAM, GPU, NPU, and TPU** through accordion-folded polymer sheets immersed in distilled water, ternary logic based on Fabry-Pérot membranes (`+1`, `-1`, `0`), and an FPGA-based PCIe transceiver with QSFP28 ports.
 
-## Estructura del Repositorio
-* `rtl/`: Controlador en Verilog (`opgpu_odd_controller.v`) y testbench (`tb_opgpu_odd_controller.v`) para lectura del descriptor óptico pasivo (`ODD` de 32 bits) y conmutación automática a modo de prueba por bucle cruzado (*Cross-Loopback*).
-* `driver/`: Driver PCIe base para el kernel de Linux (`opgpu_pci_drv.c`).
-* `plugins/`: Integración nativa en C++ para **OpenVINO Runtime** (`opgpu_openvino_plugin.cpp`) y puente **OpenCL 3.0 ICD** (`opgpu_opencl_icd.cpp`).
-* `sim/`: Suite de simulación física y validación independiente por rol (`opgpu_multi_role_bench.py`).
-* `docs/`: Especificación técnica en formato MediaWiki (`OPGPU_Wikipedia.wiki`).
+## Repository Structure
+* `rtl/`: Verilog controller (`opgpu_odd_controller.v`) and testbench (`tb_opgpu_odd_controller.v`) for reading the passive optical descriptor (`ODD`, 32-bit) and automatic switching to cross-loopback test mode (*Cross-Loopback*).
+* `driver/`: Base PCIe driver for the Linux kernel (`opgpu_pci_drv.c`).
+* `plugins/`: Native C++ integration for **OpenVINO Runtime** (`opgpu_openvino_plugin.cpp`) and **OpenCL 3.0 ICD** bridge (`opgpu_opencl_icd.cpp`).
+* `sim/`: Physics simulation suite and independent validation by role (`opgpu_multi_role_bench.py`).
+* `docs/`: Technical specification in MediaWiki format (`OPGPU_Wikipedia.wiki`).
 
-## Licencia y Arte Previo
-Publicado bajo **CC0 1.0 Universal (Dominio Público)**. Constituye divulgación pública y arte previo defensivo (*Prior Art*) para garantizar la Libertad de Operación (*FTO*) y evitar patentes restrictivas.
+## License and Prior Art
+Published under **CC0 1.0 Universal (Public Domain)**. It is a public disclosure and defensive prior art (*Prior Art*) to ensure Freedom to Operate (*FTO*) and prevent restrictive patents.

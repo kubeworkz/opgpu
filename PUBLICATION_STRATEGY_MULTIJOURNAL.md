@@ -1,55 +1,55 @@
-# Estrategia de publicación en múltiples artículos y revistas (acceso abierto, varias en español)
+# Publication strategy across multiple articles and journals (open access, several in Spanish)
 
-Objetivo: descomponer el trabajo en **contribuciones independientes** (métodos, datos y narrativa distintos) publicables en diferentes revistas/plataformas de acceso abierto —incluyendo opciones en español— para ampliar difusión, arte previo y resiliencia ante conflictos de interés externos. Cada pieza debe ser científicamente autónoma y cumplir políticas editoriales.
+Goal: break the work into **independent contributions** (different methods, data, and narrative) publishable in different open-access journals/platforms — including options in Spanish — to broaden dissemination, prior art, and resilience against external conflicts of interest. Each piece must be scientifically autonomous and comply with editorial policies.
 
-> **Nota:** Las revistas y condiciones (APC, alcance, idioma, indexación) cambian. Verificar siempre en DOAJ, SciELO, Redalyc, Latindex y en la web oficial de cada revista antes de enviar.
+> **Note:** Journals and conditions (APC, scope, language, indexing) change. Always check DOAJ, SciELO, Redalyc, Latindex, and each journal's official website before submitting.
 
-## Paquetes de artículo propuestos (independientes)
+## Proposed article packages (independent)
 
-### Artículo A (ES) — Modelo matemático y decodificación por inversión de matriz
-- **Foco:** formulación `y = A c + e`, condicionamiento de `A`, cuantización multinivel, capacidad (bits/voxel) en función de niveles/canales, sensibilidad numérica y requisitos de calibración. Sin depender de un dispositivo fabricado ni de un set propietario de compuestos.
-- **Evidencia:** derivaciones, simulaciones numéricas paramétricas (sensibilidad), figuras de condición/margen/error.
-- **Posibles destinos (verificar):** revistas OA en español de matemática aplicada/ingeniería/física teórica o educación superior en SciELO/Redalyc/DOAJ (p. ej. categorías de modelado, procesamiento de señales, ingeniería). Alternativa: preprint en español + repositorio con DOI.
-- **Idioma:** español (con abstract en inglés).
+### Article A (ES) — Mathematical model and matrix-inversion decoding
+- **Focus:** formulation `y = A c + e`, conditioning of `A`, multilevel quantization, capacity (bits/voxel) as a function of levels/channels, numerical sensitivity, and calibration requirements. Does not depend on a fabricated device or a proprietary compound set.
+- **Evidence:** derivations, parametric numerical simulations (sensitivity), condition/margin/error figures.
+- **Possible destinations (verify):** Spanish OA journals in applied mathematics/engineering/theoretical physics or higher education in SciELO/Redalyc/DOAJ (e.g. modeling, signal processing, engineering categories). Alternative: Spanish preprint + repository with DOI.
+- **Language:** Spanish (with English abstract).
 
-### Artículo B (ES/EN) — Simulación interferométrica y presupuesto de lectura por fase
-- **Foco:** relación `Δφ = (2π/λ) Γ Δn L`, diseño paramétrico de MZI/canales, márgenes de cuantización, presupuesto de ruido (shot/deriva térmica, etc.) y robustez frente a crosstalk/calibración. Parametrizado (no atado a una marca/química específica).
-- **Evidencia:** `outputs/mzi_*`, `outputs/sensitivity_*`, `outputs/snr_budget.*`, figuras.
-- **Posibles destinos (verificar):** revistas OA de óptica/fotónica/instrumentación o ingeniería eléctrica/electrónica (SciELO/DOAJ; algunas aceptan español/inglés/portugués). Preprint técnico en inglés para visibilidad internacional.
-- **Idioma:** español o inglés según revista.
+### Article B (ES/EN) — Interferometric simulation and phase-readout budget
+- **Focus:** relation `Δφ = (2π/λ) Γ Δn L`, parametric MZI/channel design, quantization margins, noise budget (shot/thermal drift, etc.), and robustness against crosstalk/calibration. Parameterized (not tied to a specific brand/chemistry).
+- **Evidence:** `outputs/mzi_*`, `outputs/sensitivity_*`, `outputs/snr_budget.*`, figures.
+- **Possible destinations (verify):** OA journals in optics/photonics/instrumentation or electrical/electronic engineering (SciELO/DOAJ; some accept Spanish/English/Portuguese). Technical preprint in English for international visibility.
+- **Language:** Spanish or English depending on the journal.
 
-### Artículo C (ES) — Criterios de ortogonalidad espectral y estabilidad para conmutadores fotoactivos (marco de selección)
-- **Foco:** metodología y criterios para seleccionar conjuntos de conmutadores (ventanas λ de escritura/borrado/lectura, Δn, vida media, fatiga, compatibilidad de matriz) y matriz de decisión; puede presentarse como estudio metodológico/revisión sistemática acotada con datos de literatura **debidamente citados**.
-- **Evidencia:** tabla comparativa basada en fuentes publicadas, criterios de ortogonalidad/crosstalk espectral, discusión de incertidumbre. (Evitar presentar valores no citados como hechos.)
-- **Posibles destinos (verificar):** revistas OA en español de química/fotoquímica/ciencia de materiales/ingeniería de materiales (SciELO/Redalyc).
-- **Idioma:** español.
+### Article C (ES) — Spectral orthogonality and stability criteria for photoactive switches (selection framework)
+- **Focus:** methodology and criteria to select switch sets (write/erase/read λ windows, Δn, half-life, fatigue, matrix compatibility) and a decision matrix; can be presented as a methodological study/bounded systematic review with **properly cited** literature data.
+- **Evidence:** comparative table based on published sources, orthogonality/spectral crosstalk criteria, uncertainty discussion. (Avoid presenting uncited values as facts.)
+- **Possible destinations (verify):** Spanish OA journals in chemistry/photochemistry/materials science/materials engineering (SciELO/Redalyc).
+- **Language:** Spanish.
 
-### Artículo D (ES) — Escenarios de eficiencia energética y huella para inferencia con memoria no volátil (análisis de escenarios)
-- **Foco:** modelo de cálculo kWh/CO₂, sensibilidad a TOPS/W, PUE, mix eléctrico y utilización; discusión de no volatilidad (retención sin potencia) como supuesto a validar a nivel sistema. **No** atribuir ahorros medidos sin prototipo.
-- **Evidencia:** `outputs/sustainability_scenarios.*`, supuestos explícitos, rangos.
-- **Posibles destinos (verificar):** revistas OA en español de energía, sostenibilidad, tecnología y sociedad, ingeniería ambiental/industrial (SciELO/Redalyc/DOAJ).
-- **Idioma:** español.
+### Article D (ES) — Energy-efficiency and footprint scenarios for non-volatile memory inference (scenario analysis)
+- **Focus:** kWh/CO₂ calculation model, sensitivity to TOPS/W, PUE, electricity mix, and utilization; discussion of non-volatility (retention without power) as an assumption to validate at system level. **Do not** attribute measured savings without a prototype.
+- **Evidence:** `outputs/sustainability_scenarios.*`, explicit assumptions, ranges.
+- **Possible destinations (verify):** Spanish OA journals in energy, sustainability, technology and society, environmental/industrial engineering (SciELO/Redalyc/DOAJ).
+- **Language:** Spanish.
 
-### Artículo E (ES/EN) — Especificación abierta y educativa de un demostrador de bajo costo (diseño conceptual reproducible)
-- **Foco:** arquitectura abierta, lista de componentes de bajo costo (rangos), modularidad pro/educativa, documentación y licencias abiertas, consideraciones de seguridad y reproducibilidad. Sin revelar ni requerir fabricación propietaria.
-- **Evidencia:** esquemas conceptuales, BOM orientativa, guía de replicación y gobernanza open-source/hardware.
-- **Posibles destinos (verificar):** journals de open hardware/educación en ingeniería (DOAJ) y/o revistas iberoamericanas de innovación educativa/tecnología abierta.
-- **Idioma:** español e inglés (versiones o complementos según lo permita la política).
+### Article E (ES/EN) — Open and educational specification of a low-cost demonstrator (reproducible conceptual design)
+- **Focus:** open architecture, low-cost component list (ranges), pro/educational modularity, documentation and open licenses, safety considerations, and reproducibility. Without disclosing or requiring proprietary fabrication.
+- **Evidence:** conceptual schematics, indicative BOM, replication guide, and open-source/hardware governance.
+- **Possible destinations (verify):** open hardware/engineering education journals (DOAJ) and/or Ibero-American journals on educational innovation/open technology.
+- **Language:** Spanish and English (versions or supplements as the policy allows).
 
-## Plataformas transversales (preprints/repositorios con fecha y DOI)
-- **Preprints:** arXiv (EN) y/o repositorios regionales/institucionales en español cuando existan; también OSF Preprints.
-- **Archivo con DOI:** Zenodo (código, datos, figuras, versiones de manuscrito) para fijar arte previo con identificador persistente.
-- **Índices para buscar revistas OA:** DOAJ, SciELO, Redalyc, Latindex Catálogo 2.0; filtrar por idioma español, APC = 0 si se busca "libre de cargos", y área temática.
+## Cross-cutting platforms (dated preprints/repositories with DOI)
+- **Preprints:** arXiv (EN) and/or regional/institutional repositories in Spanish when available; also OSF Preprints.
+- **Archiving with DOI:** Zenodo (code, data, figures, manuscript versions) to fix prior art with a persistent identifier.
+- **Indexes for finding OA journals:** DOAJ, SciELO, Redalyc, Latindex Catálogo 2.0; filter by Spanish language, APC = 0 if "fee-free" is sought, and subject area.
 
-## Secuenciación sugerida (minimiza solapamiento)
-1. Publicar código/datos + nota técnica en repositorio con DOI (base común reproducible).
-2. Enviar Art. A y B (núcleo modelo/simulación) como preprints separados con énfasis distinto.
-3. Enviar Art. D (sostenibilidad) a revista ES de energía/sostenibilidad (audiencia distinta).
-4. Preparar Art. C con citas de literatura reales (trabajo bibliográfico) y enviarlo a revista ES de materiales/química.
-5. Art. E como especificación abierta/educativa en venue de open hardware/educación.
+## Suggested sequencing (minimizes overlap)
+1. Publish code/data + technical note in a repository with DOI (reproducible common base).
+2. Submit Art. A and B (model/simulation core) as separate preprints with different emphasis.
+3. Submit Art. D (sustainability) to a Spanish energy/sustainability journal (different audience).
+4. Prepare Art. C with real literature citations (bibliographic work) and submit it to a Spanish materials/chemistry journal.
+5. Art. E as an open/educational specification in an open hardware/education venue.
 
-## Reglas para evitar problemas editoriales
-- No reciclar texto/figuras sustanciales entre manuscritos; cada uno con su contribución y conjunto de resultados.
-- Declarar relación entre trabajos solo si la revista lo requiere (p. ej. "trabajo complementario") y ser transparente con editores.
-- No fragmentar artificialmente resultados mínimos: cada artículo debe responder una pregunta clara y valiosa por sí mismo.
-- Mantener trazabilidad: mismos parámetros base versionados, pero análisis y objetivos distintos por artículo.
+## Rules to avoid editorial problems
+- Do not recycle substantial text/figures between manuscripts; each one has its own contribution and result set.
+- Declare the relation between works only if the journal requires it (e.g. "complementary work") and be transparent with editors.
+- Do not artificially split minimum results: each article must answer a clear and valuable question by itself.
+- Keep traceability: same versioned base parameters, but different analyses and objectives per article.

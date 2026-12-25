@@ -1,23 +1,23 @@
-# Notas de reducción de riesgo y cumplimiento (informativo, no asesoría legal)
+# Risk reduction and compliance notes (informative, not legal advice)
 
-Objetivo: documentar prácticas adoptadas en este repositorio para **reducir riesgos evitables** (propiedad intelectual, marcas, claims, datos). **No garantiza** ausencia de disputas ni sustituye revisión legal profesional.
+Goal: document practices adopted in this repository to **reduce avoidable risks** (intellectual property, trademarks, claims, data). **It does not guarantee** absence of disputes and does not replace professional legal review.
 
-## Medidas aplicadas en este paquete
-- **Contenido original/reproducible:** el código de simulación, modelos matemáticos implementados, tablas generadas y figuras son producidos por scripts incluidos en este repositorio, con parámetros declarados como supuestos de simulación cuando corresponde.
-- **Sin datos confidenciales o propietarios:** no se incluyen datasets privados, secretos comerciales, credenciales ni información contractual.
-- **Sin copia de terceros:** no se pretende incluir texto, figuras, tablas o código con licencia incompatible copiados de fuentes externas. Al preparar manuscritos, cualquier dato de literatura (Δn, espectros, cifras energéticas, etc.) debe **citarse** a su fuente primaria y usarse conforme a derechos aplicables.
-- **Marcas y comparaciones:** las comparaciones energéticas se formulan como **escenarios ilustrativos** con supuestos explícitos; se evitan afirmaciones de afiliación, patrocinio o desempeño medido no demostrado. Antes de publicar, revisa menciones a productos/marcas y usa referencias descriptivas y citadas cuando sean necesarias.
-- **Sin promesas ni afirmaciones difamatorias:** no se afirman ahorros garantizados, superioridad comprobada de producto comercial, ni conductas ilícitas de terceros. Resultados = simulación/modelo/escenario salvo evidencia experimental citada.
-- **Licencias y avisos:** se incluye licencia de código y se documenta la licencia recomendada para documentación/datos; respeta licencias de dependencias (`numpy`, `matplotlib`) en redistribuciones.
-- **Seguridad/uso:** el contenido es de modelado científico y eficiencia; no incluye instrucciones para uso dañino.
+## Measures applied in this package
+- **Original/reproducible content:** the simulation code, implemented mathematical models, generated tables, and figures are produced by scripts included in this repository, with parameters declared as simulation assumptions where appropriate.
+- **No confidential or proprietary data:** no private datasets, trade secrets, credentials, or contractual information are included.
+- **No third-party copying:** no text, figures, tables, or code with an incompatible license copied from external sources is intended to be included. When preparing manuscripts, any literature data (Δn, spectra, energy figures, etc.) must be **cited** to its primary source and used in accordance with applicable rights.
+- **Trademarks and comparisons:** energy comparisons are formulated as **illustrative scenarios** with explicit assumptions; claims of affiliation, sponsorship, or unproven measured performance are avoided. Before publishing, review mentions of products/brands and use descriptive, cited references when necessary.
+- **No promises or defamatory claims:** no guaranteed savings, proven superiority of a commercial product, or unlawful conduct by third parties are claimed. Results = simulation/model/scenario unless experimental evidence is cited.
+- **Licenses and notices:** a code license is included, and the recommended license for documentation/data is documented; respect dependency licenses (`numpy`, `matplotlib`) in redistributions.
+- **Safety/use:** the content is scientific modeling and efficiency; it does not include instructions for harmful use.
 
-## Recomendaciones antes de publicación pública
-- [ ] Completar metadatos reales de autoría/afiliación en `CITATION.cff` y manuscritos.
-- [ ] Revisar y, si es necesario, reemplazar cualquier referencia descriptiva a terceros por citas neutras.
-- [ ] Añadir citas primarias para todos los valores tomados de literatura o reportes públicos.
-- [ ] Ejecutar una revisión de similitud/plagio sobre textos de manuscritos antes de envío.
-- [ ] Consultar con abogado/a de PI sobre estrategia de divulgación, marcas y jurisdicciones relevantes.
-- [ ] Verificar políticas de la plataforma/revista (licencias, derechos de imagen, datos).
+## Recommendations before public release
+- [ ] Complete real authorship/affiliation metadata in `CITATION.cff` and manuscripts.
+- [ ] Review and, if necessary, replace any descriptive reference to third parties with neutral citations.
+- [ ] Add primary citations for all values taken from literature or public reports.
+- [ ] Run a similarity/plagiarism review on manuscript texts before submission.
+- [ ] Consult an IP lawyer about disclosure strategy, trademarks, and relevant jurisdictions.
+- [ ] Verify platform/journal policies (licenses, image rights, data).
 
-## Alcance
-Estas notas no cubren todos los riesgos posibles (p. ej. patentes preexistentes de terceros, obligaciones contractuales previas del autor, normativas específicas por país). La responsabilidad final del contenido publicado recae en quienes lo publiquen.
+## Scope
+These notes do not cover all possible risks (e.g. pre-existing third-party patents, prior contractual obligations of the author, country-specific regulations). Final responsibility for published content rests with those who publish it.

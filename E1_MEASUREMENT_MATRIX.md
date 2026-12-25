@@ -1,53 +1,53 @@
-# E1 — Matriz de parámetros medibles y preparación experimental
+# E1 — Measurable parameter matrix and experimental preparation
 
-> **Objetivo:** definir qué medir por familia/candidato para recalibrar modelos S1–S4 y habilitar transición simulación→experimento (roadmap E1–E4). Conceptual/preparatorio (no sustituye protocolos de laboratorio ni seguridad).
+> **Goal:** define what to measure per family/candidate to recalibrate S1–S4 models and enable the simulation→experiment transition (roadmap E1–E4). Conceptual/preparatory (does not replace laboratory or safety protocols).
 
-## 1. Parámetros medibles comunes (por dispositivo/celda/módulo)
+## 1. Common measurable parameters (per device/cell/module)
 
-| Dominio | Parámetro | Símbolo/unidad | Método/instrumentación típica | Condiciones a barrer | Alimenta modelo |
+| Domain | Parameter | Symbol/unit | Typical method/instrumentation | Conditions to sweep | Feeds model |
 |---|---|---|---|---|---|
-| Óptico/pasivo | Pérdida de inserción | IL (dB) | OSA, medidor de potencia, swept-lambda | λ (C/L band), polarización, temperatura | S1 enlace, `spectral_beer_lambert.py` |
-| Óptico/pasivo | Relación de extinción / contraste | ER (dB) | OSA/potencia en estados ON/OFF | λ, potencia, estado | S1/S4, `snr_budget.py` |
-| Óptico/actuación | Cambio de índice/efectivo | Δn, Δn_eff | Interferometría, espectro de resonancia/F–P | nivel/estado, T, voltaje/campo | A1/G2/G3, `mzi_sim.py`, `model_pcm_multilevel.py` |
-| Óptico/fase | Desplazamiento de fase | Δφ (rad) | MZI/balanced detection, reconstrucción | nivel PCM, λ, T | P1/P3, S1 |
-| Resonancia | Q, FSR, λ_res | — | Swept laser + detector, OSA | T, tuning, potencia | B3/G1/G2/G3 |
-| Memoria PCM | Niveles distinguibles, retención | niveles, tiempo (s) | Escritura/lectura cíclica, deriva temporal | pulsos, T, tiempo | P1/P2/S4, `model_pcm_multilevel.py` |
-| Memoria PCM | Energía/ciclo de escritura | E (pJ–nJ) | Medición eléctrica/óptica de pulso | amplitud, ancho, tasa | S2, térmica |
-| Conmutación | Tiempo de conmutación | t (ps–µs según tecnología) | Pump-probe, osciloscopio rápido | estado, T | G2/G3/VO₂ |
-| Térmica | Mapa de temperatura / transitorio | T(x,y,z,t) (°C) | Termografía IR, sensores integrados | duty cycle, potencia, secuencia OMCC | S1, `model_thermal_brush.py` |
-| Crosstalk | Óptico/térmico entre celdas | dB, °C | Medición vecino ON/OFF, barrido pitch | pitch, patrón de activación | S1/S4 |
-| Ruido/detección | SNR, ruido equivalente | dB, NEP | Balanced PD, ESA/tiempo | potencia, BW, λ | S1/S3, `snr_budget.py` |
-| Endurance/fatiga | Ciclos hasta degradación | N ciclos, ΔIL/ΔER | Ciclado automatizado | régimen, T | P2/S4, `model_reliability_p2.py` |
+| Optical/passive | Insertion loss | IL (dB) | OSA, power meter, swept-lambda | λ (C/L band), polarization, temperature | S1 link, `spectral_beer_lambert.py` |
+| Optical/passive | Extinction ratio / contrast | ER (dB) | OSA/power in ON/OFF states | λ, power, state | S1/S4, `snr_budget.py` |
+| Optical/actuation | Index/effective change | Δn, Δn_eff | Interferometry, resonance/F–P spectrum | level/state, T, voltage/field | A1/G2/G3, `mzi_sim.py`, `model_pcm_multilevel.py` |
+| Optical/phase | Phase shift | Δφ (rad) | MZI/balanced detection, reconstruction | PCM level, λ, T | P1/P3, S1 |
+| Resonance | Q, FSR, λ_res | — | Swept laser + detector, OSA | T, tuning, power | B3/G1/G2/G3 |
+| PCM memory | Distinguishable levels, retention | levels, time (s) | Cyclic write/read, temporal drift | pulses, T, time | P1/P2/S4, `model_pcm_multilevel.py` |
+| PCM memory | Write energy/cycle | E (pJ–nJ) | Electrical/optical pulse measurement | amplitude, width, rate | S2, thermal |
+| Switching | Switching time | t (ps–µs depending on technology) | Pump-probe, fast oscilloscope | state, T | G2/G3/VO₂ |
+| Thermal | Temperature map / transient | T(x,y,z,t) (°C) | IR thermography, integrated sensors | duty cycle, power, OMCC sequence | S1, `model_thermal_brush.py` |
+| Crosstalk | Optical/thermal between cells | dB, °C | Neighbor ON/OFF measurement, pitch sweep | pitch, activation pattern | S1/S4 |
+| Noise/detection | SNR, equivalent noise | dB, NEP | Balanced PD, ESA/time | power, BW, λ | S1/S3, `snr_budget.py` |
+| Endurance/fatigue | Cycles to degradation | N cycles, ΔIL/ΔER | Automated cycling | regime, T | P2/S4, `model_reliability_p2.py` |
 
-## 2. Matriz por candidato priorizado
+## 2. Matrix per prioritized candidate
 
-| Candidato | Elementos críticos a medir | Parámetros prioritarios (E1) | Objetivo/referencia de modelo (conceptual) | Riesgo principal a cerrar |
+| Candidate | Critical elements to measure | Priority parameters (E1) | Target/model reference (conceptual) | Main risk to close |
 |---|---|---|---|---|
-| **H3 (A1+G1+B3)** | Celdas MZI-PCM Sb₂S₃, filtros/membranas G1 pasivas, anillos WDM, integración 2.5D | Δn_eff/Δφ por nivel PCM, IL de ruta, ER, retención PCM, deriva térmica de anillo, crosstalk térmico (duty OMCC), ciclos | IL ruta ~10.4 dB (modelo S1), margen térmico nominal viable con secuenciado; 4–5 bits/celda objetivo | Margen térmico peor-caso y estabilidad de resonancias bajo escritura PCM |
-| **G2 (membrana EO)** | Cavidades F–P apiladas, sintonía EO, drivers | Δn(V), desplazamiento espectral, IL, ER, velocidad de reconfiguración, consumo EO, deriva térmica | Reconfig ps–ns, BW alto, IL ruta ~6.7 dB; sin escritura PCM 300°C | Dependencia EO, pérdida/acoplo y estabilidad térmica/RF |
-| **G3 (PCM+EO)** | Membrana híbrida (estado PCM + trim EO), aislamiento | Δφ/Δn por estado PCM y EO, IL, velocidad EO, energía/retención PCM, crosstalk térmico localizado | IL ~7.1 dB, equilibrio NV+ajuste; viabilidad térmica nominal con duty-cycle | Co-integración térmica PCM/EO y repetibilidad multinivel |
-| **H1 (A1+G3+3D)** | Apilado 3D, guías verticales, celdas PCM y membranas por plano | IL por plano/vía, alineación/acoplo interplano, Δφ, mapa térmico 3D, crosstalk, yield por plano | IL ~11.1 dB, capacidad NV alta; factibilidad térmica con secuenciado/manifold (nominal y peor-caso modelados) | Yield/alineación 3D y extracción de calor |
-| **H4 (G2/G3+F2+A1)** | Membranas 3D, etapa difractiva F2, PCM local | Eficiencia/función difractiva, IL total, uniformidad de fase, alineación 3D, térmica distribuida, yield | IL ~12.4 dB, techo de capacidad; alta sensibilidad a proceso | Integración/alineación 3D, pérdidas acumuladas y variabilidad |
+| **H3 (A1+G1+B3)** | Sb₂S₃ MZI-PCM cells, passive G1 filters/membranes, WDM rings, 2.5D integration | Δn_eff/Δφ per PCM level, path IL, ER, PCM retention, ring thermal drift, thermal crosstalk (OMCC duty), cycles | Path IL ~10.4 dB (S1 model), nominal thermal margin feasible with sequencing; 4–5 bits/cell target | Worst-case thermal margin and resonance stability under PCM writing |
+| **G2 (EO membrane)** | Stacked F–P cavities, EO tuning, drivers | Δn(V), spectral shift, IL, ER, reconfiguration speed, EO power consumption, thermal drift | ps–ns reconfiguration, high BW, path IL ~6.7 dB; no 300°C PCM write | EO dependence, loss/coupling, and thermal/RF stability |
+| **G3 (PCM+EO)** | Hybrid membrane (PCM state + EO trim), isolation | Δφ/Δn per PCM and EO state, IL, EO speed, PCM energy/retention, localized thermal crosstalk | IL ~7.1 dB, NV+trim balance; nominal thermal feasibility with duty-cycle | PCM/EO thermal co-integration and multilevel repeatability |
+| **H1 (A1+G3+3D)** | 3D stack, vertical waveguides, PCM cells and membranes per plane | IL per plane/via, inter-plane alignment/coupling, Δφ, 3D thermal map, crosstalk, yield per plane | IL ~11.1 dB, high NV capacity; thermal feasibility with sequencing/manifold (nominal and worst-case modeled) | 3D yield/alignment and heat extraction |
+| **H4 (G2/G3+F2+A1)** | 3D membranes, F2 diffractive stage, local PCM | Diffractive efficiency/function, total IL, phase uniformity, 3D alignment, distributed thermal, yield | IL ~12.4 dB, capacity ceiling; high process sensitivity | 3D integration/alignment, accumulated losses, and variability |
 
-## 3. Condiciones de prueba y barridos recomendados (E1→E2)
+## 3. Test conditions and recommended sweeps (E1→E2)
 
-- **Óptico:** λ en banda operativa (y márgenes), potencia de entrada (régimen lineal), polarización, acoplamiento fibra-chip/guía.
-- **Térmico:** temperatura ambiente/controlada, duty cycle de escritura (OMCC), secuencias de pulsos, estado estacionario vs transitorio.
-- **Eléctrico/EO:** voltaje/campo, ancho de pulso, repetición, consumo.
-- **Fiabilidad:** ciclado (endurance PCM/EO), retención a distintos T, deriva temporal, calibración en lazo cerrado.
-- **Variabilidad:** muestreo por lote/wafer/posición, repetibilidad celda-a-celda (alimentar σ de S4).
+- **Optical:** λ in the operating band (and margins), input power (linear regime), polarization, fiber-chip/waveguide coupling.
+- **Thermal:** ambient/controlled temperature, write duty cycle (OMCC), pulse sequences, steady state vs transient.
+- **Electrical/EO:** voltage/field, pulse width, repetition, power consumption.
+- **Reliability:** cycling (PCM/EO endurance), retention at different T, temporal drift, closed-loop calibration.
+- **Variability:** sampling per lot/wafer/position, cell-to-cell repeatability (feed S4 σ).
 
-## 4. Criterios de salida E1 (para recalibrar y pasar a E2)
-- Parámetros medidos (IL, Δn/Δφ, ER, tiempos, energía, retención, T transitoria) dentro de rangos usados en S1–S4 **o** modelo actualizado con valores medidos y márgenes recalculados.
-- Identificación de limitante dominante por candidato (térmico, pérdida, variabilidad, alineación) y plan de mitigación validado en simulación.
-- Datos trazables (condiciones, incertidumbre) almacenados en `outputs/`/`data/` con procedencia para cierre de arte previo y reproducibilidad.
+## 4. E1 exit criteria (to recalibrate and move to E2)
+- Measured parameters (IL, Δn/Δφ, ER, times, energy, retention, transient T) within the ranges used in S1–S4 **or** a model updated with measured values and recalculated margins.
+- Identification of the dominant limiter per candidate (thermal, loss, variability, alignment) and a mitigation plan validated in simulation.
+- Traceable data (conditions, uncertainty) stored in `outputs/`/`data/` with provenance for prior-art closure and reproducibility.
 
-## 5. Mapeo medición → recalibración de modelos
-- **S1 (`model_s1_link_thermal.py`):** IL por elemento, acoplos, mapas T(t), aislamiento efectivo → márgenes de enlace y VO₂.
-- **S2 (`model_s2_system_profiles.py`, `simulate_opgpu_system.py`):** latencias reales, throughput, overhead de control/ECC, eficiencia E/O-O/E.
-- **S3 (`model_s3_pcie_openvino.py`):** tiempos de cola/DMA, jitter, BW efectivo, coste de partición/fallback.
-- **S4 (`model_s4_variability_yield.py`, `model_s4_cost_overhead.py`):** σ(n,d,acoplo,IL,térmica), tasas de fallo, eficacia de re-mapeo/calibración → yield y coste real.
-- **P1–P3:** niveles PCM, ruido/precisión, retención/endurance, refresco M2.
+## 5. Mapping measurement → model recalibration
+- **S1 (`model_s1_link_thermal.py`):** IL per element, couplings, T(t) maps, effective isolation → link and VO₂ margins.
+- **S2 (`model_s2_system_profiles.py`, `simulate_opgpu_system.py`):** real latencies, throughput, control/ECC overhead, E/O-O/E efficiency.
+- **S3 (`model_s3_pcie_openvino.py`):** queue/DMA times, jitter, effective BW, partition/fallback cost.
+- **S4 (`model_s4_variability_yield.py`, `model_s4_cost_overhead.py`):** σ(n,d,coupling,IL,thermal), failure rates, re-mapping/calibration effectiveness → real yield and cost.
+- **P1–P3:** PCM levels, noise/precision, retention/endurance, M2 refresh.
 
-## 6. Seguridad y cumplimiento (recordatorio)
-Láseres (UV/visible/NIR), alta temperatura localizada (PCM ~300 °C), y alta tensión/RF en EO requieren controles de seguridad, EPP, y cumplimiento normativo en laboratorio/fabricación. No realizar experimentos sin evaluación de riesgos.
+## 6. Safety and compliance (reminder)
+Lasers (UV/visible/NIR), localized high temperature (PCM ~300 °C), and high voltage/RF in EO require safety controls, PPE, and regulatory compliance in the laboratory/fabrication. Do not perform experiments without a risk assessment.

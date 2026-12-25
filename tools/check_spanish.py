@@ -33,6 +33,9 @@ EXCEPTIONS = {
     "docs/GLOSSARY_EN.md",
     "TRANSLATION_PLAN_EN.md",
     "tools/check_spanish.py",
+    # Filed Spanish originals of legal/prior-art documents (English copies are *_EN.md)
+    "PUBLIC_DOMAIN_DEDICATION.md",
+    "LEGAL_REVIEW_AND_DEFENSIVE_PUBLICATION.md",
 }
 EXCEPTION_DIRS = ("baseline/",)
 

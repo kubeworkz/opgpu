@@ -1,51 +1,51 @@
-# Estrategia de repositorios por candidato (modularización y aislamiento de riesgo)
+# Per-candidate repository strategy (modularization and risk isolation)
 
-> Propósito: dar **atención prioritaria** a los candidatos mejor posicionados y, cuando sea conveniente, mantener **un repositorio independiente por candidato**. Así, si un proyecto enfrenta un requerimiento de cese y desista (C&D) u otro bloqueo, **solo ese repositorio/candidato se retira o pausa** y los demás continúan activos.  
-> **Aviso:** organización técnica/estratégica general, **no asesoría legal**. Consultar con especialista en PI para acciones ante C&D, FTO y jurisdicciones aplicables.
+> Purpose: give **priority attention** to the best-positioned candidates and, when convenient, keep **one independent repository per candidate**. Thus, if a project faces a cease-and-desist (C&D) request or another blocker, **only that repository/candidate is withdrawn or paused** and the others remain active.  
+> **Notice:** general technical/strategic organization, **not legal advice**. Consult an IP specialist for actions regarding C&D, FTO, and applicable jurisdictions.
 
-## 1. Candidatos priorizados (atención especial)
+## 1. Prioritized candidates (special attention)
 
-Selección basada en el reanálisis objetivo (`outputs/objective_combo_analysis.md`, 19 variantes, escenarios + sensibilidad ±30%):
+Selection based on the objective reanalysis (`outputs/objective_combo_analysis.md`, 19 variants, scenarios + ±30% sensitivity):
 
-| Prioridad | Candidato | Directorio local (repo independiente) | Justificación objetiva (resumen) | Perfil de riesgo/aislamiento |
+| Priority | Candidate | Local directory (independent repo) | Objective justification (summary) | Risk/isolation profile |
 |---|---|---|---|---|
-| **P1 – Abierto/factible (corto plazo)** | **H3 Open WDM-PCM (A1+G1+B3)** | `candidates/H3-open-wdm-pcm/` | Mejor acceso abierto/factibilidad-precio (obj_open_access 0.906, feas 0.6, $3.6k, NV, balanced 3.47). Pasivos dieléctricos + ref A1: menor dependencia de bloques EO/RF sensibles. | **Más conveniente separar/avanzar primero**: superficie FTO típicamente menor (principios/pasivos conocidos) y alto valor de continuidad. |
-| **P1 – Líder overall/velocidad-capacidad** | **G2 Thin-film membrane stack (EO-tuned)** | `candidates/G2-membrane-eo-fast/` | Top overall (0.712), robusto P(top5)=0.985, alta velocidad/BW y densidad (balanced 5.42, 0.183 TOPS/cm³, 6.4 MB/cm³). | Depende de sintonía EO/plataformas (p. ej. TFLN/BTO) → **aislar** por posible sensibilidad FTO en EO. |
-| **P1 – Equilibrio NV/velocidad** | **G3 Thin-film membrane stack (PCM+EO hybrid)** | `candidates/G3-membrane-pcm-eo/` | Overall 0.676, P(top5)=0.915, buena capacidad NV y densidad (8.0 MB/cm³, balanced 5.25). | Combina PCM+EO; modularidad permite sustituir bloque EO/PCM → separar. |
-| **P1 – Escalado volumétrico NV** | **H1 Membrane-Brush NV (A1+G3+3D)** | `candidates/H1-membrane-brush-nv/` | Overall 0.679, P(top5)=0.93, alta capacidad volumétrica NV (640 MB, balanced 8.17, Pareto capacidad/precio-rend). | Complejidad 3D e integración → separar por riesgo técnico y de implementación. |
-| **P1 – Techo de capacidad** | **H4 Volumetric Tensor Membrane** | `candidates/H4-volumetric-tensor-membrane/` | Máxima capacidad/throughput (10 TOPS, 720 MB, balanced 9.49, Pareto capacidad) pero coste/factibilidad bajos. | Alto riesgo técnico/FTO por bloques (EO/difractivo) → **aislar**; continuidad independiente del resto. |
+| **P1 – Open/feasible (short term)** | **H3 Open WDM-PCM (A1+G1+B3)** | `candidates/H3-open-wdm-pcm/` | Best open access/price feasibility (obj_open_access 0.906, feas 0.6, $3.6k, NV, balanced 3.47). Dielectric passives + A1 material: less dependence on sensitive EO/RF blocks. | **Most convenient to separate/advance first**: typically smaller FTO surface (known principles/passives) and high continuity value. |
+| **P1 – Overall/speed-capacity leader** | **G2 Thin-film membrane stack (EO-tuned)** | `candidates/G2-membrane-eo-fast/` | Top overall (0.712), robust P(top5)=0.985, high speed/BW and density (balanced 5.42, 0.183 TOPS/cm³, 6.4 MB/cm³). | Depends on EO tuning/platforms (e.g. TFLN/BTO) → **isolate** for possible FTO sensitivity in EO. |
+| **P1 – NV/speed balance** | **G3 Thin-film membrane stack (PCM+EO hybrid)** | `candidates/G3-membrane-pcm-eo/` | Overall 0.676, P(top5)=0.915, good NV capacity and density (8.0 MB/cm³, balanced 5.25). | Combines PCM+EO; modularity allows replacing the EO/PCM block → separate. |
+| **P1 – 3D NV volumetric scaling** | **H1 Membrane-Brush NV (A1+G3+3D)** | `candidates/H1-membrane-brush-nv/` | Overall 0.679, P(top5)=0.93, high 3D NV volumetric capacity (640 MB, balanced 8.17, capacity/price-performance Pareto). | 3D complexity and integration → separate for technical and implementation risk. |
+| **P1 – Capacity ceiling** | **H4 Volumetric Tensor Membrane** | `candidates/H4-volumetric-tensor-membrane/` | Maximum capacity/throughput (10 TOPS, 720 MB, balanced 9.49, capacity Pareto) but low cost/feasibility. | High technical/FTO risk from blocks (EO/diffractive) → **isolate**; independent continuity from the rest. |
 
-> Referencias: G2/G3/H1/H4 resultan robustos (P(top5)≥0.905) en sensibilidad ±30%; H3 lidera acceso abierto/factibilidad. H2 (RT Membrane-WDM) queda como candidato de alto rendimiento dependiente de control térmico/fase y NV externa (puede separarse en una fase siguiente si se decide profundizar).
+> References: G2/G3/H1/H4 are robust (P(top5)≥0.905) under ±30% sensitivity; H3 leads open access/feasibility. H2 (RT Membrane-WDM) remains a high-performance candidate dependent on thermal/phase control and external NV (it can be separated in a later phase if it is decided to examine it further).
 
-## 2. Principios de separación (para que un C&D no afecte a los demás)
+## 2. Separation principles (so a C&D does not affect the others)
 
-- **Independencia de repositorio y historial:** cada candidato en su propio repo Git (nombre, README, issues, releases y trail de publicación/DOI independientes).
-- **Documentación y diseño autocontenidos:** cada repo incluye solo la especificación, parámetros, scripts y datos relevantes a ese candidato (evitar acoplamiento innecesario).
-- **Licencias completas por repo:** incluir `LICENSE` (Apache-2.0, código), `LICENSE-HARDWARE` (CERN-OHL-S v2), `LICENSE-docs` (CC BY-SA 4.0), `NOTICE` y nota de autoría/procedencia.
-- **Modularidad de bloques sensibles:** declarar interfaces y alternativas sustituibles (p. ej. modulador EO, resonador, capa ENZ/difractiva, material de membrana) para poder retirar/sustituir un bloque sin tumbar el resto del ecosistema.
-- **Publicación defensiva y procedencia:** mantener descripciones habilitantes, supuestos y fechas/commits propios; no copiar material de terceros.
-- **Sin admisiones ni afirmaciones absolutas:** no declarar “libre de patentes”; documentar estado conceptual y recomendar FTO antes de fabricar/comercializar.
-- **Procedimiento ante posible C&D:** pausar/retirar/ajustar **solo** el repo afectado (o el bloque identificado), preservando evidencia de procedencia y notificando la separación; los demás repos permanecen publicados según su propio estado.
+- **Repository and history independence:** each candidate in its own Git repo (independent name, README, issues, releases, and publication/DOI trail).
+- **Self-contained documentation and design:** each repo includes only the specification, parameters, scripts, and data relevant to that candidate (avoid unnecessary coupling).
+- **Complete licenses per repo:** include `LICENSE` (Apache-2.0, code), `LICENSE-HARDWARE` (CERN-OHL-S v2), `LICENSE-docs` (CC BY-SA 4.0), `NOTICE`, and an authorship/provenance note.
+- **Modularity of sensitive blocks:** state interfaces and replaceable alternatives (e.g. EO modulator, resonator, ENZ/diffractive layer, membrane material) so a block can be withdrawn/replaced without bringing down the rest of the ecosystem.
+- **Defensive publication and provenance:** keep enabling descriptions, assumptions, and own dates/commits; do not copy third-party material.
+- **No admissions or absolute claims:** do not declare "patent-free"; document conceptual status and recommend FTO before manufacturing/commercializing.
+- **Procedure for a possible C&D:** pause/withdraw/adjust **only** the affected repo (or the identified block), preserving provenance evidence and notifying the separation; the other repos remain published according to their own status.
 
-## 3. Contenido mínimo de cada repo candidato
+## 3. Minimum content of each candidate repo
 
-- `README.md` (alcance, métricas objetivas, fortalezas/riesgos, estado conceptual, cómo contribuir/usar).
-- `DESIGN.md` (diseño enfocado, composición de familias/bloques, interfaces y alternativas sustituibles).
-- `IP_AND_OPEN_HW.md` (licencias, copyright vs patentes/FTO, ruta open y notas de modularidad ante retiro de bloques).
-- Licencias/`NOTICE`/autoría, `data/` o extractos de métricas, y (cuando aplique) scripts/modelos específicos del candidato.
-- Historial Git propio y versionado independiente.
+- `README.md` (scope, objective metrics, strengths/risks, conceptual status, how to contribute/use).
+- `DESIGN.md` (focused design, family/block composition, interfaces and replaceable alternatives).
+- `IP_AND_OPEN_HW.md` (licenses, copyright vs patents/FTO, open path, and modularity notes for block withdrawal).
+- Licenses/`NOTICE`/authorship, `data/` or metric extracts, and (when applicable) candidate-specific scripts/models.
+- Own Git history and independent versioning.
 
-## 4. Publicación (pasos sugeridos por candidato)
+## 4. Publication (suggested steps per candidate)
 
-Para cada carpeta en `candidates/<nombre>/`:
-1. Revisar/ajustar contenido y confirmar procedencia.
-2. Crear un repositorio vacío en la forja elegida (p. ej. GitHub) con nombre específico del candidato.
-3. `git init` (si no existe), `git add -A`, commit inicial, añadir remoto y `git push`.
-4. (Opcional) archivar release/DOI independiente para publicación defensiva.
+For each folder in `candidates/<name>/`:
+1. Review/adjust content and confirm provenance.
+2. Create an empty repository on the chosen forge (e.g. GitHub) with a candidate-specific name.
+3. `git init` (if it does not exist), `git add -A`, initial commit, add remote, and `git push`.
+4. (Optional) archive an independent release/DOI for defensive publication.
 
-> Este directorio `candidates/` en el monorepo sirve como *staging* local; cada subdirectorio está pensado para publicarse como repositorio autónomo.
+> This `candidates/` directory in the monorepo serves as local *staging*; each subdirectory is intended to be published as a standalone repository.
 
-## 5. Estado
+## 5. Status
 
-- Estructura local creada para: **H3, G2, G3, H1, H4** (atención prioritaria). Ver `candidates/README.md`.
-- El monorepo principal sigue siendo la referencia integrada y comparativa (`outputs/`, `hardware/`, simulaciones). La separación no elimina contenido del monorepo; habilita continuidad independiente por candidato.
+- Local structure created for: **H3, G2, G3, H1, H4** (priority attention). See `candidates/README.md`.
+- The main monorepo remains the integrated and comparative reference (`outputs/`, `hardware/`, simulations). Separation does not remove content from the monorepo; it enables independent continuity per candidate.

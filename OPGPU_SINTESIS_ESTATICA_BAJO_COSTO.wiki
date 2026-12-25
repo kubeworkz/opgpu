@@ -1,55 +1,55 @@
-=== Síntesis Estática de Bajo Costo y Aislamiento Secuencial de Canales (Arte Previo CC0 1.0) ===
+=== Low-Cost Static Synthesis and Sequential Channel Isolation (CC0 1.0 Prior Art) ===
 
-Para garantizar la libertad de operación (''Freedom to Operate'') bajo dominio público ('''CC0 1.0''') y evitar equipos optomecánicos patentados o de alto costo, la arquitectura '''OPGPU''' define un protocolo de manufactura 100 % estático (< 350 USD) acoplado al «Sandwich de Densidad» (<math>\rho_{\text{Fase Inferior}} > \rho_{\text{Polímero Sólido}} > \rho_{\text{Fase Superior}}</math>).
+To guarantee freedom to operate (''Freedom to Operate'') under the public domain ('''CC0 1.0''') and avoid patented or high-cost optomechanical equipment, the '''OPGPU''' architecture defines a 100% static manufacturing protocol (< 350 USD) coupled to the "Density Sandwich" (<math>\rho_{\text{Fase Inferior}} > \rho_{\text{Polímero Sólido}} > \rho_{\text{Fase Superior}}</math>).
 
-==== Arquitecturas Ópticas Estáticas sobre Interfaz Bifásica ====
+==== Static Optical Architectures on a Biphasic Interface ====
 
-El confinamiento vertical (<math>\delta_z \le 2,0\ \mu\text{m}</math>) se resuelve químicamente en la frontera líquido-líquido mediante el complejo Donador-Aceptor (<math>[\text{D}^{\delta+}\cdots\text{A}^{\delta-}]_{\text{int}}</math>), lo que permite definir el patrón lateral (<math>X\text{--}Y</math>) sin piezas móviles:
+Vertical confinement (<math>\delta_z \le 2.0\ \mu\text{m}</math>) is resolved chemically at the liquid-liquid boundary through the Donor-Acceptor complex (<math>[\text{D}^{\delta+}\cdots\text{A}^{\delta-}]_{\text{int}}</math>), which makes it possible to define the lateral pattern (<math>X\text{--}Y</math>) without moving parts:
 
-* '''Proyección LCD Monocromática con Efecto Talbot Estático:''' Emplea una pantalla LCD monocromática de repuesto (píxel de 18–28 µm), una matriz LED colimada de 405 nm y una rejilla de fase periódica fija. A múltiplos de la longitud de Talbot (<math>z_T = 2d^2/\lambda</math>), la autoimagen difractiva proyecta arreglos paralelos sub-micrométricos en un disparo único de 2 a 4 segundos, sin desplazamiento mecánico de la máscara.
-* '''Arreglo Estático de Diodos Láser Convergentes:''' Utiliza de 3 a 6 diodos láser discretos (405 nm o 450 nm) montados en ángulos oblicuos fijos (<math>\theta = 30^\circ\text{--}60^\circ</math>) hacia un punto focal compartido sobre la interfaz líquida. Cada haz viaja por debajo del umbral de polimerización (<math>I_i < I_{\text{th}}</math>), neutralizado por inhibidores de radicales en la Fase A (TEMPO o hidroquinona); únicamente en el foco común la suma de potencias (<math>I_{\text{total}} = \sum I_i > I_{\text{th}}</math>) desencadena el curado.
+* '''Monochromatic LCD Projection with Static Talbot Effect:''' Uses a spare monochromatic LCD screen (18–28 µm pixel), a collimated 405 nm LED array, and a fixed periodic phase grid. At multiples of the Talbot length (<math>z_T = 2d^2/\lambda</math>), the diffractive self-image projects parallel sub-micrometer arrays in a single 2 to 4 second shot, without mechanical movement of the mask.
+* '''Static Array of Converging Laser Diodes:''' Uses 3 to 6 discrete laser diodes (405 nm or 450 nm) mounted at fixed oblique angles (<math>\theta = 30^\circ\text{--}60^\circ</math>) toward a shared focal point on the liquid interface. Each beam travels below the polymerization threshold (<math>I_i < I_{\text{th}}</math>), neutralized by radical inhibitors in Phase A (TEMPO or hydroquinone); only at the common focus does the sum of powers (<math>I_{\text{total}} = \sum I_i > I_{\text{th}}</math>) trigger curing.
 
-==== Terminación de Curado Autorregulada por Reflexión de Fresnel ====
+==== Fresnel Reflection Self-Regulated Cure Termination ====
 
-Para detener la polimerización en el espesor exacto de corte monomodo (<math>d_{\max} \approx 2,0\ \mu\text{m}</math>) sin metrología compleja, un diodo láser infrarrojo continuo de baja potencia (<math>1550\ \text{nm}</math>, ópticamente inerte frente al fotoiniciador) incide en ángulo rasante sobre la interfaz en formación. Al transitar el núcleo de monómero líquido (<math>n_{\text{liq}} \approx 1,18</math>) a polímero sólido (<math>n_{\text{core}} \approx 1,52</math>), el salto en la reflectancia de Fresnel modula la señal recibida por un fotodiodo InGaAs económico, activando el corte electrónico de los emisores de 405 nm en microsegundos.
+To stop polymerization at the exact single-mode cut thickness (<math>d_{\max} \approx 2.0\ \mu\text{m}</math>) without complex metrology, a low-power continuous-wave infrared laser diode (<math>1550\ \text{nm}</math>, optically inert to the photoinitiator) strikes the forming interface at a grazing angle. As the liquid monomer core (<math>n_{\text{liq}} \approx 1.18</math>) turns into solid polymer (<math>n_{\text{core}} \approx 1.52</math>), the jump in Fresnel reflectance modulates the signal received by an inexpensive InGaAs photodiode, triggering the electronic cutoff of the 405 nm emitters within microseconds.
 
-==== Protocolo de Drenado y Aislamiento Secuencial de Canales ====
+==== Drainage Protocol and Sequential Channel Isolation ====
 
-Para encapsular ópticamente las cuatro caras de cada canal (<math>n_{\text{core}} \approx 1,52</math>) dentro del mismo recipiente y prescindir de grabado por plasma reactivo (RIE):
+To optically encapsulate the four faces of each channel (<math>n_{\text{core}} \approx 1.52</math>) inside the same vessel and avoid reactive ion etching (RIE):
 
-# '''Polimerización del Núcleo con Micro-Puentes de Anclaje:''' El patrón proyectado incorpora un marco perimetral rígido y micro-puentes transversales (~10 µm de ancho cada 2–3 cm) que mantienen tensas las guías de acrilato fluorado (Sistema O1 con 15 % molar de EGDMA).
-# '''Sustitución Hidráulica de Fases:''' Se abre la microválvula inferior para drenar por gravedad el colchón acuoso denso (Fase A) y el monómero orgánico no reaccionado (Fase B), seguido de un enjuague suave con agua desionizada (hinchamiento volumétrico <math>< 2\ %</math>) que conserva la rugosidad capilar original (<math>\sigma_{\text{int}} \approx 1,5\ \text{nm}</math>).
-# '''Inyección y Curado del Recubrimiento (''Cladding''):''' Sin retirar la estructura del molde, se inyecta un prepolímero líquido de bajo índice de refracción (<math>n_{\text{clad}} \approx 1,38\text{--}1,40</math>, como PDMS óptico o diacrilato perfluorado) que envuelve por completo los canales suspendidos, consolidándose mediante exposición UV/azul difusa o vulcanización térmica a 80 °C para garantizar la reflexión interna total (TIR).
+# '''Core Polymerization with Micro-Anchor Bridges:''' The projected pattern includes a rigid perimeter frame and transverse micro-bridges (~10 µm wide every 2–3 cm) that keep the fluorinated acrylate waveguides taut (System O1 with 15% molar EGDMA).
+# '''Hydraulic Phase Substitution:''' The bottom micro-valve is opened to drain by gravity the dense aqueous cushion (Phase A) and the unreacted organic monomer (Phase B), followed by a gentle rinse with deionized water (volumetric swelling <math>< 2\ %</math>) that preserves the original capillary roughness (<math>\sigma_{\text{int}} \approx 1.5\ \text{nm}</math>).
+# '''Injection and Curing of the Coating (''Cladding''):''' Without removing the structure from the mold, a liquid prepolymer with a low refractive index (<math>n_{\text{clad}} \approx 1.38\text{--}1.40</math>, such as optical PDMS or perfluorinated diacrylate) is injected to fully surround the suspended channels, consolidating by diffuse UV/blue exposure or thermal vulcanization at 80 °C to guarantee total internal reflection (TIR).
 
 {| class="wikitable"
-|+ Comparativa Técnica y de Propiedad Intelectual en Síntesis Fotónica
-! Método de Manufactura
-! Costo Estimado de Taller
-! Mecánica Óptica
-! Control Vertical (Eje Z)
-! Estado de Propiedad Intelectual
+|+ Technical and Intellectual Property Comparison in Photonic Synthesis
+! Manufacturing Method
+! Estimated Workshop Cost
+! Optical Mechanics
+! Vertical Control (Z Axis)
+! Intellectual Property Status
 |-
-| '''Impresión Volumétrica Rotatoria (DISH)'''
-| 4.800 – 14.800 USD
-| Periscopio giratorio (600 RPM) + DMD de 17 kHz
-| ~12 – 19 µm (óptica)
-| Sujeto a patentes de terceros
+| '''Rotary Volumetric Printing (DISH)'''
+| 4,800 – 14,800 USD
+| Rotating periscope (600 RPM) + 17 kHz DMD
+| ~12 – 19 µm (optical)
+| Subject to third-party patents
 |-
-| '''Litografía Multihaz / Doble Color'''
-| > 10.000 USD
-| Láseres duales o escáneres galvanométricos
-| ~2 – 10 µm (fotoiniciador)
-| Sujeto a patentes de terceros
+| '''Multibeam / Dual-Color Lithography'''
+| > 10,000 USD
+| Dual lasers or galvanometric scanners
+| ~2 – 10 µm (photoinitiator)
+| Subject to third-party patents
 |-
-| '''LCD Estático + Talbot + Interfaz EDA (OPGPU)'''
+| '''Static LCD + Talbot + EDA Interface (OPGPU)'''
 | '''~120 – 180 USD'''
-| '''100 % estática''' (sin partes móviles)
-| '''< 2,0 µm''' (difusión interfacial)
-| '''Dominio Público (CC0 1.0)'''
+| '''100% static''' (no moving parts)
+| '''< 2.0 µm''' (interfacial diffusion)
+| '''Public Domain (CC0 1.0)'''
 |-
-| '''Diodos Convergentes Fijos + Interfaz EDA (OPGPU)'''
+| '''Fixed Converging Diodes + EDA Interface (OPGPU)'''
 | '''~150 – 300 USD'''
-| '''100 % estática''' (sin partes móviles)
-| '''< 2,0 µm''' (difusión interfacial)
-| '''Dominio Público (CC0 1.0)'''
+| '''100% static''' (no moving parts)
+| '''< 2.0 µm''' (interfacial diffusion)
+| '''Public Domain (CC0 1.0)'''
 |}

@@ -1,300 +1,300 @@
-# OPGPU — Arquitectura Disaggregated: Transceptor PCIe + Módulo Fotónico Remoto
+# OPGPU — Disaggregated Architecture: PCIe Transceiver + Remote Photonic Module
 
-> **Fecha:** 2026-11-19 (v0.9-disaggregated)
-> **Estado:** conceptual/simulado. No es diseño listo para fabricación.
-> **Cambio estratégico:** de "tarjeta PCIe con todo integrado" a "transceptor PCIe compacto + módulo fotónico remoto conectado por fibra con refrigeración líquida".
-
----
-
-## 1. Motivación
-
-La arquitectura original (tarjeta PCIe con módulo fotónico integrado) enfrenta riesgos críticos:
-- **Térmica:** duty-cycle PCM limitado a ~0.12 en peor caso (margen VO2 68°C).
-- **Factor forma:** restricción de espacio (75W slot o 300W con aux), limita disipación.
-- **Yield:** chips grandes en 3D tienen yield bajo.
-- **Acoplamiento fibra-chip:** requiere alineación <1 µm en tarjeta PCIe.
-
-**Arquitectura disaggregated resuelve:**
-- **Térmica:** módulo remoto puede usar refrigeración líquida (Fluorinert, cold plates), duty-cycle factible sube a **0.5–1.0**.
-- **Factor forma:** módulo remoto puede ser rack-mount o standalone, sin restricciones PCIe.
-- **Yield:** módulos 2.5D más grandes o múltiples chips pequeños interconectados ópticamente.
-- **Acoplamiento:** con espacio para lentes/GRIN, margen de alineación ±5 µm (IL 0.5–1.5 dB vs 2–5 dB).
+> **Date:** 2026-11-19 (v0.9-disaggregated)
+> **Status:** conceptual/simulated. Not a design ready for fabrication.
+> **Strategic change:** from "PCIe card with everything integrated" to "compact PCIe transceiver + remote photonic module connected by fiber with liquid cooling".
 
 ---
 
-## 2. Arquitectura de sistema
+## 1. Motivation
+
+The original architecture (PCIe card with integrated photonic module) faces critical risks:
+- **Thermal:** PCM duty cycle limited to ~0.12 in the worst case (VO2 margin 68 °C).
+- **Form factor:** space restriction (75 W slot or 300 W with aux), limits heat dissipation.
+- **Yield:** large 3D chips have low yield.
+- **Fiber-chip coupling:** requires <1 µm alignment on a PCIe card.
+
+**The disaggregated architecture resolves:**
+- **Thermal:** the remote module can use liquid cooling (Fluorinert, cold plates); the feasible duty cycle rises to **0.5–1.0**.
+- **Form factor:** the remote module can be rack-mount or standalone, with no PCIe restrictions.
+- **Yield:** larger 2.5D modules or multiple small chips interconnected optically.
+- **Coupling:** with room for lenses/GRIN, alignment margin is ±5 µm (IL 0.5–1.5 dB vs 2–5 dB).
+
+---
+
+## 2. System architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │ HOST (CPU + RAM)                                                            │
-│   └── PCIe Gen4/5 x8/x16 (eléctrico, <0.5 m)                               │
+│   └── PCIe Gen4/5 x8/x16 (electrical, <0.5 m)                               │
 │        └──┐                                                                  │
 └───────────┼─────────────────────────────────────────────────────────────────┘
             │
 ┌───────────┼─────────────────────────────────────────────────────────────────┐
-│ TRANSCEPTOR PCIe-to-Optical (tarjeta compacta o módulo SFF)                 │
+│ PCIe-to-Optical TRANSCEIVER (compact card or SFF module)                    │
 │                                                                             │
-│   [Conector PCIe edge]                                                      │
+│   [PCIe edge connector]                                                     │
 │        └── [PCIe PHY/SerDes + Controller/EP]                                │
 │               └── [FPGA/SoC: DMA, Command Processor, Scheduler]             │
-│                      ├── [Memoria staging: DDR4/DDR5]                       │
-│                      ├── [TX E/O: láseres WDM + moduladores]                │
+│                      ├── [Staging memory: DDR4/DDR5]                        │
+│                      ├── [TX E/O: WDM lasers + modulators]                  │
 │                      └── [RX O/E: PDs + TIA + ADC]                          │
 │                                                                             │
-│   Factor forma: tarjeta low-profile o módulo SFF (ej. OCP NIC 3.0)         │
-│   Potencia: 25–75W (sin límite de slot completo)                           │
+│   Form factor: low-profile card or SFF module (e.g. OCP NIC 3.0)           │
+│   Power: 25–75 W (no full-slot limit)                                       │
 └─────────────────────────────────────────────────────────────────────────────┘
             │
-            │ Fibra óptica (monomodo, 0.5–5 m)
-            │ Pérdida: <0.01 dB/m + conectores (0.2–0.5 dB c/u)
-            │ Latencia: ~5 ns/m (ida y vuelta: 10 ns/m)
+            │ Optical fiber (single-mode, 0.5–5 m)
+            │ Loss: <0.01 dB/m + connectors (0.2–0.5 dB each)
+            │ Latency: ~5 ns/m (round trip: 10 ns/m)
             │
 ┌───────────┼─────────────────────────────────────────────────────────────────┐
-│ MÓDULO FOTÓNICO REMOTO (rack/standalone, refrigeración líquida opcional)   │
+│ REMOTE PHOTONIC MODULE (rack/standalone, optional liquid cooling)           │
 │                                                                             │
-│   [Backplane óptico: MUX/DEMUX WDM, splitters, acopladores]                 │
-│        └── [Chips fotónicos 2.5D/3D: tiles MZI, PCM, EO, resonadores]      │
-│               ├── [M0: MZI/crossbar (cómputo)]                              │
-│               ├── [M1: PCM (pesos NV)]                                      │
-│               ├── [M2: VO2 (buffer volátil)]                                │
-│               └── [M3: azobenceno/espiropirano (trim/máscara)]              │
+│   [Optical backplane: WDM MUX/DEMUX, splitters, couplers]                   │
+│        └── [2.5D/3D photonic chips: MZI tiles, PCM, EO, resonators]        │
+│               ├── [M0: MZI/crossbar (compute)]                              │
+│               ├── [M1: PCM (NV weights)]                                    │
+│               ├── [M2: VO2 (volatile buffer)]                               │
+│               └── [M3: azobenzene/spiropyran (trim/mask)]                   │
 │                                                                             │
-│   [Control local: FPGA/MCU para calibración autónoma, OMCC, telemetría]    │
-│   [Sensores: temperatura, potencia óptica, BER proxy]                       │
-│   [Actuadores: TEC, calentadores PCM, drivers EO]                           │
+│   [Local control: FPGA/MCU for autonomous calibration, OMCC, telemetry]    │
+│   [Sensors: temperature, optical power, BER proxy]                          │
+│   [Actuators: TEC, PCM heaters, EO drivers]                                 │
 │                                                                             │
-│   Factor forma: módulo rack (1U–4U) o standalone con cold plate            │
-│   Potencia: 100–500W (con refrigeración líquida)                           │
-│   Refrigeración: aire (ventiladores) o líquida (Fluorinert, cold plate)    │
+│   Form factor: rack module (1U–4U) or standalone with cold plate            │
+│   Power: 100–500 W (with liquid cooling)                                    │
+│   Cooling: air (fans) or liquid (Fluorinert, cold plate)                    │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 3. Transceptor PCIe (diseño actualizado)
+## 3. PCIe transceiver (updated design)
 
-### 3.1 Función
-Convertir señales eléctricas PCIe (datos de host) a ópticas (WDM) y viceversa. **No contiene el módulo fotónico de cómputo.**
+### 3.1 Function
+Convert electrical PCIe signals (host data) to optical signals (WDM) and vice versa. **It does not contain the photonic compute module.**
 
-### 3.2 Componentes clave
+### 3.2 Key components
 
-| Bloque | Función | Implementación |
+| Block | Function | Implementation |
 |---|---|---|
-| **PCIe Controller/EP** | Endpoint PCIe, DMA, MSI-X | FPGA (Xilinx/AMD UltraScale+, Intel Agilex) o ASIC futuro |
-| **Command Processor (CP)** | Interpretar descriptores de cola, generar microsecuencias | Lógica en FPGA/SoC |
-| **Memoria staging** | Buffers de colas, pesos temporales, firmware | DDR4/DDR5 SODIMM o on-board (4–16 GB) |
-| **TX E/O** | Convertir datos a óptica (WDM) | Láseres DFB/VCSEL + moduladores (MZI o EO) + drivers |
-| **RX O/E** | Convertir óptica a eléctrica | Fotodetectores + TIA + ADC + CDR |
-| **MUX/DEMUX WDM** | Multiplexar/desmultiplexar λs | Arrayed Waveguide Grating (AWG) o filtros sintonizables |
-| **Interfaz fibra** | Conectores fibra (LC/APC o MPO) | Lentes/GRIN para acoplamiento tolerante (±5 µm) |
-| **Control/telemetría** | Sensores T/V/I, gestión de energía | MCU integrado o lógica en FPGA |
+| **PCIe Controller/EP** | PCIe endpoint, DMA, MSI-X | FPGA (Xilinx/AMD UltraScale+, Intel Agilex) or future ASIC |
+| **Command Processor (CP)** | Interpret queue descriptors, generate microsequences | Logic in FPGA/SoC |
+| **Staging memory** | Queue buffers, temporary weights, firmware | DDR4/DDR5 SODIMM or on-board (4–16 GB) |
+| **TX E/O** | Convert data to optics (WDM) | DFB/VCSEL lasers + modulators (MZI or EO) + drivers |
+| **RX O/E** | Convert optics to electrical signals | Photodetectors + TIA + ADC + CDR |
+| **WDM MUX/DEMUX** | Multiplex/demultiplex λs | Arrayed Waveguide Grating (AWG) or tunable filters |
+| **Fiber interface** | Fiber connectors (LC/APC or MPO) | Lenses/GRIN for tolerant coupling (±5 µm) |
+| **Control/telemetry** | T/V/I sensors, power management | Integrated MCU or logic in FPGA |
 
-### 3.3 Especificaciones objetivo
+### 3.3 Target specifications
 
-| Parámetro | Valor objetivo | Notas |
+| Parameter | Target value | Notes |
 |---|---|---|
-| **PCIe** | Gen4 x8 (bring-up), Gen4/5 x16 (producción) | BW: 16 GB/s (Gen4 x8), 64 GB/s (Gen5 x16) |
-| **WDM canales** | 8–16 λs | Depende de candidato (H3/G3/G2) |
-| **Potencia óptica TX** | 0–10 dBm por λ | Depende de IL del módulo remoto |
-| **Sensibilidad RX** | -20 a -10 dBm | Depende de ER y ruido |
-| **Latencia transceptor** | <100 ns | Incluye DMA, E/O, O/E, colas |
-| **Potencia eléctrica** | 25–75W | Depende de número de λs y drivers |
-| **Factor forma** | Low-profile o SFF (OCP NIC 3.0) | Cabe en slot estándar o módulo externo |
+| **PCIe** | Gen4 x8 (bring-up), Gen4/5 x16 (production) | BW: 16 GB/s (Gen4 x8), 64 GB/s (Gen5 x16) |
+| **WDM channels** | 8–16 λs | Depends on candidate (H3/G3/G2) |
+| **TX optical power** | 0–10 dBm per λ | Depends on remote module IL |
+| **RX sensitivity** | -20 to -10 dBm | Depends on ER and noise |
+| **Transceiver latency** | <100 ns | Includes DMA, E/O, O/E, queues |
+| **Electrical power** | 25–75 W | Depends on number of λs and drivers |
+| **Form factor** | Low-profile or SFF (OCP NIC 3.0) | Fits a standard slot or external module |
 
-### 3.4 Interfaz con host (OpenCL/OpenVINO)
+### 3.4 Host interface (OpenCL/OpenVINO)
 
-El transceptor expone al host un **dispositivo acelerador** vía:
+The transceiver exposes an **accelerator device** to the host via:
 
-1. **Driver de kernel (KMD):** gestiona PCIe BARs, DMA, MSI-X, resets.
-2. **Runtime OpenCL:** expone plataforma/dispositivo, colas, memoria, eventos.
-3. **Plugin OpenVINO (opcional):** traduce subgrafos soportados a microsecuencias OPGPU.
+1. **Kernel driver (KMD):** manages PCIe BARs, DMA, MSI-X, resets.
+2. **OpenCL runtime:** exposes platform/device, queues, memory, events.
+3. **OpenVINO plugin (optional):** translates supported subgraphs into OPGPU microsequences.
 
-**Flujo de comando:**
+**Command flow:**
 ```
-App OpenCL/OpenVINO
+OpenCL/OpenVINO App
    └── Runtime/Plugin
-        └── Descriptor de comando (GEMM, conv, etc.)
-             └── DMA a memoria staging del transceptor
-                  └── Doorbell MMIO → Command Processor
-                       └── Microsecuencias ópticas → TX E/O
-                            └── Fibra → Módulo remoto
-                                 └── Cómputo fotónico
+        └── Command descriptor (GEMM, conv, etc.)
+             └── DMA to transceiver staging memory
+                  └── MMIO doorbell → Command Processor
+                       └── Optical microsequences → TX E/O
+                            └── Fiber → Remote module
+                                 └── Photonic compute
                                       └── RX O/E → DMA → Host
-                                           └── Evento/IRQ → App
+                                           └── Event/IRQ → App
 ```
 
-**Modelo de memoria:**
-- **M0 (cómputo):** en módulo remoto (MZI/crossbar).
-- **M1 (pesos NV):** en módulo remoto (PCM).
-- **M2 (buffer volátil):** en módulo remoto (VO2) + staging en transceptor (DDR).
-- **M3 (trim/máscara):** en módulo remoto (azobenceno/espiropirano).
+**Memory model:**
+- **M0 (compute):** in the remote module (MZI/crossbar).
+- **M1 (NV weights):** in the remote module (PCM).
+- **M2 (volatile buffer):** in the remote module (VO2) + staging in the transceiver (DDR).
+- **M3 (trim/mask):** in the remote module (azobenzene/spiropyran).
 
-El host ve **memoria unificada** (API OpenCL) pero físicamente está en el módulo remoto. El transceptor gestiona transferencias DMA H2D/D2H de forma transparente.
+The host sees **unified memory** (OpenCL API), but it is physically in the remote module. The transceiver manages H2D/D2H DMA transfers transparently.
 
 ---
 
-## 4. Módulo fotónico remoto (diseño actualizado)
+## 4. Remote photonic module (updated design)
 
-### 4.1 Función
-Ejecutar cómputo fotónico (MVM, conv, activaciones) con memoria integrada (M0–M3). **No tiene interfaz PCIe directa.**
+### 4.1 Function
+Execute photonic compute (MVM, conv, activations) with integrated memory (M0–M3). **It has no direct PCIe interface.**
 
-### 4.2 Arquitectura interna
+### 4.2 Internal architecture
 
-| Submódulo | Función | Tecnología |
+| Submodule | Function | Technology |
 |---|---|---|
-| **Backplane óptico** | Distribución WDM, acopladores, splitters | SiPh (SiN/Si) |
-| **Tiles MZI (M0)** | Cómputo (MVM, conv) | MZIs con PCM/EO |
-| **Celdas PCM (M1)** | Pesos NV (Sb2S3) | PCM fotónica |
-| **Celdas VO2 (M2)** | Buffer volátil, gating | VO2 térmico |
-| **Celdas trim (M3)** | Calibración, máscaras | Azobenceno/espiropirano |
-| **Control local** | OMCC, calibración autónoma, telemetría | FPGA/MCU + firmware |
-| **Refrigeración** | Disipación térmica | Cold plate + Fluorinert o aire forzado |
+| **Optical backplane** | WDM distribution, couplers, splitters | SiPh (SiN/Si) |
+| **MZI tiles (M0)** | Compute (MVM, conv) | MZIs with PCM/EO |
+| **PCM cells (M1)** | NV weights (Sb2S3) | Photonic PCM |
+| **VO2 cells (M2)** | Volatile buffer, gating | Thermal VO2 |
+| **Trim cells (M3)** | Calibration, masks | Azobenzene/spiropyran |
+| **Local control** | OMCC, autonomous calibration, telemetry | FPGA/MCU + firmware |
+| **Cooling** | Heat dissipation | Cold plate + Fluorinert or forced air |
 
-### 4.3 Interfaz óptica con transceptor
+### 4.3 Optical interface to the transceiver
 
-- **Entrada:** fibra monomodo con λs de datos (ej. 1550 nm C-band) y λs de control (365/450/520/650/800 nm).
-- **MUX/DEMUX:** separa λs de datos y control, distribuye a tiles.
-- **Acopladores:** lentes/GRIN para margen de alineación ±5 µm (IL 0.5–1.5 dB).
+- **Input:** single-mode fiber with data λs (e.g. 1550 nm C-band) and control λs (365/450/520/650/800 nm).
+- **MUX/DEMUX:** separates data and control λs, distributes to tiles.
+- **Couplers:** lenses/GRIN for ±5 µm alignment margin (IL 0.5–1.5 dB).
 
-### 4.4 Refrigeración
+### 4.4 Cooling
 
-| Opción | Capacidad disipación | Complejidad | Coste |
+| Option | Dissipation capacity | Complexity | Cost |
 |---|---|---|---|
-| **Aire forzado** | 100–200W | Baja | $50–200 |
-| **Cold plate (agua)** | 200–500W | Media | $200–1000 |
-| **Inmersión (Fluorinert)** | 500–1000W | Alta | $1000–5000 |
+| **Forced air** | 100–200 W | Low | $50–200 |
+| **Cold plate (water)** | 200–500 W | Medium | $200–1000 |
+| **Immersion (Fluorinert)** | 500–1000 W | High | $1000–5000 |
 
-**Recomendación:** cold plate para prototipo (balance coste/complejidad). Inmersión para producción si duty-cycle PCM >0.5.
+**Recommendation:** cold plate for the prototype (cost/complexity balance). Immersion for production if PCM duty cycle >0.5.
 
-### 4.5 Control local autónomo
+### 4.5 Autonomous local control
 
-El módulo remoto tiene su propio **FPGA/MCU** que ejecuta:
-- **OMCC:** scheduling térmico, wear-leveling, re-mapeo.
-- **Calibración en lazo cerrado:** ajusta actuadores (TEC, calentadores PCM, EO) sin intervención del host.
-- **Telemetría:** reporta temperatura, potencia óptica, BER proxy, desgaste PCM al transceptor cada N ms.
+The remote module has its own **FPGA/MCU** that runs:
+- **OMCC:** thermal scheduling, wear-leveling, re-mapping.
+- **Closed-loop calibration:** adjusts actuators (TEC, PCM heaters, EO) without host intervention.
+- **Telemetry:** reports temperature, optical power, BER proxy, and PCM wear to the transceiver every N ms.
 
-**Ventaja:** reduce latencia de control (no necesita ida y vuelta por fibra para cada ajuste).
+**Advantage:** reduces control latency (no fiber round trip is needed for each adjustment).
 
 ---
 
-## 5. Impacto en candidatos
+## 5. Impact on candidates
 
-| Candidato | Cambio con disaggregated | Prob. éxito anterior | Prob. éxito nueva |
+| Candidate | Change with disaggregated | Previous success prob. | New success prob. |
 |---|---|---|---|
-| **H3** 2.5D | Térmica resuelta (refrigeración líquida), yield alto (chip grande o múltiples pequeños) | 55–70% | **70–85%** |
-| **G3** 2.5D | Térmica resuelta, pero co-integración PCM+EO sigue siendo reto | 45–65% | **60–75%** |
-| **G2** 2.5D | Ya era bueno en térmica (EO), beneficio menor | 50–65% | **55–70%** |
-| **H1** 3D | 3D sigue siendo reto, pero menos urgente (puedes usar múltiples H3 en paralelo) | 25–45% | **35–55%** |
-| **H4** 3D | Similar a H1 | 15–35% | **25–45%** |
+| **H3** 2.5D | Thermal resolved (liquid cooling), high yield (large chip or multiple small ones) | 55–70% | **70–85%** |
+| **G3** 2.5D | Thermal resolved, but PCM+EO co-integration is still a challenge | 45–65% | **60–75%** |
+| **G2** 2.5D | Was already good thermally (EO), smaller benefit | 50–65% | **55–70%** |
+| **H1** 3D | 3D is still a challenge, but less urgent (you can use multiple H3 in parallel) | 25–45% | **35–55%** |
+| **H4** 3D | Similar to H1 | 15–35% | **25–45%** |
 
 ---
 
-## 6. Nuevos riesgos de arquitectura disaggregated
+## 6. New risks of the disaggregated architecture
 
-| # | Riesgo | Impacto | Prob. | Mitigación |
+| # | Risk | Impact | Prob. | Mitigation |
 |---|---|---|---|---|
-| D1 | **Latencia de fibra** (~10 ns/m ida y vuelta) | Medio | Baja | Negligible vs latencia E2E (0.16–12 ms). Control local en módulo remoto para lazos rápidos. |
-| D2 | **Pérdidas de conectores** (0.2–0.5 dB c/u, 2–4 conexiones) | Bajo-Medio | Media | Total 0.4–2 dB. Conectores APC/UPC de baja pérdida, limpieza estricta. |
-| D3 | **Fiabilidad mecánica de fibra** (suciedad, doblez, vibración) | Bajo | Media | Conectores con latch, cable management, inspección periódica. |
-| D4 | **Coste de fibra + transceptores** | Bajo | Baja | $200–2000 adicional (vs $3600–12000 del módulo). <20% del coste total. |
-| D5 | **Sincronización host-módulo** | Medio | Baja | Protocolos PTP/SyncE o diseño asíncrono con buffers. |
-| D6 | **Complejidad de dos subsistemas** | Medio | Media | Transceptor + módulo remoto requieren integración y pruebas separadas. |
+| D1 | **Fiber latency** (~10 ns/m round trip) | Medium | Low | Negligible vs E2E latency (0.16–12 ms). Local control in the remote module for fast loops. |
+| D2 | **Connector losses** (0.2–0.5 dB each, 2–4 connections) | Low-Medium | Medium | Total 0.4–2 dB. Low-loss APC/UPC connectors, strict cleaning. |
+| D3 | **Mechanical fiber reliability** (dirt, bending, vibration) | Low | Medium | Latched connectors, cable management, periodic inspection. |
+| D4 | **Cost of fiber + transceivers** | Low | Low | $200–2000 additional (vs $3600–12000 for the module). <20% of total cost. |
+| D5 | **Host-module synchronization** | Medium | Low | PTP/SyncE protocols or asynchronous design with buffers. |
+| D6 | **Complexity of two subsystems** | Medium | Medium | Transceiver + remote module require separate integration and testing. |
 
 ---
 
-## 7. Plan de implementación actualizado
+## 7. Updated implementation plan
 
-### Fase 1: Transceptor PCIe (6–12 meses)
-1. **Especificación:** mapa BAR/CSR, formato descriptores, protocolo colas.
-2. **Plataforma FPGA:** PCIe Gen4 x8, DMA, DDR4, MSI-X.
-3. **E/O-O/E:** módulos eval con láseres WDM + PDs.
-4. **Firmware:** Command Processor, DMA scatter-gather, colas.
-5. **Driver/Runtime:** KMD Linux, runtime OpenCL mínimo.
+### Phase 1: PCIe transceiver (6–12 months)
+1. **Specification:** BAR/CSR map, descriptor format, queue protocol.
+2. **FPGA platform:** PCIe Gen4 x8, DMA, DDR4, MSI-X.
+3. **E/O-O/E:** eval modules with WDM lasers + PDs.
+4. **Firmware:** Command Processor, scatter-gather DMA, queues.
+5. **Driver/Runtime:** Linux KMD, minimal OpenCL runtime.
 
-### Fase 2: Módulo fotónico remoto (12–24 meses)
-1. **Backplane óptico:** MUX/DEMUX WDM, acopladores.
-2. **Chips fotónicos 2.5D:** tiles MZI + PCM (H3) o PCM+EO (G3).
-3. **Control local:** FPGA/MCU con OMCC, calibración autónoma.
-4. **Refrigeración:** cold plate + sensores térmicos.
-5. **Integración:** transceptor + fibra + módulo remoto.
+### Phase 2: Remote photonic module (12–24 months)
+1. **Optical backplane:** WDM MUX/DEMUX, couplers.
+2. **2.5D photonic chips:** MZI tiles + PCM (H3) or PCM+EO (G3).
+3. **Local control:** FPGA/MCU with OMCC, autonomous calibration.
+4. **Cooling:** cold plate + thermal sensors.
+5. **Integration:** transceiver + fiber + remote module.
 
-### Fase 3: Sistema completo (18–30 meses)
-1. **End-to-end:** host → transceptor → fibra → módulo → host.
-2. **OpenCL/OpenVINO:** ICD OpenCL funcional, plugin OpenVINO (heterogéneo o nativo).
-3. **Validación:** SI/PI, térmica, precisión numérica, RAS, estrés PCIe/DMA.
-4. **Optimización:** duty-cycle PCM, calibración, yield.
+### Phase 3: Complete system (18–30 months)
+1. **End-to-end:** host → transceiver → fiber → module → host.
+2. **OpenCL/OpenVINO:** working OpenCL ICD, OpenVINO plugin (heterogeneous or native).
+3. **Validation:** SI/PI, thermal, numerical accuracy, RAS, PCIe/DMA stress.
+4. **Optimization:** PCM duty cycle, calibration, yield.
 
 ---
 
-## 8. Presupuesto de enlace actualizado
+## 8. Updated link budget
 
-Con arquitectura disaggregated:
+With the disaggregated architecture:
 
-| Componente | IL (dB) | Notas |
+| Component | IL (dB) | Notes |
 |---|---|---|
-| Acoplador transceptor → fibra | 0.5–1.5 | Lentes/GRIN, ±5 µm |
-| Fibra (1–5 m) | <0.01–0.05 | Monomodo, baja pérdida |
-| Conectores (2–4) | 0.4–2.0 | APC/UPC |
-| MUX/DEMUX en módulo | 1.0–3.0 | AWG o filtros |
-| Ruta óptica en módulo (H3) | 8.0–10.0 | MZIs + PCM + cruces |
-| **Total IL (H3)** | **10.0–16.5** | vs 10.4 dB original (tarjeta integrada) |
-| **Margen enlace (H3)** | **8.6–14.6 dB** | vs 10.6 dB original (sigue siendo >3 dB) |
+| Transceiver → fiber coupler | 0.5–1.5 | Lenses/GRIN, ±5 µm |
+| Fiber (1–5 m) | <0.01–0.05 | Single-mode, low loss |
+| Connectors (2–4) | 0.4–2.0 | APC/UPC |
+| MUX/DEMUX in module | 1.0–3.0 | AWG or filters |
+| Optical path in module (H3) | 8.0–10.0 | MZIs + PCM + crossings |
+| **Total IL (H3)** | **10.0–16.5** | vs 10.4 dB original (integrated card) |
+| **Link margin (H3)** | **8.6–14.6 dB** | vs 10.6 dB original (still >3 dB) |
 
-**Conclusión:** IL aumenta 0–6 dB por conectores/fibra/MUX, pero margen sigue siendo suficiente (>3 dB). Si IL >14 dB, aumentar potencia láser o mejorar acopladores.
-
----
-
-## 9. Recomendaciones
-
-1. **Adoptar arquitectura disaggregated como diseño base.**
-2. **Priorizar H3 2.5D** con módulo remoto y refrigeración líquida (probabilidad de éxito 70–85%).
-3. **Desarrollar transceptor PCIe primero** (6–12 meses, menor riesgo, valida interfaz host).
-4. **Módulo remoto en paralelo** (12–24 meses, mayor riesgo, requiere fotónica madura).
-5. **Posponer 3D (H1/H4)** hasta validar 2.5D disaggregated.
-6. **Búsqueda FTO específica** antes de fabricación (transceptor + módulo fotónico).
+**Conclusion:** IL increases by 0–6 dB due to connectors/fiber/MUX, but the margin is still sufficient (>3 dB). If IL >14 dB, increase laser power or improve couplers.
 
 ---
 
-*Documento conceptual; no constituye asesoría legal, ni diseño listo para fabricación, ni garantía de rendimiento/FTO.*
+## 9. Recommendations
+
+1. **Adopt the disaggregated architecture as the baseline design.**
+2. **Prioritize H3 2.5D** with a remote module and liquid cooling (success probability 70–85%).
+3. **Develop the PCIe transceiver first** (6–12 months, lower risk, validates the host interface).
+4. **Remote module in parallel** (12–24 months, higher risk, requires mature photonics).
+5. **Postpone 3D (H1/H4)** until the disaggregated 2.5D design is validated.
+6. **Specific FTO search** before fabrication (transceiver + photonic module).
+
+---
+
+*Conceptual document; it is not legal advice, a design ready for fabrication, or a guarantee of performance/FTO.*
 
 
 ## 5. OEM Thermal Immersion Stabilizer (OEM: Optical Engine Module)
 
-Basado en la arquitectura desagregada, el módulo fotónico puede sumergirse en un tanque de inmersión para estabilizar térmicamente su operación. El transceptor (Nivel 1, electrónico) se referencia de forma convencional dentro del servidor; el módulo óptico (Nivel 3) se sumerge. El módulo es puramente pasivo/óptico: el calor se genera en:
-1. Escritura de memoria y calibración (pulso de calor al estado PCM/VO2).
-2. El flujo de datos produce cambios de n mínimos, pero la deriva térmica de guías poliméricas (dn/dT alta) puede desalibrar MZI.
+Based on the disaggregated architecture, the photonic module can be submerged in an immersion tank to thermally stabilize its operation. The transceiver (Level 1, electronic) is referenced conventionally inside the server; the optical module (Level 3) is submerged. The module is purely passive/optical: heat is generated in:
+1. Memory writing and calibration (heat pulse to the PCM/VO2 state).
+2. Data flow produces minimal n changes, but thermal drift of polymer waveguides (high dn/dT) can detune MZIs.
 
-### Requisitos técnicos del tanque de inmersión
+### Technical requirements of the immersion tank
 
-| Parámetro | Requisito | Notas |
+| Parameter | Requirement | Notes |
 |---|---|---|
-| Transparencia óptica | ≥99% a 650 nm (PCM write) y 1530–1565 nm (datos), 800/365/450/520 nm (control/trim) | Novec 7100/7200: transparentes en visible/NIR; agua desiacturred: transparente en 650 nm, no en 1550 nm. |
-| Dieléctrico | σ < 10⁻⁴ S/m (idealmente >10⁵ Ω·cm) | Sin cortocircuitos por condensación. |
-| Viscosidad | ≤ 2 cP | Baja para enfriamiento efectivo. |
-| Conductividad térmica | ≥ 0.6 W/mK | (Novec 7100/7200 ~0.5–0.7 W/mK). |
-| Compatibilidad con polímeros | Δn frente a guías (PMMA, PS, Zeonex, Topas, fluorocarbohidratos) | Verificar antes de diseñar conexiones; fluidos fluorados: Δn ≈ 0. |
-| Temperatura operativa | Módulo: 10–50 °C (Sb2S3/VO2; VO2 68 °C); ±0.1–0.5 °C estabilidad | Setpoint según perfil. |
-| Disipación | Control PID: velocidad de recirculación + potencia de calentadores | Valores objetivo: 3-8 W/mod est. ρPTC. |
-| Environmental | N2 blanket opcional; filtros secos | Reducir absorción de agua en juntas. |
+| Optical transparency | ≥99% at 650 nm (PCM write) and 1530–1565 nm (data), 800/365/450/520 nm (control/trim) | Novec 7100/7200: transparent in visible/NIR; deionized water: transparent at 650 nm, not at 1550 nm. |
+| Dielectric | σ < 10⁻⁴ S/m (ideally >10⁵ Ω·cm) | No short circuits from condensation. |
+| Viscosity | ≤ 2 cP | Low for effective cooling. |
+| Thermal conductivity | ≥ 0.6 W/mK | (Novec 7100/7200 ~0.5–0.7 W/mK). |
+| Polymer compatibility | Δn against waveguides (PMMA, PS, Zeonex, Topas, fluorocarbons) | Verify before designing connections; fluorinated fluids: Δn ≈ 0. |
+| Operating temperature | Module: 10–50 °C (Sb2S3/VO2; VO2 68 °C); ±0.1–0.5 °C stability | Setpoint by profile. |
+| Dissipation | PID control: recirculation speed + heater power | Target values: 3-8 W/mod est. ρPTC. |
+| Environmental | Optional N2 blanket; dry filters | Reduce water absorption in joints. |
 
-Candidatos (verificar especificaciones en fuentes):
-- **3M Novec 7100/7200:** dieléctricos, transparentes en visible/NIR, baja viscosidad (~0.9–1.2 cP), ~0.5–0.7 W/mK.
-- **Agua desiacturred + inhibidores (módulos sin láseres 1550 nm en immersion):** transparente en 650 nm (PCM write).
-- **Aceites de silicona fluidos:** transparentes, Δn ≈ 0.02–0.08 (dar margen).
+Candidates (verify specifications in the sources):
+- **3M Novec 7100/7200:** dielectrics, transparent in visible/NIR, low viscosity (~0.9–1.2 cP), ~0.5–0.7 W/mK.
+- **Deionized water + inhibitors (modules without 1550 nm lasers in immersion):** transparent at 650 nm (PCM write).
+- **Fluid silicone oils:** transparent, Δn ≈ 0.02–0.08 (give margin).
 
-### Control térmico
+### Thermal control
 
-1. **Margen operativo:** módulo a 10–50 °C; ±0.1–0.5 °C de estabilidad del parámetro.
-2. **Sensores:** RTD/TC enchufados en el tanque; bucle PID con velocidad de recirculación + caldera.
-3. **Conexiones ópticas herméticas:** conectores MPO/APC sellados; ninguna gota de líquido en juntas ópticas.
-4. **Termodrenado:** ventiladores de tanque; radiadores de radiación; sensor de temperatura ambiente.
-5. **Protocolos de calibración:** estado de la memoria PCM (M1) verificado periódicamente; reseteo si desviación >5%.
+1. **Operating margin:** module at 10–50 °C; ±0.1–0.5 °C parameter stability.
+2. **Sensors:** RTD/TC plugged into the tank; PID loop with recirculation speed + heater.
+3. **Hermetic optical connections:** sealed MPO/APC connectors; no liquid drop on optical joints.
+4. **Heat rejection:** tank fans; radiator heat rejection; ambient temperature sensor.
+5. **Calibration protocols:** PCM memory state (M1) checked periodically; reset if deviation >5%.
 
-### Interfaz de operación
+### Operating interface
 
-1. **Datos ópticos:** ritmo 0.5–5 m; fusiones: 90–95% - varía con fluido.
-2. **Perfiles térmicos:** parámetros de punto de referencia conectables (logging perfil de cada modo, ±0.5 °C calibrado).
-3. **Alertas:** telemetría remota (temperatura del módulo, caudal, descalibración de fase), interfaz de calibración.
+1. **Optical data:** length 0.5–5 m; coupling 90–95% — varies with fluid.
+2. **Thermal profiles:** connectable reference point parameters (profile logging for each mode, calibrated ±0.5 °C).
+3. **Alerts:** remote telemetry (module temperature, flow rate, phase detuning), calibration interface.
 
 
 ## 6. OEM Brush: Integrated Coolant + Thermal Control
@@ -309,72 +309,72 @@ See `hardware/current-strategies-schematics-and-instructions.md` (OEM Brush sect
 
 ## 7. OEM Brush Physics (Strengthened Theory)
 
-The OEM Brush (H1 Membrane-Brush NV 3D) is a 3D extruded brush of polymeric aletas over a common base:
+The OEM Brush (H1 Membrane-Brush NV 3D) is a 3D extruded brush of polymeric fins over a common base:
 
-- **Vertical interconnection via TIR at 45° bevels:** Light travels horizontally in main base channels; 45° bevels redirect it vertically via total internal reflection (TIR) into each aleta (MZI+PCM). Critical angle: θ_c = arcsin(n_clad/n_core); must be < 45° for TIR at 45° (e.g., SU-8 n=1.57 + air n=1.0 → 39.5° OK; exterior n=1.40 → 63.1° escapes – requires reflective dielectric/metal coating, e.g. Al/Ag, <-60 dB). Second 45° bevel at aleta end returns light to base or jumps to next aleta.
-- **Volumetric area scaling:** 100 vertical aletas of 2 cm height on a 5×5 cm base = 400 cm² of active compute area (16× flat), same footprint.
-- **Laminar convection between aletas:** Refrigerant flows laminarly between thin aletas (como radiadores); heat from membranes/PCM to coolant in µm distances; no hotspots.
-- **Manufacturing by molding (polymers):** Monolithic via thermal extrusion, hot embossing, or micro-injection molding (R2R at low cost). Aletas 200–500 µm thick; fluid channels 500 µm–1 mm; heights 5–20 mm.
-- **Sealed membrane cavities:** Membranes operate in hermetic (vacuum/inert gas) micro-cavities inside aletas: direct coolant contact, no viscous drag during high-frequency switching.
-- **Passive alignment (V-grooves):** V-shaped grooves moldeadas en el proceso para SMF-28 fiber alignment to main channels (no laser alignment).
-- **Mechanical resilience:** Polymer aletas absorb mechanical energy from fluid flow without fatigue (unlike brittle silicon).
+- **Vertical interconnection via TIR at 45° bevels:** Light travels horizontally in main base channels; 45° bevels redirect it vertically via total internal reflection (TIR) into each fin (MZI+PCM). Critical angle: θ_c = arcsin(n_clad/n_core); must be < 45° for TIR at 45° (e.g., SU-8 n=1.57 + air n=1.0 → 39.5° OK; exterior n=1.40 → 63.1° escapes – requires reflective dielectric/metal coating, e.g. Al/Ag, <-60 dB). Second 45° bevel at the fin end returns light to the base or jumps to the next fin.
+- **Volumetric area scaling:** 100 vertical fins of 2 cm height on a 5×5 cm base = 400 cm² of active compute area (16× flat), same footprint.
+- **Laminar convection between fins:** Refrigerant flows laminarly between thin fins (like radiators); heat from membranes/PCM to coolant over µm distances; no hotspots.
+- **Manufacturing by molding (polymers):** Monolithic via thermal extrusion, hot embossing, or micro-injection molding (R2R at low cost). Fins 200–500 µm thick; fluid channels 500 µm–1 mm; heights 5–20 mm.
+- **Sealed membrane cavities:** Membranes operate in hermetic (vacuum/inert gas) micro-cavities inside fins: direct coolant contact, no viscous drag during high-frequency switching.
+- **Passive alignment (V-grooves):** V-shaped grooves molded in the process for SMF-28 fiber alignment to main channels (no laser alignment).
+- **Mechanical resilience:** Polymer fins absorb mechanical energy from fluid flow without fatigue (unlike brittle silicon).
 
 See `hardware/current-strategies-schematics-and-instructions.md` (OEM Brush Physics section) for the full theory.
 
 
-## 8. OEM Brush: Estrategias de ensamblado (tolerancia a errores)
+## 8. OEM Brush: Assembly strategies (fault tolerance)
 
-Dos arquitecturas de ensamblado para el OEM Brush sin necesidad de alinear canales microscópicos:
+Two assembly architectures for the OEM Brush without the need to align microscopic channels:
 
-1. **Arquitectura de "Haz Expandido" (bloques encajables):** expansores adiabáticos + micro-lentes colimadoras en la base/placas (enscha luz 3 µm → 100–200 µm antes de la unión); micro-lentes dentro de la placa refocan hacia guías microscópicas; adhesivo óptico de índice igualado; tolerancia 10–20 µm.
-2. **Arquitectura "Lámina Continua Plegada/Enrollada" (Swiss-Roll):** lámina flexible R2R (PDMS/SU-8/PC); red de guías+membranas dentro; plegado en acordeón/espiral con separadores; luz continua (radios ≥ 5 mm); flujo paralelo a los pliegues.
+1. **"Expanded Beam" architecture (snap-in blocks):** adiabatic expanders + collimating micro-lenses at the base/plates (expand light 3 µm → 100–200 µm before the joint); micro-lenses inside the plate refocus toward microscopic waveguides; index-matched optical adhesive; tolerance 10–20 µm.
+2. **"Continuous Folded/Rolled Sheet" (Swiss-Roll) architecture:** flexible R2R sheet (PDMS/SU-8/PC); waveguide+membrane network inside; accordion/spiral folding with spacers; continuous light (radii ≥ 5 mm); flow parallel to the folds.
 
-Ver `hardware/current-strategies-schematics-and-instructions.md` (sección OEM Brush Estrategias de ensamblado).
-
-
-## 10. OEM Brush: Método Principal de Ensamblado — Lámina Continua Plegada o Enrollada
-
-El OEM Brush (H1 Membrane-Brush NV 3D) adopta como método principal de ensamblado: **Lámina Continua Plegada o Enrollada (Swiss-Roll)**:
-- Lámina R2R de polímero flexible (PDMS/SU-8/PC, ~100 µm) con red de guías+membranas integradas.
-- Plegado en acordeón o espiral con separadores (flujo paralelo a los pliegues).
-- Sin uniones ópticas entre capas; sin tapers/micro-lentes; sin adhesivos ópticos.
-- Ver `hardware/current-strategies-schematics-and-instructions.md` (sección OEM Brush Estrategias de ensamblado).
+See `hardware/current-strategies-schematics-and-instructions.md` (OEM Brush Assembly Strategies section).
 
 
-## 11. OEM Brush Sheet v1: Cálculo de dimensionamiento y límite de atenuación (OPGPU-Sheet-v1)
+## 10. OEM Brush: Main Assembly Method — Continuous Folded or Rolled Sheet
 
-- Límite físico: presupuesto de atenuación — guías poliméricas (SU-8/PMMA) en C-band (1550 nm) tienen pérdida 0.1–0.5 dB/cm; presupuesto óptico de 15 dB → máximo 25–35 cm de luz en línea sin amplificación; solución: pases transversales de 10–15 cm (lámina muy larga sin atenuación).
-- Capacidad por lámina estándar: lámina 10 × 100 cm, 20 pliegues ≥ 5 mm, 2,000 canales ópticos, ~68.6 cm lineales → ~3,430 nodos/canal → **~6.86 millones de nodos ópticos por lámina**.
-- Rendimiento: conservador 1 λ ≈ 1,370 TOPS; optimizado 16 λ (WDM C-band) ≈ 219,000 TOPS; bottleneck real: PCIe 5.0 x16 800 Gbps ≈ 100–400 TOPS efectivos.
-- Escalabilidad de láminas en sistema: desktop 1–4 láminas (tanque 5L, área ≈ 4,000 cm²); rack 4U 16–32 láminas (≈ 3.2 m², mismo tanque).
-Ver `hardware/current-strategies-schematics-and-instructions.md` (sección OEM Brush Sheet v1).
-
-
-## 13. OEM Brush + OPGPU-TX-V1: Transductor Electro-Óptico PCIe (Nivel 1, FPGA + QSFP28/QSFP-DD)
-
-El Nivel 1 (transceptor) es una tarjeta PCIe accesible y económica:
-- **Arquitectura interna (4 bloques lógicos en FPGA):** PCIe Camaleón (SR-IOV + CXL: RAM/GPU/NPU por function) + OMCC/Bit-Slicing + buffer DDR4-5 + front-end QSFP28/QSFP-DD.
-- **Soporte OpenCL 3.0** (PoCL/Rusticl, sin monopolios) y **OpenVINO** (Apache 2.0, plugin OPGPU para MatMul/convoluciones).
-- **BOM ≈ $280–590** (vs $400–600 original; reducción accesible con FPGA de gama media + transceptores estándar).
-- Ver `hardware/OPGPU_TX_V1.md`.
+The OEM Brush (H1 Membrane-Brush NV 3D) adopts as its main assembly method: **Continuous Folded or Rolled Sheet (Swiss-Roll)**:
+- R2R sheet of flexible polymer (PDMS/SU-8/PC, ~100 µm) with an integrated waveguide+membrane network.
+- Accordion or spiral folding with spacers (flow parallel to the folds).
+- No optical joints between layers; no tapers/micro-lenses; no optical adhesives.
+- See `hardware/current-strategies-schematics-and-instructions.md` (OEM Brush Assembly Strategies section).
 
 
-## 14. OEM Brush + OPGPU-TX-V1: Optical Switch Matrix y Autodiagnóstico Cruzado
+## 11. OEM Brush Sheet v1: Sizing calculation and attenuation limit (OPGPU-Sheet-v1)
 
-El Nivel 1 (transceptor PCIe) incluye una matriz de conmutación óptica interna (Cross-Connect & Loopback):
-- Conmutador óptico 2x2 (MEMS/sólido, dominio público) entre salidas QSFP28 y tanque de láminas.
-- Estado Normal: TX1→ext A | ext B→RX1; TX2→ext C | ext D→RX2 (configurable).
-- Estado Prueba (autodiagnóstico): TX1 ══(Bucle Cruzado Interno + Atenuador)══→ RX2; TX2 ══(Bucle Cruzado Interno + Atenuador)══→ RX1.
-- Función: autodiagnóstico de BER/potencia sin tanque; calibración del PID y Bit-Slicing antes de conexión de módulo; emulación de hardware (HIL) para OpenCL/OpenVINO.
-- Blindaje prior art: desacoplamiento de protocolo (transceptores estándar injecting PAM-4), cross-loopback con atenuación simulada, multiplexación de roles (CXL + OpenCL + OpenVINO).
-Ver `hardware/OPGPU_TX_V1.md` (secciones 4–6).
+- Physical limit: attenuation budget — polymer waveguides (SU-8/PMMA) in C-band (1550 nm) have 0.1–0.5 dB/cm loss; optical budget of 15 dB → maximum 25–35 cm of in-line light without amplification; solution: transverse passes of 10–15 cm (very long sheet without attenuation).
+- Capacity per standard sheet: 10 × 100 cm sheet, 20 folds ≥ 5 mm, 2,000 optical channels, ~68.6 linear cm → ~3,430 nodes/channel → **~6.86 million optical nodes per sheet**.
+- Throughput: conservative 1 λ ≈ 1,370 TOPS; optimized 16 λ (C-band WDM) ≈ 219,000 TOPS; real bottleneck: PCIe 5.0 x16 800 Gbps ≈ 100–400 effective TOPS.
+- Sheet scalability in the system: desktop 1–4 sheets (5 L tank, area ≈ 4,000 cm²); 4U rack 16–32 sheets (≈ 3.2 m², same tank).
+See `hardware/current-strategies-schematics-and-instructions.md` (OEM Brush Sheet v1 section).
 
 
-## Nota de interpretación: plataforma polimérica primaria (con alternativa de base de silicio)
+## 13. OEM Brush + OPGPU-TX-V1: PCIe Electro-Optical Transducer (Level 1, FPGA + QSFP28/QSFP-DD)
 
-El diseño primario es **polímero**:
-- Módulo OEM Brush (H1) con membranas poliméricas (SU-8, PDMS, PVDF/ITO) en micro-cavidades, lámina plegada en acordeón, aletas poliméricas.
-- Guías de onda poliméricas (PMMA, poliestireno, Zeonex/Topas, fluorocarbohidratos) — pérdidas aceptables 0.1–1 dB/cm en C-band.
-- Memorias polyméricas: M1 = PCM orgánicos (diaryleténico, spiropirano, DASA — materiales estándar, no propietarios).
+Level 1 (transceiver) is an affordable, accessible PCIe card:
+- **Internal architecture (4 logic blocks in FPGA):** Chameleon PCIe (SR-IOV + CXL: RAM/GPU/NPU per function) + OMCC/Bit-Slicing + DDR4-5 buffer + QSFP28/QSFP-DD front-end.
+- **OpenCL 3.0 support** (PoCL/Rusticl, no monopolies) and **OpenVINO** (Apache 2.0, OPGPU plugin for MatMul/convolutions).
+- **BOM ≈ $280–590** (vs $400–600 original; accessible reduction with mid-range FPGA + standard transceivers).
+- See `hardware/OPGPU_TX_V1.md`.
 
-La **base de silicio** corresponde al transductor (FPGA silicón + serdes) y a las estrategias membrane-stack (G2, G3, H3): plataformas SiN/SiPh (esponas dieléctricas conocidas: SiN/SiO2/TiO2) como alternativa abierta.
+
+## 14. OEM Brush + OPGPU-TX-V1: Optical Switch Matrix and Cross Self-Test
+
+Level 1 (PCIe transceiver) includes an internal optical switch matrix (Cross-Connect & Loopback):
+- 2x2 optical switch (MEMS/solid-state, public domain) between QSFP28 outputs and the sheet tank.
+- Normal state: TX1→ext A | ext B→RX1; TX2→ext C | ext D→RX2 (configurable).
+- Test state (self-test): TX1 ══(Internal Cross-Loopback + Attenuator)══→ RX2; TX2 ══(Internal Cross-Loopback + Attenuator)══→ RX1.
+- Function: BER/power self-test without the tank; PID and Bit-Slicing calibration before module connection; hardware emulation (HIL) for OpenCL/OpenVINO.
+- Prior-art shielding: protocol decoupling (standard transceivers injecting PAM-4), cross-loopback with simulated attenuation, multiplexing of roles (CXL + OpenCL + OpenVINO).
+See `hardware/OPGPU_TX_V1.md` (sections 4–6).
+
+
+## Interpretation note: primary polymer platform (with a silicon-base alternative)
+
+The primary design is **polymer**:
+- OEM Brush module (H1) with polymer membranes (SU-8, PDMS, PVDF/ITO) in micro-cavities, accordion-folded sheet, polymer fins.
+- Polymer waveguides (PMMA, polystyrene, Zeonex/Topas, fluorocarbons) — acceptable losses 0.1–1 dB/cm in C-band.
+- Polymer memories: M1 = organic PCM (diarylethene, spiropyran, DASA — standard, non-proprietary materials).
+
+The **silicon base** corresponds to the transducer (silicon FPGA + serdes) and to the membrane-stack strategies (G2, G3, H3): SiN/SiPh platforms (known dielectric platforms: SiN/SiO2/TiO2) as an open alternative.

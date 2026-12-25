@@ -1,52 +1,52 @@
-# Estado de avance máximo (simulación/I+D con recursos disponibles)
+# Maximum progress status (simulation/R&D with available resources)
 
-> **Fecha:** 2026-11-18 (conceptual, basado en repo `main`).  
-> **Alcance:** máximo avance posible en simulación/análisis/modelado con los datos, scripts y referencias públicas disponibles en este entorno (sin mediciones, sin FEM/FDTD/RTL externo, sin laboratorio).  
-> **Objetivo del proyecto:** OPGPU de dominio público/arte previo (defensivo) para uso libre, con ruta S1–S4 (simulación) y E1–E4 (experimentos).
+> **Date:** 2026-11-18 (conceptual, based on the `main` repo).  
+> **Scope:** maximum possible progress in simulation/analysis/modeling with the data, scripts, and public references available in this environment (no measurements, no external FEM/FDTD/RTL, no laboratory).  
+> **Project goal:** public-domain/prior-art OPGPU (defensive) for free use, with path S1–S4 (simulation) and E1–E4 (experiments).
 
-## 1. Qué se tiene (consolidado)
+## 1. What is available (consolidated)
 
-- **Estrategias/candidatos y diseño:** A–G, H1–H5, priorizados H3/G2/G3/H1/H4 (módulos en `candidates/`), esquemáticos/instrucciones v0.8, jerarquía M0–M3/OMCC, PCIe/OpenCL/OpenVINO, dimensiones fabricables, roadmap S1–S4/E1–E4.
-- **Dominio público/arte previo:** intención CC0 1.0, avisos aplicados, divulgaciones defensivas (`DEFENSIVE_DISCLOSURES/`), plan de publicación/archivado (Zenodo/ip.com/Wayback). **Pendiente legal/acción externa:** ejecución CC0 por titulares, DOIs/IDs y envíos.
-- **Versionado:** tags y releases publicados (Zenodo vinculado; DOIs por confirmar).
+- **Strategies/candidates and design:** A–G, H1–H5, prioritized H3/G2/G3/H1/H4 (modules in `candidates/`), v0.8 schematics/instructions, M0–M3/OMCC hierarchy, PCIe/OpenCL/OpenVINO, manufacturable dimensions, S1–S4/E1–E4 roadmap.
+- **Public domain/prior art:** CC0 1.0 intent, notices applied, defensive disclosures (`DEFENSIVE_DISCLOSURES/`), publication/archiving plan (Zenodo/ip.com/Wayback). **Pending legal action/external action:** CC0 execution by rights holders, DOIs/IDs, and submissions.
+- **Versioning:** tags and releases published (Zenodo linked; DOIs to be confirmed).
 
-## 2. Simulaciones y cálculos completados (S1–S4 y extensiones)
+## 2. Completed simulations and calculations (S1–S4 and extensions)
 
-| Bloque | Modelos/artefactos | Resultado clave (conceptual) |
+| Block | Models/artifacts | Key result (conceptual) |
 |---|---|---|
-| **S1 Enlace + térmica** | `model_s1_link_thermal.py`, `outputs/s1_*`, `outputs/s1_layout_duty.*`, `figures/s1_*` | Márgenes de enlace positivos; térmica PCM viable en nominal con secuenciado/aislamiento/enfriamiento; duty peor-caso seguro ~0.12 (H3/G3/H1), ~0.18 (H4 spread_out) en barrido layout/duty. FEM 3D transitorio pendiente (externo). |
-| **S2 Perfiles sistema** | `model_s2_system_profiles.py`, `simulate_opgpu_system.py`, `outputs/s2_system_profiles.*`, `outputs/opgpu_system_*` | Edge/ws/dc con M0–M3/OMCC+P1; cumplimiento de objetivos por perfil condicionado a partición/colas reales (S3/E3). |
-| **S3 PCIe/colas/OpenVINO** | `model_s3_pcie_openvino.py`, `model_s3_runtime_traces.py`, `model_openvino_realistic_traces.py`, `outputs/s3_*`, `outputs/openvino_realistic_traces.*` | E2E Gen4x8 ~0.16–12 ms por carga; contención mitigable con colas/batching/coalescing/DMA; partición A–D: CNN/MLP favorables en C/D, Transformer más fallback. Políticas de memoria (pesos residentes/tiling/pipeline) reducen copias/E2E. Validación con trazas IR/RTL reales pendiente. |
-| **S4 Variabilidad, yield y coste** | `model_s4_variability_yield.py`, `model_s4_cost_overhead.py`, `outputs/s4_*` | H3/G3 robustos 2.5D; H1/H4 requieren particionado/redundancia/control de proceso. Capacidad efectiva con overhead: H3 3.01 TOPS (0.86), G2 4.93 (0.897), G3 4.45 (0.89), H1 7.02 (0.78), H4 7.40 (0.74). Calibración con metrología pendiente. |
-| **Precisión analógica/quantización** | `model_accuracy_quantization.py`, `outputs/accuracy_quantization.*` | INT8 + calibración en lazo cerrado: proxy ~0.95–0.98 (CNN) según candidato; H1/H4 más sensibles a varianza de fase/IL. Validar con mediciones E/O-O/E y accuracy real. |
-| **Deriva térmica/estabilidad** | `model_thermal_drift_stability.py`, `outputs/thermal_drift_stability.*` | Control en lazo cerrado necesario; H3 estabilizable en modelo simplificado, G3 parcial, H1/H4 exigen mayor aislamiento/control eficiente (potencia de control alta en modelo → optimizar actuadores). Calibrar con respuesta medida. |
-| **Sensibilidad láser/E-O/BER** | `model_laser_eo_ber_sensitivity.py`, `outputs/laser_eo_ber_sensitivity.*` | Ventanas operativas dependen de IL/ER/sesgo; H4 más exigente (no alcanza umbral en barrido). Requiere medición RIN/PD/linealidad/BER. |
-| **Endurance/duty y co-optimización** | `model_reliability_endurance_duty.py`, `model_duty_throughput_endurance.py`, `outputs/reliability_endurance_duty.*`, `outputs/duty_throughput_endurance.*` | Con mapeo **weight-stationary** y baja fracción de reescritura, inferencia/actualizaciones periódicas compatibles en modelo (PCM); aprendizaje continuo agresivo exige wear-leveling/limitación de rewrites. Validar con ciclado/retención medidos. |
-| **Potencia/energía y Pareto** | `model_power_energy.py`, `model_pareto_multio bjective.py` (corregido: `pareto_multiobjective`), `outputs/power_energy_budget.*`, `outputs/pareto_multiobjective.*` | Tendencias TOPS/W y costo-eficiencia por perfil (proxies); G3/G2 eficientes, H3 balanceado/abierto, 3D con overheads. No es BOM ni medición. |
-| **Envolvente integrada y variantes** | `model_architecture_envelope.py`, `test_architecture_variants.py`, `outputs/architecture_*` | V1 H3 base (16/0), V2 G3 (19/0), V3 G2 (16/0, con S4 coste incluido), V4 H1 (16/0), V5 H4 (13/0), V6 plataforma común (19/0) — pruebas conceptuales contra umbrales de simulación; 3D mantiene riesgos de integración. |
-| **Referencias obtenidas** | `data/reference_params_supplement.json` | Parámetros públicos de referencia (Sb₂S₃, deriva ~80 pm/K, ENOB, mixes de grafos) para suplir entradas faltantes. |
+| **S1 Link + thermal** | `model_s1_link_thermal.py`, `outputs/s1_*`, `outputs/s1_layout_duty.*`, `figures/s1_*` | Positive link margins; PCM thermal feasible in nominal case with sequencing/isolation/cooling; safe worst-case duty ~0.12 (H3/G3/H1), ~0.18 (H4 spread_out) in the layout/duty sweep. 3D transient FEM pending (external). |
+| **S2 System profiles** | `model_s2_system_profiles.py`, `simulate_opgpu_system.py`, `outputs/s2_system_profiles.*`, `outputs/opgpu_system_*` | Edge/ws/dc with M0–M3/OMCC+P1; per-profile target compliance depends on real partition/queues (S3/E3). |
+| **S3 PCIe/queues/OpenVINO** | `model_s3_pcie_openvino.py`, `model_s3_runtime_traces.py`, `model_openvino_realistic_traces.py`, `outputs/s3_*`, `outputs/openvino_realistic_traces.*` | E2E Gen4x8 ~0.16–12 ms per workload; contention can be mitigated with queues/batching/coalescing/DMA; partition A–D: CNN/MLP favorable in C/D, Transformer more fallback. Memory policies (resident weights/tiling/pipeline) reduce copies/E2E. Validation with real IR/RTL traces pending. |
+| **S4 Variability, yield, and cost** | `model_s4_variability_yield.py`, `model_s4_cost_overhead.py`, `outputs/s4_*` | H3/G3 robust in 2.5D; H1/H4 require partitioning/redundancy/process control. Effective capacity with overhead: H3 3.01 TOPS (0.86), G2 4.93 (0.897), G3 4.45 (0.89), H1 7.02 (0.78), H4 7.40 (0.74). Calibration with metrology pending. |
+| **Analog precision/quantization** | `model_accuracy_quantization.py`, `outputs/accuracy_quantization.*` | INT8 + closed-loop calibration: proxy ~0.95–0.98 (CNN) depending on candidate; H1/H4 more sensitive to phase/IL variance. Validate with E/O-O/E measurements and real accuracy. |
+| **Thermal drift/stability** | `model_thermal_drift_stability.py`, `outputs/thermal_drift_stability.*` | Closed-loop control needed; H3 stabilizable in simplified model, G3 partially, H1/H4 need more isolation/efficient control (high control power in model → optimize actuators). Calibrate with measured response. |
+| **Laser/E-O/BER sensitivity** | `model_laser_eo_ber_sensitivity.py`, `outputs/laser_eo_ber_sensitivity.*` | Operating windows depend on IL/ER/bias; H4 most demanding (does not reach threshold in sweep). Requires RIN/PD/linearity/BER measurement. |
+| **Endurance/duty and co-optimization** | `model_reliability_endurance_duty.py`, `model_duty_throughput_endurance.py`, `outputs/reliability_endurance_duty.*`, `outputs/duty_throughput_endurance.*` | With **weight-stationary** mapping and a low rewrite fraction, inference/periodic updates are compatible in the model (PCM); aggressive continuous learning requires wear-leveling/rewrite limits. Validate with measured cycling/retention. |
+| **Power/energy and Pareto** | `model_power_energy.py`, `model_pareto_multio bjective.py` (fixed: `pareto_multiobjective`), `outputs/power_energy_budget.*`, `outputs/pareto_multiobjective.*` | TOPS/W and cost-efficiency trends per profile (proxies); G3/G2 efficient, H3 balanced/open, 3D with overheads. Not a BOM or a measurement. |
+| **Integrated envelope and variants** | `model_architecture_envelope.py`, `test_architecture_variants.py`, `outputs/architecture_*` | V1 H3 base (16/0), V2 G3 (19/0), V3 G2 (16/0, with S4 cost included), V4 H1 (16/0), V5 H4 (13/0), V6 common platform (19/0) — conceptual tests against simulation thresholds; 3D keeps integration risks. |
+| **References obtained** | `data/reference_params_supplement.json` | Public reference parameters (Sb₂S₃, drift ~80 pm/K, ENOB, graph mixes) to fill missing inputs. |
 
-## 3. Recomendaciones de arquitectura (máximo soporte por cálculos actuales)
+## 3. Architecture recommendations (maximum support from current calculations)
 
-1. **Base (menor riesgo, abierta): H3 2.5D (A1+G1+B3)** — edge/ws, NV PCM, duty PCM controlado (≤~0.12 peor caso seguro, layout/secuenciado OMCC), operación weight-stationary, OpenVINO C/D inicial.
-2. **Rendimiento/BW con NV: G3 2.5D (PCM+EO)** — mejor densidad/coste-eficiencia efectiva; co-gestión térmica PCM+EO y evolución B/A.
-3. **Reconfiguración dinámica rápida: G2 (EO)** — sin escritura PCM 300 °C, alta eficiencia/retención efectiva; requiere refresco/buffer por persistencia limitada y plataforma EO.
-4. **Capacidad 3D gradual (alto riesgo): H1/H4** — solo tras validación 2.5D/E2–E4; particionado, redundancia/re-mapeo, manifold/térmica y control de proceso/alineación.
-5. **Plataforma común (V6):** PCIe/DMA/MSI-X + ICD OpenCL, tiles modulares/aislables, colas/batching/coalescing, partición heterogénea con fallback; memoria con pesos residentes/NV donde aplique.
-6. **Condiciones habilitantes:** OMCC (scheduling térmico, wear-leveling, re-mapeo), calibración en lazo cerrado, co-optimización redundancia–área–energía–latencia, y políticas de actualización para endurance.
+1. **Base (lowest risk, open): H3 2.5D (A1+G1+B3)** — edge/ws, NV PCM, controlled PCM duty (≤~0.12 safe worst case, OMCC layout/sequencing), weight-stationary operation, initial OpenVINO C/D.
+2. **Performance/BW with NV: G3 2.5D (PCM+EO)** — best effective density/cost-efficiency; PCM+EO thermal co-management and B/A evolution.
+3. **Fast dynamic reconfiguration: G2 (EO)** — no 300 °C PCM write, high efficiency/effective retention; requires refresh/buffer for limited persistence and an EO platform.
+4. **Gradual 3D capacity (high risk): H1/H4** — only after 2.5D/E2–E4 validation; partitioning, redundancy/re-mapping, manifold/thermal, and process/alignment control.
+5. **Common platform (V6):** PCIe/DMA/MSI-X + OpenCL ICD, modular/isolatable tiles, queues/batching/coalescing, heterogeneous partition with fallback; memory with resident/NV weights where applicable.
+6. **Enabling conditions:** OMCC (thermal scheduling, wear-leveling, re-mapping), closed-loop calibration, redundancy–area–energy–latency co-optimization, and update policies for endurance.
 
-## 4. Lo que no se puede cerrar con recursos actuales (bloqueos reales)
+## 4. What cannot be closed with current resources (real blockers)
 
-- **FEM térmico 3D transitorio / FDTD-EM / trazas RTL-FPGA-driver reales / metrología de proceso / mediciones E1–E4:** requieren herramientas, equipamiento o datos externos.
-- **CC0 legal efectiva, DOIs/IDs Zenodo/ip.com, archivado:** requieren acción de titulares y gestión manual/externa.
-- **Garantías:** no hay garantía de rendimiento, FTO, fabricabilidad, certificación ni contra intentos de registro/precios abusivos (mitigación vía arte previo/divulgación abierta).
+- **3D transient thermal FEM / FDTD-EM / real RTL-FPGA-driver traces / process metrology / E1–E4 measurements:** require external tools, equipment, or data.
+- **Legally effective CC0, Zenodo/ip.com DOIs/IDs, archiving:** require action by rights holders and manual/external management.
+- **Guarantees:** no guarantee of performance, FTO, manufacturability, certification, or protection against registration attempts/abusive pricing (mitigation through prior art/open disclosure).
 
-## 5. Artefactos de referencia rápida
+## 5. Quick-reference artifacts
 
-- Roadmap y estado: `FEASIBILITY_SIMULATION_ROADMAP.md`, `CHANGELOG.md`
-- Índice: `open-photonic-gpu/README.md`
-- Resultados integrados: `outputs/architecture_operating_envelope.*`, `outputs/architecture_variant_tests.*`
-- Parámetros de referencia: `data/reference_params_supplement.json`
-- Publicación defensiva: `DEFENSIVE_DISCLOSURES/`, `PUBLISHING_ALL_VERSIONS_PLAN.md`
+- Roadmap and status: `FEASIBILITY_SIMULATION_ROADMAP.md`, `CHANGELOG.md`
+- Index: `open-photonic-gpu/README.md`
+- Integrated results: `outputs/architecture_operating_envelope.*`, `outputs/architecture_variant_tests.*`
+- Reference parameters: `data/reference_params_supplement.json`
+- Defensive publication: `DEFENSIVE_DISCLOSURES/`, `PUBLISHING_ALL_VERSIONS_PLAN.md`
 
-*Documento de síntesis conceptual; no constituye diseño listo para fabricación/certificación ni asesoría legal.*
+*Conceptual synthesis document; it is not a design ready for fabrication/certification or legal advice.*

@@ -1,47 +1,47 @@
-# Misión y estrategia de adopción abierta (Open Hardware)
+# Mission and open adoption strategy (Open Hardware)
 
-## 1. Objetivo del proyecto
+## 1. Project goal
 
-Este repositorio **no** se plantea como un producto cerrado a desarrollar y comercializar por sus autores, sino como un **conjunto abierto de propuestas, modelos, datos y experimentos reproducibles** para que **terceros con capacidad técnica y capital** puedan implementar, fabricar y escalar la tecnología (OPGPU: memoria/cómputo fotónico voxelizado, interfaz PCIe/OpenCL, modos GPU/NPU/TPU, coprocesador OMCC).
+This repository is **not** planned as a closed product to be developed and sold by its authors. It is an **open set of proposals, models, data, and reproducible experiments** so that **third parties with technical capacity and capital** can implement, fabricate, and scale the technology (OPGPU: voxelized photonic memory/compute, PCIe/OpenCL interface, GPU/NPU/TPU modes, OMCC coprocessor).
 
-La meta es **maximizar la accesibilidad y la adopción** de la tecnología mediante apertura radical del conocimiento y del diseño.
+The goal is to **maximize accessibility and adoption** of the technology through radical openness of knowledge and design.
 
-## 2. Por qué abierto: acceso y presión a la baja en precios
+## 2. Why open: access and downward price pressure
 
-- **Licenciamiento recíproco del hardware (CERN-OHL-S v2):** los diseños de hardware y sus derivados, cuando se distribuyen, deben mantenerse abiertos bajo condiciones recíprocas. Esto permite que cualquier implementador estudie, modifique, fabrique y comercialice productos basados en el diseño, y que esas mejoras vuelvan a estar disponibles.
-- **Competencia y ausencia de lock-in:** al no existir un diseño propietario único, múltiples actores pueden fabricar y ofrecer soluciones compatibles. La competencia, la posibilidad de segundas fuentes y la transparencia de costos/diseño tienden a **reducir márgenes y precios** frente a alternativas cerradas.
-- **Reproducibilidad y reducción de riesgo:** simulaciones, parámetros, supuestos y datos (P1–P3, sistema) se publican para disminuir la barrera de entrada en I+D y permitir validación independiente.
-- **Aclaración importante:** las licencias abiertas **no fijan ni imponen un precio de venta** por sí mismas, ni garantizan un precio bajo en todos los mercados. Su efecto es habilitar la replicación y la competencia; las condiciones finales dependen de costos de fabricación, cadena de suministro, regulación, certificación y mercado. El proyecto promueve explícitamente implementaciones orientadas a **costo accesible** y disponibilidad amplia.
+- **Reciprocal hardware licensing (CERN-OHL-S v2):** hardware designs and their derivatives, when distributed, must stay open under reciprocal terms. This lets any implementer study, modify, fabricate, and sell products based on the design, and makes those improvements available again.
+- **Competition and no lock-in:** with no single proprietary design, many actors can fabricate and offer compatible solutions. Competition, second sourcing, and transparent costs/design tend to **reduce margins and prices** compared with closed alternatives.
+- **Reproducibility and risk reduction:** simulations, parameters, assumptions, and data (P1–P3, system) are published to lower the entry barrier for R&D and to allow independent validation.
+- **Important clarification:** open licenses **do not set or impose a sale price** by themselves, and do not guarantee a low price in every market. Their effect is to enable replication and competition; final conditions depend on manufacturing costs, supply chain, regulation, certification, and market. The project explicitly promotes implementations aimed at **accessible cost** and broad availability.
 
-## 3. Qué ofrece este repositorio a un implementador
+## 3. What this repository offers an implementer
 
-| Área | Contenido | Uso para quien implemente |
+| Area | Content | Use for the implementer |
 |---|---|---|
-| **Arquitectura y esquemáticos** | Concepto OPGPU (cepillo extruido, jerarquía M0–M3, PCIe/E-O-O-E, OpenCL, NPU/TPU, OMCC) | Base de referencia para diseño de producto y particionado sistema/fotónico |
-| **Modelado y datos** | P1 (PCM multinivel, térmica/diafonía), P2 (ruido/endurance/retención), P3 (variabilidad, modos 4b/5b, refresco M2), simulación de sistema con OMCC | Parámetros iniciales, márgenes, trade-offs y respaldo para dimensionamiento |
-| **Simulaciones reproducibles** | Scripts Python, salidas CSV/JSON/figuras/reportes | Verificación, exploración de escenarios y punto de partida para modelos de mayor fidelidad |
-| **Contexto de publicación/propiedad** | Notas de autoría, estrategia de divulgación, revisión de procedencia, licencias | Publicación defensiva/estado del arte y marco de uso abierto |
+| **Architecture and schematics** | OPGPU concept (extruded brush, M0–M3 hierarchy, PCIe/E-O-O-E, OpenCL, NPU/TPU, OMCC) | Reference base for product design and system/photonic partitioning |
+| **Modeling and data** | P1 (multilevel PCM, thermal/crosstalk), P2 (noise/endurance/retention), P3 (variability, 4b/5b modes, M2 refresh), system simulation with OMCC | Initial parameters, margins, trade-offs, and backing for sizing |
+| **Reproducible simulations** | Python scripts, CSV/JSON/figures/reports outputs | Verification, scenario exploration, and starting point for higher-fidelity models |
+| **Publication/ownership context** | Authorship notes, disclosure strategy, provenance review, licenses | Defensive disclosure/prior art and open-use framework |
 
-## 4. Ruta sugerida para implementadores (con capital/capacidad)
+## 4. Suggested path for implementers (with capital/capacity)
 
-1. **Validación de alta fidelidad:** simulación FDTD/FEM óptica y FEM térmica transitoria 3D, caracterización de materiales (Sb₂S₃, VO₂, azobenceno, espiropirano) y de procesos.
-2. **Prototipado por etapas:** celda/vóxel → cerda/canal → tile (MVM/memoria) → módulo cepillo → integración con borde PCIe y transductores láser/PD.
-3. **Control y software:** firmware OMCC/CP, driver/runtime compatible con el modelo OpenCL descrito, calibración en lazo cerrado y RAS.
-4. **Industrialización y acceso:** optimización de BOM/proceso para costo, cumplimiento de seguridad (láser/térmica), interoperabilidad (PCIe) y estrategias de fabricación/licenciamiento que favorezcan disponibilidad y precio accesible.
-5. **Retrocontribución:** publicar mejoras, datos de caracterización y derivados conforme a las licencias para fortalecer el ecosistema abierto.
+1. **High-fidelity validation:** optical FDTD/FEM simulation and transient 3D thermal FEM, material characterization (Sb₂S₃, VO₂, azobenzene, spiropyran), and process characterization.
+2. **Staged prototyping:** cell/voxel → bristle/channel → tile (MVM/memory) → brush module → integration with PCIe edge and laser/PD transducers.
+3. **Control and software:** OMCC/CP firmware, driver/runtime compatible with the described OpenCL model, closed-loop calibration, and RAS.
+4. **Industrialization and access:** BOM/process optimization for cost, safety compliance (laser/thermal), interoperability (PCIe), and manufacturing/licensing strategies that favor availability and accessible price.
+5. **Contribution back:** publish improvements, characterization data, and derivatives under the licenses to strengthen the open ecosystem.
 
-## 5. Principios
+## 5. Principles
 
-- **Apertura:** diseños, datos y métodos accesibles públicamente.
-- **Reproducibilidad:** supuestos, parámetros y scripts trazables.
-- **Habilitación, no exclusividad:** pensado para que otros construyan y compitan.
-- **Accesibilidad:** orientación explícita a reducir barreras y fomentar precios y condiciones alcanzables mediante la apertura.
-- **Responsabilidad:** las implementaciones deben atender seguridad, cumplimiento normativo y revisión de propiedad intelectual (FTO/patentes) según corresponda.
+- **Openness:** designs, data, and methods publicly accessible.
+- **Reproducibility:** traceable assumptions, parameters, and scripts.
+- **Enablement, not exclusivity:** meant for others to build and compete.
+- **Accessibility:** explicit aim to lower barriers and encourage achievable prices and conditions through openness.
+- **Responsibility:** implementations must address safety, regulatory compliance, and intellectual property review (FTO/patents) as applicable.
 
-## 6. Licenciamiento (resumen)
+## 6. Licensing (summary)
 
-- Hardware/diseños (`hardware/`): **CERN-OHL-S v2** (`LICENSE-HARDWARE`).
-- Código: **Apache-2.0** (`LICENSE`).
-- Documentación: **CC BY-SA 4.0** y/o licencias indicadas por componente (`LICENSE-docs`, `README`).
+- Hardware/designs (`hardware/`): **CERN-OHL-S v2** (`LICENSE-HARDWARE`).
+- Code: **Apache-2.0** (`LICENSE`).
+- Documentation: **CC BY-SA 4.0** and/or licenses indicated per component (`LICENSE-docs`, `README`).
 
-Consulte `README.md`, `LICENSE*`, `NOTICE` y `AI_AUTHORSHIP_NOTE.md` para detalles. Este documento expresa la intención del proyecto y no constituye asesoría legal ni compromiso contractual de precio.
+See `README.md`, `LICENSE*`, `NOTICE`, and `AI_AUTHORSHIP_NOTE.md` for details. This document states the project intent and is not legal advice or a contractual price commitment.

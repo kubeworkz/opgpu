@@ -1,241 +1,241 @@
-# OPGPU Transceptor PCIe 5.0 — Modo RAM Óptica (Memory Extension)
+# OPGPU PCIe 5.0 Transceiver — Optical RAM Mode (Memory Extension)
 
-> **Versión:** 1.0-draft (2026-11-19)
-> **Estado:** especificación conceptual complementaria al documento `OPGPU_TRANSCEPTOR_PCIE5_ESTANDAR.md`.
-> **Objetivo:** extender el transceptor OPGPU para que actúe también como **memoria extendida óptica** (RAM óptica) además de acelerador de cómputo, permitiendo al host usar la memoria del módulo fotónico (M1 PCM, M2 VO2) como memoria expandida con acceso directo.
-
----
-
-## 1. Motivación
-
-### 1.1 Problema
-Los sistemas actuales tienen límites de memoria:
-- **DRAM de host:** limitada a 512 GB-2 TB (servidores high-end), cara, consume ~5-10 W por módulo.
-- **HBM (High Bandwidth Memory):** ~32-128 GB por GPU, muy cara (~$1000-3000 por stack), consume ~15-30 W.
-- **Ancho de banda de memoria:** limitado por buses eléctricos (DDR5: ~100 GB/s por canal, HBM3: ~800 GB/s por stack).
-
-### 1.2 Solución OPGPU RAM Óptica
-Usar la memoria fotónica del módulo remoto (M1 PCM no volátil, M2 VO2 volátil) como **memoria extendida** del host:
-- **Capacidad:** 160-720 MB por módulo (escala con más módulos).
-- **Ancho de banda:** ~1-3 TB/s por módulo (WDM paralelo, acceso óptico).
-- **Latencia:** ~100-500 ns (PCIe + fibra + acceso óptico), comparable a memoria remota (CXL/NUMA).
-- **Persistencia:** M1 PCM es no volátil (retiene datos sin energía).
-- **Eficiencia energética:** ~10-50× menor que DRAM por GB (fotones vs electrones, sin refresh en PCM).
-
-### 1.3 Casos de uso
-1. **Memoria expandida para IA:** modelos grandes (LLMs >100B params) que no caben en GPU RAM.
-2. **In-memory databases:** datasets grandes que exceden DRAM del servidor.
-3. **Checkpointing rápido:** guardar estado de aplicaciones en PCM (no volátil, alta velocidad).
-4. **Shared memory distribuida:** múltiples hosts comparten memoria en módulos fotónicos.
-5. **Persistent memory:** almacenamiento rápido con persistencia (alternativa a NVMe SSD).
+> **Version:** 1.0-draft (2026-11-19)
+> **Status:** conceptual specification, complementary to the `OPGPU_TRANSCEPTOR_PCIE5_ESTANDAR.md` document.
+> **Goal:** extend the OPGPU transceiver so that it also acts as **optical extended memory** (optical RAM) in addition to a compute accelerator, letting the host use the photonic module memory (M1 PCM, M2 VO2) as expanded memory with direct access.
 
 ---
 
-## 2. Arquitectura de memoria
+## 1. Motivation
 
-### 2.1 Jerarquía de memoria con OPGPU RAM Óptica
+### 1.1 Problem
+Current systems have memory limits:
+- **Host DRAM:** limited to 512 GB-2 TB (high-end servers), expensive, draws ~5-10 W per module.
+- **HBM (High Bandwidth Memory):** ~32-128 GB per GPU, very expensive (~$1000-3000 per stack), draws ~15-30 W.
+- **Memory bandwidth:** limited by electrical buses (DDR5: ~100 GB/s per channel, HBM3: ~800 GB/s per stack).
+
+### 1.2 OPGPU Optical RAM solution
+Use the photonic memory of the remote module (M1 non-volatile PCM, M2 volatile VO2) as **extended memory** for the host:
+- **Capacity:** 160-720 MB per module (scales with more modules).
+- **Bandwidth:** ~1-3 TB/s per module (parallel WDM, optical access).
+- **Latency:** ~100-500 ns (PCIe + fiber + optical access), comparable to remote memory (CXL/NUMA).
+- **Persistence:** M1 PCM is non-volatile (keeps data without power).
+- **Energy efficiency:** ~10-50× lower than DRAM per GB (photons vs electrons, no refresh in PCM).
+
+### 1.3 Use cases
+1. **Expanded memory for AI:** large models (LLMs >100B params) that do not fit in GPU RAM.
+2. **In-memory databases:** large datasets that exceed the server DRAM.
+3. **Fast checkpointing:** save application state in PCM (non-volatile, high speed).
+4. **Distributed shared memory:** multiple hosts share memory in photonic modules.
+5. **Persistent memory:** fast storage with persistence (alternative to NVMe SSD).
+
+---
+
+## 2. Memory architecture
+
+### 2.1 Memory hierarchy with OPGPU Optical RAM
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │ HOST (CPU/GPU)                                                              │
 │                                                                             │
-│   Registros (ns)                                                            │
+│   Registers (ns)                                                            │
 │        ↓                                                                    │
 │   L1/L2/L3 Cache (ns)                                                       │
 │        ↓                                                                    │
-│   DRAM local (DDR5, ~100 GB/s, 50-100 ns)                                   │
+│   Local DRAM (DDR5, ~100 GB/s, 50-100 ns)                                   │
 │        ↓                                                                    │
 │   ┌────┴────────────────────────────────────────────────────────────────┐  │
-│   │ CXL/PCIe 5.0 (eléctrico, <0.5 m)                                    │  │
+│   │ CXL/PCIe 5.0 (electrical, <0.5 m)                                   │  │
 │   └────┬────────────────────────────────────────────────────────────────┘  │
 │        ↓                                                                   │
 └─────────────────────────────────────────────────────────────────────────────┘
          │
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│ TRANSCEPTOR OPGPU (modo RAM óptica)                                         │
+│ OPGPU TRANSCEIVER (optical RAM mode)                                        │
 │                                                                             │
 │   [PCIe 5.0 Controller/EP: DMA, MSI-X, BARs]                               │
-│        └── [Memory Controller óptico]                                       │
-│               ├── Load/Store Unit (LSU): accesos directos a memoria remota  │
-│               ├── Cache coherencia (opcional): snoop, directory-based       │
-│               ├── Prefetcher: predicción de accesos                         │
-│               └── Memory Scheduler: cola de requests, reordering            │
+│        └── [Optical Memory Controller]                                      │
+│               ├── Load/Store Unit (LSU): direct accesses to remote memory   │
+│               ├── Cache coherency (optional): snoop, directory-based       │
+│               ├── Prefetcher: access prediction                             │
+│               └── Memory Scheduler: request queue, reordering               │
 │                                                                             │
-│   [TX E/O: láseres WDM sintonizables]                                       │
-│        └── Fibra monomodo (0.5-5 m)                                         │
+│   [TX E/O: tunable WDM lasers]                                              │
+│        └── Single-mode fiber (0.5-5 m)                                      │
 │             └──┐                                                             │
 └─────────────────┼──────────────────────────────────────────────────────────┘
                   │
 ┌─────────────────┼──────────────────────────────────────────────────────────┐
-│ MÓDULO FOTÓNICO OPGPU (memoria extendida)                                  │
+│ OPGPU PHOTONIC MODULE (extended memory)                                     │
 │                                                                             │
-│   [Backplane óptico: MUX/DEMUX WDM]                                         │
-│        └── [Chips de memoria fotónica]                                      │
-│               ├── M1: PCM (Sb2S3, no volátil, 160-720 MB, ~100 ns acceso)  │
-│               └── M2: VO2 (volátil, 64-384 MB, ~10 ns acceso)              │
+│   [Optical backplane: WDM MUX/DEMUX]                                        │
+│        └── [Photonic memory chips]                                          │
+│               ├── M1: PCM (Sb2S3, non-volatile, 160-720 MB, ~100 ns access)│
+│               └── M2: VO2 (volatile, 64-384 MB, ~10 ns access)              │
 │                                                                             │
-│   [Controlador de memoria local: FPGA/MCU]                                  │
-│        ├── Arbitraje de accesos (lectura/escritura)                         │
+│   [Local memory controller: FPGA/MCU]                                       │
+│        ├── Access arbitration (read/write)                                  │
 │        ├── Wear-leveling (PCM)                                              │
-│        ├── ECC/RAS (corrección de errores)                                  │
-│        └── Telemetría (desgaste, temperatura, BER)                         │
+│        ├── ECC/RAS (error correction)                                       │
+│        └── Telemetry (wear, temperature, BER)                              │
 │                                                                             │
-│   [Refrigeración: cold plate/Fluorinert]                                    │
+│   [Cooling: cold plate/Fluorinert]                                          │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 2.2 Modos de operación
+### 2.2 Operating modes
 
-El transceptor OPGPU soporta **dos modos de operación** (configurable por software):
+The OPGPU transceiver supports **two operating modes** (configurable by software):
 
-| Modo | Función | Latencia | Ancho de banda | Uso |
+| Mode | Function | Latency | Bandwidth | Use |
 |---|---|---|---|---|
-| **Acelerador (OpenCL)** | Ejecuta kernels fotónicos (MVM, conv, etc.) | 1-100 µs (depende de kernel) | 1-3 TB/s (interno) | Cómputo offloaded |
-| **RAM Óptica (Memory Extension)** | Memoria extendida del host (load/store) | 100-500 ns | 100-500 GB/s (host↔módulo) | Almacenamiento de datos |
+| **Accelerator (OpenCL)** | Runs photonic kernels (MVM, conv, etc.) | 1-100 µs (depends on kernel) | 1-3 TB/s (internal) | Offloaded compute |
+| **Optical RAM (Memory Extension)** | Host extended memory (load/store) | 100-500 ns | 100-500 GB/s (host↔module) | Data storage |
 
-**Modo dual (futuro):** simultáneamente acelerador + RAM (partición dinámica de recursos).
+**Dual mode (future):** accelerator + RAM at the same time (dynamic resource partitioning).
 
 ---
 
-## 3. Especificación de modo RAM óptica
+## 3. Optical RAM mode specification
 
-### 3.1 Interfaz de memoria para el host
+### 3.1 Memory interface for the host
 
-El transceptor expone la memoria del módulo remoto al host como:
+The transceiver exposes the remote module memory to the host as:
 
-1. **Memoria mapeada en espacio de direcciones (memory-mapped):**
-   - El host ve la memoria del módulo como regiones de memoria física (similar a PCIe BARs).
-   - Accesible vía load/store desde CPU (x86 `MOV` instrucciones) o GPU (CUDA/ROCm pointers).
-   - Requiere soporte de sistema operativo (driver de memoria, page tables).
+1. **Memory mapped into address space (memory-mapped):**
+   - The host sees the module memory as physical memory regions (similar to PCIe BARs).
+   - Accessible via load/store from the CPU (x86 `MOV` instructions) or GPU (CUDA/ROCm pointers).
+   - Requires operating system support (memory driver, page tables).
 
-2. **Dispositivo de memoria (CXL-like):**
-   - El transceptor aparece como dispositivo de memoria (similar a CXL Type 3).
-   - El host usa APIs de memoria extendida (Linux `mmap`, Windows `VirtualAlloc`).
-   - Soporte para coherencia de caché (opcional, depende de plataforma).
+2. **Memory device (CXL-like):**
+   - The transceiver appears as a memory device (similar to CXL Type 3).
+   - The host uses extended memory APIs (Linux `mmap`, Windows `VirtualAlloc`).
+   - Cache coherency support (optional, depends on the platform).
 
-3. **API OpenCL (memoria explícita):**
-   - `clCreateBuffer()` con flag `CL_MEM_USE_HOST_PTR` o `CL_MEM_ALLOC_HOST_PTR`.
-   - Transferencias explícitas `clEnqueueReadBuffer()`/`clEnqueueWriteBuffer()`.
-   - Menor overhead que memory-mapped, pero requiere copias explícitas.
+3. **OpenCL API (explicit memory):**
+   - `clCreateBuffer()` with flag `CL_MEM_USE_HOST_PTR` or `CL_MEM_ALLOC_HOST_PTR`.
+   - Explicit transfers `clEnqueueReadBuffer()`/`clEnqueueWriteBuffer()`.
+   - Lower overhead than memory-mapped, but requires explicit copies.
 
-### 3.2 Especificaciones de rendimiento
+### 3.2 Performance specifications
 
-| Parámetro | M1 PCM (no volátil) | M2 VO2 (volátil) | DRAM (referencia) |
+| Parameter | M1 PCM (non-volatile) | M2 VO2 (volatile) | DRAM (reference) |
 |---|---|---|---|
-| **Capacidad por módulo** | 160-720 MB | 64-384 MB | 8-128 GB por módulo |
-| **Latencia de lectura** | ~100-200 ns | ~10-50 ns | ~50-100 ns |
-| **Latencia de escritura** | ~200-500 ns (PCM programming) | ~10-50 ns | ~50-100 ns |
-| **Ancho de banda lectura** | 100-500 GB/s (por módulo) | 200-1000 GB/s (por módulo) | 50-100 GB/s por canal |
-| **Ancho de banda escritura** | 50-250 GB/s | 200-1000 GB/s | 50-100 GB/s por canal |
-| **Persistencia** | Sí (no volátil) | No (volátil) | No (volátil) |
-| **Endurance** | ~10⁶ ciclos (PCM) | Ilimitado (VO2) | Ilimitado |
-| **Consumo energético** | ~0.1-1 pJ/bit (lectura) | ~0.01-0.1 pJ/bit | ~10-50 pJ/bit |
+| **Capacity per module** | 160-720 MB | 64-384 MB | 8-128 GB per module |
+| **Read latency** | ~100-200 ns | ~10-50 ns | ~50-100 ns |
+| **Write latency** | ~200-500 ns (PCM programming) | ~10-50 ns | ~50-100 ns |
+| **Read bandwidth** | 100-500 GB/s (per module) | 200-1000 GB/s (per module) | 50-100 GB/s per channel |
+| **Write bandwidth** | 50-250 GB/s | 200-1000 GB/s | 50-100 GB/s per channel |
+| **Persistence** | Yes (non-volatile) | No (volatile) | No (volatile) |
+| **Endurance** | ~10⁶ cycles (PCM) | Unlimited (VO2) | Unlimited |
+| **Energy consumption** | ~0.1-1 pJ/bit (read) | ~0.01-0.1 pJ/bit | ~10-50 pJ/bit |
 
-**Latencia total (host → módulo remoto → host):**
+**Total latency (host → remote module → host):**
 - PCIe 5.0 round-trip: ~100-200 ns
-- Fibra óptica (1-5 m): ~10-50 ns
-- Acceso memoria fotónica: ~10-200 ns (depende de M1/M2)
-- **Total:** ~120-450 ns (comparable a memoria remota NUMA/CXL)
+- Optical fiber (1-5 m): ~10-50 ns
+- Photonic memory access: ~10-200 ns (depends on M1/M2)
+- **Total:** ~120-450 ns (comparable to NUMA/CXL remote memory)
 
-### 3.3 Operaciones de memoria
+### 3.3 Memory operations
 
-#### 3.3.1 Load/Store directo (memory-mapped)
+#### 3.3.1 Direct Load/Store (memory-mapped)
 
 ```c
-// Ejemplo: acceso a memoria OPGPU desde CPU (Linux mmap)
+// Example: access OPGPU memory from the CPU (Linux mmap)
 int fd = open("/dev/opgpu_ram0", O_RDWR);
 void* opgpu_ptr = mmap(NULL, size, PROT_READ|PROT_WRITE, MAP_SHARED, fd, 0);
 
-// Leer/escribir directamente (load/store)
+// Read/write directly (load/store)
 float* data = (float*)opgpu_ptr;
-float value = data[0];  // Load desde M1/M2 (latencia ~100-500 ns)
-data[0] = 42.0f;        // Store a M1/M2
+float value = data[0];  // Load from M1/M2 (latency ~100-500 ns)
+data[0] = 42.0f;        // Store to M1/M2
 
-// Ventaja: sin overhead de API, acceso directo desde CPU
-// Desventaja: requiere coherencia de caché (snoop/invalidation)
+// Advantage: no API overhead, direct access from the CPU
+// Disadvantage: requires cache coherency (snoop/invalidation)
 ```
 
-#### 3.3.2 Transferencias explícitas (OpenCL)
+#### 3.3.2 Explicit transfers (OpenCL)
 
 ```c
-// Ejemplo: OpenCL memory transfer
+// Example: OpenCL memory transfer
 cl_mem buffer = clCreateBuffer(context, CL_MEM_READ_WRITE, size, NULL, &err);
 
-// Escribir desde host a módulo remoto (DMA)
+// Write from host to remote module (DMA)
 clEnqueueWriteBuffer(queue, buffer, CL_TRUE, 0, size, host_data, 0, NULL, &event);
 
-// Leer desde módulo remoto a host (DMA)
+// Read from remote module to host (DMA)
 clEnqueueReadBuffer(queue, buffer, CL_TRUE, 0, size, host_data, 0, NULL, &event);
 
-// Ventaja: control explícito, sin coherencia de caché
-// Desventaja: overhead de API, copias explícitas
+// Advantage: explicit control, no cache coherency
+// Disadvantage: API overhead, explicit copies
 ```
 
-#### 3.3.3 Operaciones atómicas y sincronización
+#### 3.3.3 Atomic operations and synchronization
 
 ```c
-// Atómicas en memoria OPGPU (OpenCL)
-atomic_add(&opgpu_ptr[0], 1);  // Incremento atómico
+// Atomics in OPGPU memory (OpenCL)
+atomic_add(&opgpu_ptr[0], 1);  // Atomic increment
 atomic_cmpxchg(&opgpu_ptr[0], old_val, new_val);  // Compare-and-swap
 
-// Sincronización (barreras)
+// Synchronization (barriers)
 clEnqueueBarrierWithWaitList(queue, 1, &event, NULL);
 ```
 
-### 3.4 Coherencia de memoria
+### 3.4 Memory coherency
 
-**Problema:** si el host cachea datos de memoria OPGPU, puede haber inconsistencias cuando el módulo remoto modifica los datos (o viceversa).
+**Problem:** if the host caches data from OPGPU memory, inconsistencies can occur when the remote module modifies the data (or vice versa).
 
-**Soluciones (configurables):**
+**Solutions (configurable):**
 
-1. **Sin coherencia (uncached):**
-   - Host no cachea datos de OPGPU (page tables marked as uncacheable).
-   - Cada load/store va directo al módulo remoto.
-   - **Ventaja:** simplicidad, consistencia garantizada.
-   - **Desventaja:** latencia alta para accesos repetidos.
+1. **No coherency (uncached):**
+   - The host does not cache OPGPU data (page tables marked as uncacheable).
+   - Every load/store goes directly to the remote module.
+   - **Advantage:** simplicity, guaranteed consistency.
+   - **Disadvantage:** high latency for repeated accesses.
 
-2. **Coherencia por software (explicit flush):**
-   - Host cachea datos, pero debe hacer flush/invalidation manual.
-   - APIs: `clFlush()`, `clFinish()`, o instrucciones CPU (`_mm_clflush`).
-   - **Ventaja:** control fino, performance para patrones predecibles.
-   - **Desventaja:** complejidad para el programador.
+2. **Software coherency (explicit flush):**
+   - The host caches data, but must flush/invalidate manually.
+   - APIs: `clFlush()`, `clFinish()`, or CPU instructions (`_mm_clflush`).
+   - **Advantage:** fine control, performance for predictable patterns.
+   - **Disadvantage:** complexity for the programmer.
 
-3. **Coherencia por hardware (snoop/directory, futuro):**
-   - Transceptor monitorea accesos de caché del host (snoop).
-   - Invalidación automática cuando módulo remoto modifica datos.
-   - **Ventaja:** transparencia para el programador.
-   - **Desventaja:** overhead de hardware, complejidad.
+3. **Hardware coherency (snoop/directory, future):**
+   - The transceiver monitors host cache accesses (snoop).
+   - Automatic invalidation when the remote module modifies data.
+   - **Advantage:** transparency for the programmer.
+   - **Disadvantage:** hardware overhead, complexity.
 
-**Recomendación v1.0:** sin coherencia (uncached) para simplicidad. Coherencia por software para performance. Coherencia por hardware como evolución futura (v2.0).
+**v1.0 recommendation:** no coherency (uncached) for simplicity. Software coherency for performance. Hardware coherency as a future evolution (v2.0).
 
 ---
 
-## 4. Extensiones OpenCL para RAM óptica
+## 4. OpenCL extensions for optical RAM
 
-### 4.1 Extensión `cl_opgpu_ram`
+### 4.1 `cl_opgpu_ram` extension
 
 ```c
-// Crear buffer en memoria OPGPU (M1 PCM o M2 VO2)
+// Create a buffer in OPGPU memory (M1 PCM or M2 VO2)
 cl_mem clCreateBufferOPGPU(
     cl_context context,
-    cl_opgpu_mem_type mem_type,  // CL_OPGPU_MEM_M1_PCM o CL_OPGPU_MEM_M2_VO2
+    cl_opgpu_mem_type mem_type,  // CL_OPGPU_MEM_M1_PCM or CL_OPGPU_MEM_M2_VO2
     cl_mem_flags flags,          // CL_MEM_READ_WRITE, CL_MEM_READ_ONLY, etc.
     size_t size,
-    void* host_ptr,              // NULL para alojar en OPGPU, o puntero para copiar
+    void* host_ptr,              // NULL to allocate in OPGPU, or pointer to copy
     cl_int* errcode_ret
 );
 
-// Ejemplo: crear buffer en M1 PCM (no volátil)
+// Example: create a buffer in M1 PCM (non-volatile)
 cl_mem pcm_buffer = clCreateBufferOPGPU(
     context,
     CL_OPGPU_MEM_M1_PCM,
-    CL_MEM_READ_WRITE | CL_MEM_PERSISTENT,  // Persistente (no se borra al apagar)
+    CL_MEM_READ_WRITE | CL_MEM_PERSISTENT,  // Persistent (not erased on power off)
     160 * 1024 * 1024,  // 160 MB
     NULL,
     &err
 );
 
-// Ejemplo: crear buffer en M2 VO2 (volátil, baja latencia)
+// Example: create a buffer in M2 VO2 (volatile, low latency)
 cl_mem vo2_buffer = clCreateBufferOPGPU(
     context,
     CL_OPGPU_MEM_M2_VO2,
@@ -246,10 +246,10 @@ cl_mem vo2_buffer = clCreateBufferOPGPU(
 );
 ```
 
-### 4.2 Propiedades de memoria OPGPU
+### 4.2 OPGPU memory properties
 
 ```c
-// Consultar propiedades de memoria OPGPU
+// Query OPGPU memory properties
 clGetDeviceInfo(device, CL_OPGPU_MEM_M1_CAPACITY, sizeof(cl_ulong), &m1_cap, NULL);
 clGetDeviceInfo(device, CL_OPGPU_MEM_M2_CAPACITY, sizeof(cl_ulong), &m2_cap, NULL);
 clGetDeviceInfo(device, CL_OPGPU_MEM_M1_BANDWIDTH, sizeof(cl_ulong), &m1_bw, NULL);
@@ -259,28 +259,28 @@ clGetDeviceInfo(device, CL_OPGPU_MEM_M2_LATENCY, sizeof(cl_ulong), &m2_lat, NULL
 clGetDeviceInfo(device, CL_OPGPU_MEM_PCM_WEAR, sizeof(cl_float), &pcm_wear, NULL);  // 0-100%
 ```
 
-### 4.3 Operaciones específicas de memoria
+### 4.3 Memory-specific operations
 
 ```c
-// Flush de buffer (forzar escritura en PCM)
+// Buffer flush (force write to PCM)
 clEnqueueFlushBufferOPGPU(queue, buffer, 0, size, 0, NULL, &event);
 
-// Lock de página (evitar que se mueva entre M1/M2)
+// Page lock (prevent movement between M1/M2)
 clEnqueueLockBufferOPGPU(queue, buffer, offset, size, 0, NULL, &event);
 
-// Unlock de página
+// Page unlock
 clEnqueueUnlockBufferOPGPU(queue, buffer, offset, size, 0, NULL, &event);
 
-// Migración entre M1 y M2 (volátil → no volátil o viceversa)
+// Migration between M1 and M2 (volatile → non-volatile or vice versa)
 clEnqueueMigrateBufferOPGPU(queue, buffer, CL_OPGPU_MEM_M1_PCM, 0, NULL, &event);
 ```
 
 ### 4.4 Persistent memory (M1 PCM)
 
-La memoria M1 PCM es **no volátil**: retiene datos sin energía. Esto permite:
+M1 PCM memory is **non-volatile**: it keeps data without power. This allows:
 
 ```c
-// Crear buffer persistente (sobrevive a reinicios)
+// Create a persistent buffer (survives restarts)
 cl_mem persistent_buffer = clCreateBufferOPGPU(
     context,
     CL_OPGPU_MEM_M1_PCM,
@@ -290,19 +290,19 @@ cl_mem persistent_buffer = clCreateBufferOPGPU(
     &err
 );
 
-// Al apagar el sistema, los datos permanecen en M1
-// Al reiniciar, el host puede re-mapear el mismo buffer y acceder a los datos
+// When the system powers off, the data remains in M1
+// On restart, the host can re-map the same buffer and access the data
 
-// Ejemplo: checkpointing rápido
+// Example: fast checkpointing
 void save_checkpoint(cl_mem model_state, size_t size) {
-    // Guardar estado del modelo en PCM (persistente)
+    // Save the model state in PCM (persistent)
     clEnqueueWriteBuffer(queue, model_state, CL_TRUE, 0, size, data, 0, NULL, NULL);
     clFinish(queue);
-    // Al apagar, los datos permanecen en M1
+    // On power off, the data remains in M1
 }
 
 void load_checkpoint(cl_mem model_state, size_t size) {
-    // Cargar estado del modelo desde PCM (persistente)
+    // Load the model state from PCM (persistent)
     clEnqueueReadBuffer(queue, model_state, CL_TRUE, 0, size, data, 0, NULL, NULL);
     clFinish(queue);
 }
@@ -310,119 +310,119 @@ void load_checkpoint(cl_mem model_state, size_t size) {
 
 ---
 
-## 5. Memory Controller óptico (en transceptor)
+## 5. Optical Memory Controller (in the transceiver)
 
-### 5.1 Funciones del Memory Controller
+### 5.1 Memory Controller functions
 
-El transceptor incluye un **Memory Controller óptico** que gestiona accesos a memoria remota:
+The transceiver includes an **optical Memory Controller** that manages accesses to remote memory:
 
-| Función | Descripción |
+| Function | Description |
 |---|---|
-| **Load/Store Unit (LSU)** | Convierte requests de memoria del host (read/write) a comandos ópticos. |
-| **Memory Scheduler** | Cola de requests, reordering para maximizar throughput, batching. |
-| **Prefetcher** | Predicción de accesos secuenciales/patrones, prefetch proactivo. |
-| **Cache coherencia** | Snoop/invalidation (opcional, futuro). |
-| **ECC/RAS** | Corrección de errores (BCH/LDPC para PCM, paridad para VO2). |
-| **Wear-leveling** | Distribución de escrituras PCM para maximizar endurance. |
-| **Telemetría** | Monitoreo de desgaste PCM, temperatura, BER, latencia. |
+| **Load/Store Unit (LSU)** | Converts host memory requests (read/write) to optical commands. |
+| **Memory Scheduler** | Request queue, reordering to maximize throughput, batching. |
+| **Prefetcher** | Prediction of sequential/patterned accesses, proactive prefetch. |
+| **Cache coherency** | Snoop/invalidation (optional, future). |
+| **ECC/RAS** | Error correction (BCH/LDPC for PCM, parity for VO2). |
+| **Wear-leveling** | Distribution of PCM writes to maximize endurance. |
+| **Telemetry** | Monitoring of PCM wear, temperature, BER, latency. |
 
-### 5.2 Pipeline de acceso a memoria
+### 5.2 Memory access pipeline
 
 ```
 Host CPU/GPU
     │
     ├─ Load/Store instruction (memory-mapped)
     │   └── Page fault / TLB miss
-    │        └── Driver OPGPU intercepta
-    │             └── Memory Controller en transceptor
-    │                  ├── Lookup en tabla de mapeo (qué módulo/dirección)
-    │                  ├── Prefetch (si patrón secuencial)
-    │                  ├── Batch de requests (si múltiples accesos)
-    │                  ├── Convierte a comando óptico (λ, timing, dirección)
-    │                  └── TX E/O → fibra → módulo remoto
-    │                       └── Módulo remoto ejecuta acceso (M1/M2)
-    │                            └── RX O/E → dato de vuelta → host
+    │        └── OPGPU driver intercepts
+    │             └── Memory Controller in the transceiver
+    │                  ├── Lookup in the mapping table (which module/address)
+    │                  ├── Prefetch (if sequential pattern)
+    │                  ├── Request batch (if multiple accesses)
+    │                  ├── Convert to optical command (λ, timing, address)
+    │                  └── TX E/O → fiber → remote module
+    │                       └── Remote module runs the access (M1/M2)
+    │                            └── RX O/E → data back → host
     │                                 └── Completion interrupt (MSI-X)
     │
     └─ OpenCL API (clEnqueueReadBuffer/clEnqueueWriteBuffer)
-        └── Runtime OpenCL OPGPU
-             └── DMA transfer (staging DDR → módulo remoto)
-                  └── TX E/O → fibra → módulo remoto
-                       └── Módulo remoto ejecuta acceso (M1/M2)
+        └── OPGPU OpenCL runtime
+             └── DMA transfer (staging DDR → remote module)
+                  └── TX E/O → fiber → remote module
+                       └── Remote module runs the access (M1/M2)
                             └── RX O/E → DMA → staging DDR → host
                                  └── Completion event
 ```
 
-**Latencia breakdown (ejemplo):**
+**Latency breakdown (example):**
 - Host → Memory Controller (PCIe): ~50-100 ns
 - Memory Controller → TX E/O: ~10-20 ns
-- Fibra (1 m ida y vuelta): ~10 ns
-- Módulo remoto acceso M1: ~100-200 ns
-- Módulo remoto → RX O/E: ~10-20 ns
+- Fiber (1 m round trip): ~10 ns
+- Remote module M1 access: ~100-200 ns
+- Remote module → RX O/E: ~10-20 ns
 - RX O/E → Host (PCIe): ~50-100 ns
-- **Total: ~230-450 ns** (depende de M1 vs M2, longitud de fibra)
+- **Total: ~230-450 ns** (depends on M1 vs M2, fiber length)
 
-### 5.3 Optimizaciones de rendimiento
+### 5.3 Performance optimizations
 
-1. **Batching:** agrupar múltiples requests pequeños en un solo comando óptico.
-2. **Reordering:** reordenar requests para maximizar throughput (similar a DRAM controllers).
-3. **Prefetching:** pre-cargar datos si se detecta patrón secuencial.
-4. **Caching local (staging DDR):** caché de datos frecuentes en DDR5 del transceptor (reduce accesos remotos).
-5. **Wear-leveling:** distribuir escrituras PCM para evitar desgaste prematuro.
+1. **Batching:** group multiple small requests into a single optical command.
+2. **Reordering:** reorder requests to maximize throughput (similar to DRAM controllers).
+3. **Prefetching:** preload data when a sequential pattern is detected.
+4. **Local caching (staging DDR):** cache frequent data in the transceiver DDR5 (reduces remote accesses).
+5. **Wear-leveling:** distribute PCM writes to avoid premature wear.
 
 ---
 
-## 6. Casos de uso de RAM óptica
+## 6. Optical RAM use cases
 
-### 6.1 In-memory databases (datasets grandes)
+### 6.1 In-memory databases (large datasets)
 
 ```c
-// Ejemplo: base de datos en memoria OPGPU
+// Example: in-memory database in OPGPU memory
 size_t dataset_size = 10 * 1024 * 1024 * 1024;  // 10 GB
 cl_mem dataset = clCreateBufferOPGPU(context, CL_OPGPU_MEM_M1_PCM,
     CL_MEM_READ_ONLY | CL_MEM_PERSISTENT, dataset_size, NULL, &err);
 
-// Cargar dataset desde disco a OPGPU (una vez)
+// Load dataset from disk to OPGPU (once)
 clEnqueueWriteBuffer(queue, dataset, CL_TRUE, 0, dataset_size, disk_data, 0, NULL, NULL);
 
-// Queries rápidas (lectura desde OPGPU, baja latencia)
+// Fast queries (read from OPGPU, low latency)
 void run_query(cl_mem dataset, size_t offset, size_t size) {
     float* result = malloc(size);
     clEnqueueReadBuffer(queue, dataset, CL_TRUE, offset, size, result, 0, NULL, NULL);
-    // Procesar result...
+    // Process result...
     free(result);
 }
 ```
 
-### 6.2 Modelos de IA grandes (LLMs >100B params)
+### 6.2 Large AI models (LLMs >100B params)
 
 ```c
-// Ejemplo: modelo LLM en memoria OPGPU
-size_t model_size = 200 * 1024 * 1024 * 1024;  // 200 GB (LLM grande)
+// Example: LLM model in OPGPU memory
+size_t model_size = 200 * 1024 * 1024 * 1024;  // 200 GB (large LLM)
 cl_mem model_weights = clCreateBufferOPGPU(context, CL_OPGPU_MEM_M1_PCM,
     CL_MEM_READ_ONLY | CL_MEM_PERSISTENT, model_size, NULL, &err);
 
-// Cargar modelo una vez (persistente en PCM)
+// Load the model once (persistent in PCM)
 clEnqueueWriteBuffer(queue, model_weights, CL_TRUE, 0, model_size, weights_file, 0, NULL, NULL);
 
-// Inferencia: leer pesos desde OPGPU, ejecutar en GPU/NPU
+// Inference: read weights from OPGPU, run on GPU/NPU
 void inference(cl_mem model_weights, cl_mem input, cl_mem output) {
-    // Transferir weights a GPU (via PCIe, más rápido que desde disco)
+    // Transfer weights to GPU (via PCIe, faster than from disk)
     clEnqueueCopyBuffer(queue, model_weights, gpu_weights, 0, 0, layer_size, 0, NULL, NULL);
-    // Ejecutar capa en GPU...
+    // Run layer on GPU...
 }
 ```
 
-### 6.3 Checkpointing rápido (persistent memory)
+### 6.3 Fast checkpointing (persistent memory)
 
 ```c
-// Ejemplo: guardar estado de aplicación en PCM (persistente)
+// Example: save application state in PCM (persistent)
 void save_state(cl_mem app_state, size_t size) {
     cl_mem checkpoint = clCreateBufferOPGPU(context, CL_OPGPU_MEM_M1_PCM,
         CL_MEM_WRITE_ONLY | CL_MEM_PERSISTENT, size, NULL, NULL);
     clEnqueueWriteBuffer(queue, checkpoint, CL_TRUE, 0, size, app_state, 0, NULL, NULL);
     clFinish(queue);
-    // Al apagar, el checkpoint persiste en PCM
+    // On power off, the checkpoint persists in PCM
 }
 
 void load_state(cl_mem app_state, size_t size) {
@@ -433,97 +433,97 @@ void load_state(cl_mem app_state, size_t size) {
 }
 ```
 
-### 6.4 Shared memory distribuida (múltiples hosts)
+### 6.4 Distributed shared memory (multiple hosts)
 
 ```c
-// Host 1: crear buffer compartido
+// Host 1: create a shared buffer
 cl_mem shared_buffer = clCreateBufferOPGPU(context, CL_OPGPU_MEM_M2_VO2,
     CL_MEM_READ_WRITE | CL_MEM_SHAREABLE, size, NULL, &err);
 
-// Host 2: acceder al mismo buffer (vía red o PCIe switch)
-// Requiere soporte de memoria compartida (futuro, CXL-like)
+// Host 2: access the same buffer (via network or PCIe switch)
+// Requires shared memory support (future, CXL-like)
 ```
 
 ---
 
-## 7. Comparación con tecnologías existentes
+## 7. Comparison with existing technologies
 
-| Tecnología | Capacidad | Latencia | BW | Persistencia | Consumo | Coste |
+| Technology | Capacity | Latency | BW | Persistence | Consumption | Cost |
 |---|---|---|---|---|---|---|
-| **DRAM (DDR5)** | 8-128 GB/módulo | 50-100 ns | 50-100 GB/s | No | ~10-50 pJ/bit | ~$5-10/GB |
+| **DRAM (DDR5)** | 8-128 GB/module | 50-100 ns | 50-100 GB/s | No | ~10-50 pJ/bit | ~$5-10/GB |
 | **HBM3** | 16-128 GB/stack | 10-50 ns | 800 GB/s | No | ~15-30 pJ/bit | ~$50-100/GB |
-| **Optane (3D XPoint)** | 128 GB-1.5 TB | 100-300 ns | 10-50 GB/s | Sí | ~10-20 pJ/bit | ~$50-100/GB |
-| **NVMe SSD** | 1-30 TB | 10-100 µs | 3-7 GB/s | Sí | ~1-5 pJ/bit | ~$0.10-0.50/GB |
-| **OPGPU M1 PCM** | 160-720 MB/módulo | 100-200 ns | 100-500 GB/s | Sí | ~0.1-1 pJ/bit | TBD |
-| **OPGPU M2 VO2** | 64-384 MB/módulo | 10-50 ns | 200-1000 GB/s | No | ~0.01-0.1 pJ/bit | TBD |
+| **Optane (3D XPoint)** | 128 GB-1.5 TB | 100-300 ns | 10-50 GB/s | Yes | ~10-20 pJ/bit | ~$50-100/GB |
+| **NVMe SSD** | 1-30 TB | 10-100 µs | 3-7 GB/s | Yes | ~1-5 pJ/bit | ~$0.10-0.50/GB |
+| **OPGPU M1 PCM** | 160-720 MB/module | 100-200 ns | 100-500 GB/s | Yes | ~0.1-1 pJ/bit | TBD |
+| **OPGPU M2 VO2** | 64-384 MB/module | 10-50 ns | 200-1000 GB/s | No | ~0.01-0.1 pJ/bit | TBD |
 
-**Ventajas OPGPU RAM óptica:**
-- Mayor ancho de banda que Optane/NVMe (100-1000 GB/s vs 10-50 GB/s).
-- Menor consumo energético que DRAM/HBM (~10-50× menor pJ/bit).
-- Persistencia (M1 PCM) sin costo de refresh.
-- Escalabilidad: múltiples módulos en paralelo (TB/s aggregate).
+**OPGPU optical RAM advantages:**
+- Higher bandwidth than Optane/NVMe (100-1000 GB/s vs 10-50 GB/s).
+- Lower energy consumption than DRAM/HBM (~10-50× lower pJ/bit).
+- Persistence (M1 PCM) with no refresh cost.
+- Scalability: multiple modules in parallel (aggregate TB/s).
 
-**Desventajas:**
-- Capacidad limitada por módulo (160-720 MB vs 8-128 GB DRAM).
-- Latencia mayor que DRAM/HBM (~100-500 ns vs 10-100 ns).
-- Tecnología no madura (requiere validación experimental).
-- Coste TBD (depende de fabricación a escala).
+**Disadvantages:**
+- Capacity limited per module (160-720 MB vs 8-128 GB DRAM).
+- Higher latency than DRAM/HBM (~100-500 ns vs 10-100 ns).
+- Immature technology (requires experimental validation).
+- TBD cost (depends on fabrication at scale).
 
 ---
 
-## 8. Plan de implementación (complementario)
+## 8. Implementation plan (complementary)
 
-### Fase 1: Prototipo Memory Controller (6-12 meses, paralelo a transceptor)
-1. **Memory Controller en FPGA:** LSU, scheduler, prefetcher, ECC.
-2. **Driver de memoria Linux:** `mmap`, page tables, uncacheable regions.
+### Phase 1: Memory Controller prototype (6-12 months, parallel to the transceiver)
+1. **Memory Controller on FPGA:** LSU, scheduler, prefetcher, ECC.
+2. **Linux memory driver:** `mmap`, page tables, uncacheable regions.
 3. **Benchmarks:** latency, bandwidth, IOPS vs DRAM/Optane.
 
-### Fase 2: Integración con módulo fotónico (12-24 meses)
-1. **Accesos M1/M2:** validar lectura/escritura en PCM/VO2 vía fibra.
-2. **Wear-leveling:** implementar y validar endurance PCM.
-3. **Persistent memory:** probar checkpointing/recovery.
+### Phase 2: Integration with the photonic module (12-24 months)
+1. **M1/M2 accesses:** validate read/write in PCM/VO2 over fiber.
+2. **Wear-leveling:** implement and validate PCM endurance.
+3. **Persistent memory:** test checkpointing/recovery.
 
-### Fase 3: Ecosistema de software (18-30 meses)
-1. **Extensiones OpenCL:** `cl_opgpu_ram`, persistent memory APIs.
-2. **Librerías de aplicación:** in-memory databases, LLM serving, checkpointing.
-3. **Integración con frameworks:** PyTorch, TensorFlow, Redis, etc.
+### Phase 3: Software ecosystem (18-30 months)
+1. **OpenCL extensions:** `cl_opgpu_ram`, persistent memory APIs.
+2. **Application libraries:** in-memory databases, LLM serving, checkpointing.
+3. **Framework integration:** PyTorch, TensorFlow, Redis, etc.
 
-### Fase 4: Optimización y escalado (24-36 meses)
-1. **Coherencia de caché:** snoop/directory-based (opcional).
-2. **Multi-módulo:** shared memory distribuida, memoria agregada (TB scale).
-3. **CXL interop:** compatibilidad con ecosistema CXL (Intel, AMD, ARM).
+### Phase 4: Optimization and scaling (24-36 months)
+1. **Cache coherency:** snoop/directory-based (optional).
+2. **Multi-module:** distributed shared memory, aggregated memory (TB scale).
+3. **CXL interop:** compatibility with the CXL ecosystem (Intel, AMD, ARM).
 
 ---
 
-## 9. Riesgos y mitigaciones
+## 9. Risks and mitigations
 
-| Riesgo | Impacto | Prob. | Mitigación |
+| Risk | Impact | Prob. | Mitigation |
 |---|---|---|---|
-| **Latencia mayor que DRAM** | Alto | Media | Aceptar para workloads tolerance a latencia (databases, checkpointing). Usar M2 VO2 para baja latencia. |
-| **Endurance PCM limitado (~10⁶ ciclos)** | Medio | Media | Wear-leveling, caché de escrituras en M2 VO2, limitar escrituras frecuentes. |
-| **Capacidad limitada por módulo** | Medio | Alta | Escalar con múltiples módulos en paralelo, usar como caché/tiering vs DRAM. |
-| **Coherencia de caché compleja** | Alto | Media | Empezar sin coherencia (uncached), evolucionar a software/hardware coherencia. |
-| **Fabricación de memoria fotónica** | Alto | Media | Validar con foundry SiPh (AIM Photonics, TowerSemi), prototipo primero. |
+| **Higher latency than DRAM** | High | Medium | Accept for latency-tolerant workloads (databases, checkpointing). Use M2 VO2 for low latency. |
+| **Limited PCM endurance (~10⁶ cycles)** | Medium | Medium | Wear-leveling, write cache in M2 VO2, limit frequent writes. |
+| **Capacity limited per module** | Medium | High | Scale with multiple modules in parallel, use as cache/tiering vs DRAM. |
+| **Complex cache coherency** | High | Medium | Start without coherency (uncached), evolve to software/hardware coherency. |
+| **Photonic memory fabrication** | High | Medium | Validate with a SiPh foundry (AIM Photonics, TowerSemi), prototype first. |
 
 ---
 
-## 10. Referencias
+## 10. References
 
-### 10.1 Tecnologías relacionadas
-- **CXL (Compute Express Link):** estándar de memoria extendida (Intel, AMD, ARM). CXL Type 3: memory expanders.
-- **Optane (3D XPoint):** memoria persistente de Intel/Micron (descontinuada 2022, pero referencia).
-- **HBM (High Bandwidth Memory):** memoria apilada para GPUs (SK Hynix, Samsung, Micron).
+### 10.1 Related technologies
+- **CXL (Compute Express Link):** extended memory standard (Intel, AMD, ARM). CXL Type 3: memory expanders.
+- **Optane (3D XPoint):** Intel/Micron persistent memory (discontinued in 2022, but a reference).
+- **HBM (High Bandwidth Memory):** stacked memory for GPUs (SK Hynix, Samsung, Micron).
 
-### 10.2 Estándares
-- **OpenCL 3.0:** Khronos Group, extensiones de memoria personalizada.
+### 10.2 Standards
+- **OpenCL 3.0:** Khronos Group, custom memory extensions.
 - **CXL 3.0:** CXL Consortium, memory expander specifications.
-- **JEDEC DDR5/LPDDR5:** estándares de memoria DRAM.
+- **JEDEC DDR5/LPDDR5:** DRAM memory standards.
 
-### 10.3 Documentación OPGPU
-- Especificación transceptor: `OPGPU_TRANSCEPTOR_PCIE5_ESTANDAR.md`
-- Arquitectura disaggregated: `ARQUITECTURA_DISAGGREGATED.md`
-- Análisis de riesgos: `ANALISIS_RIESGOS_POR_ESTRATEGIA.md`
+### 10.3 OPGPU documentation
+- Transceiver specification: `OPGPU_TRANSCEPTOR_PCIE5_ESTANDAR.md`
+- Disaggregated architecture: `ARQUITECTURA_DISAGGREGATED.md`
+- Risk analysis: `ANALISIS_RIESGOS_POR_ESTRATEGIA.md`
 
 ---
 
-*Especificación conceptual complementaria; no constituye asesoría legal, ni diseño listo para fabricación, ni garantía de rendimiento/FTO. Publicada con intención de dominio público (CC0 1.0) como divulgación defensiva.*
+*Complementary conceptual specification; it is not legal advice, nor a fabrication-ready design, nor a performance/FTO guarantee. Published with public-domain intent (CC0 1.0) as a defensive disclosure.*

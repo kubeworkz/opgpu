@@ -49,6 +49,25 @@ Add new terms here in the same commit that first uses them.
 | fuente | source |
 | candidato | candidate |
 | familia (A–G) | family (A–G) |
+| memoria mapeada | memory-mapped |
+| refrigeración por inmersión | immersion cooling |
+| acoplador | coupler |
+| transceptor | transceiver |
+| Sandwich de Densidad | Density Sandwich |
+| terminación de curado | cure termination |
+| drenado | drainage |
+| retro-reflexión | back-reflection |
+| micro-puentes de anclaje | micro-anchor bridges |
+| grabado por plasma reactivo (RIE) | reactive ion etching (RIE) |
+| aleta | fin |
+| lámina continua plegada o enrollada | continuous folded or rolled sheet (Swiss-Roll) |
+| haz expandido | expanded beam |
+| tanque de inmersión | immersion tank |
+| agua desionizada | deionized water |
+| autodiagnóstico cruzado | cross self-test |
+| matriz de conmutación óptica | optical switch matrix |
+| sintonía EO | EO tuning |
+| secuenciado | sequencing (OMCC sequencing) |
 
 ## Hardware, layout, and GDS terms (for the PhotonForge stage)
 

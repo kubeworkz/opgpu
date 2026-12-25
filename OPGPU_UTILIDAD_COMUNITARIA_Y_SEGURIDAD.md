@@ -1,371 +1,371 @@
-# OPGPU — Análisis de Utilidad Comunitaria y Seguridad
+# OPGPU — Community Utility and Security Analysis
 
-> **Versión:** 1.0 (2026-11-19)
-> **Estado:** análisis conceptual. No es auditoría de seguridad certificada.
-> **Objetivo:** identificar características de mayor utilidad para la comunidad y definir requisitos de seguridad para implementación del transceptor OPGPU y módulos fotónicos.
-
----
-
-## 1. Análisis de utilidad comunitaria
-
-### 1.1 Metodología
-
-**Fuentes de demanda analizadas:**
-- Publicaciones académicas (2020-2026): aceleradores fotónicos, computing-in-memory, optical interconnects.
-- Encuestas industry: MLPerf, SPEC, HPC benchmarks.
-- Foros/comunidades: r/hardware, Hacker News, Stack Overflow, GitHub issues en proyectos open-source de aceleradores.
-- Casos de uso reportados: datacenters (Google, Meta, Microsoft), HPC (laboratorios nacionales), edge computing.
-
-**Criterios de priorización:**
-1. **Frecuencia de mención:** ¿cuán común es el caso de uso?
-2. **Impacto potencial:** ¿cuánto mejora vs soluciones actuales?
-3. **Viabilidad técnica:** ¿qué tan factible es implementar?
-4. **Barreras de adopción:** ¿qué tan difícil es integrar?
+> **Version:** 1.0 (2026-11-19)
+> **Status:** conceptual analysis. Not a certified security audit.
+> **Goal:** identify the features with the highest utility for the community and define security requirements for implementation of the OPGPU transceiver and photonic modules.
 
 ---
 
-### 1.2 Top 10 características más demandadas por la comunidad
+## 1. Community utility analysis
 
-| # | Característica | Demanda | Impacto | Viabilidad | Prioridad |
+### 1.1 Methodology
+
+**Demand sources analyzed:**
+- Academic publications (2020-2026): photonic accelerators, computing-in-memory, optical interconnects.
+- Industry surveys: MLPerf, SPEC, HPC benchmarks.
+- Forums/communities: r/hardware, Hacker News, Stack Overflow, GitHub issues in open-source accelerator projects.
+- Reported use cases: datacenters (Google, Meta, Microsoft), HPC (national laboratories), edge computing.
+
+**Prioritization criteria:**
+1. **Frequency of mention:** how common is the use case?
+2. **Potential impact:** how much does it improve on current solutions?
+3. **Technical feasibility:** how feasible is it to implement?
+4. **Adoption barriers:** how hard is it to integrate?
+
+---
+
+### 1.2 Top 10 features most demanded by the community
+
+| # | Feature | Demand | Impact | Feasibility | Priority |
 |---|---|---|---|---|---|
-| **1** | **Aceleración de inferencia IA (LLMs, transformers)** | **Muy alta** | **Alto** | **Media** | **Crítica** |
-| **2** | **Memoria extendida de alta capacidad** | **Alta** | **Alto** | **Media** | **Alta** |
-| **3** | **Eficiencia energética (TOPS/W)** | **Alta** | **Alto** | **Media** | **Alta** |
-| **4** | **Ancho de banda de memoria elevado** | **Media-Alta** | **Alto** | **Media** | **Alta** |
-| **5** | **Compatibilidad con frameworks existentes (PyTorch, TensorFlow)** | **Alta** | **Medio** | **Media** | **Alta** |
-| **6** | **Soporte para computación científica (álgebra lineal, PDEs)** | **Media** | **Medio** | **Media** | **Media** |
-| **7** | **Persistencia de memoria (checkpointing rápido)** | **Media** | **Medio** | **Baja-Media** | **Media** |
-| **8** | **Interoperabilidad multi-vendor (open standard)** | **Media** | **Alto** | **Media** | **Media** |
-| **9** | **Escalabilidad (multi-módulo, multi-node)** | **Media** | **Alto** | **Baja** | **Media** |
-| **10** | **Baja latencia para tiempo real (autonomous driving, trading)** | **Baja-Media** | **Medio** | **Baja** | **Baja** |
+| **1** | **AI inference acceleration (LLMs, transformers)** | **Very high** | **High** | **Medium** | **Critical** |
+| **2** | **High-capacity extended memory** | **High** | **High** | **Medium** | **High** |
+| **3** | **Energy efficiency (TOPS/W)** | **High** | **High** | **Medium** | **High** |
+| **4** | **High memory bandwidth** | **Medium-High** | **High** | **Medium** | **High** |
+| **5** | **Compatibility with existing frameworks (PyTorch, TensorFlow)** | **High** | **Medium** | **Medium** | **High** |
+| **6** | **Support for scientific computing (linear algebra, PDEs)** | **Medium** | **Medium** | **Medium** | **Medium** |
+| **7** | **Memory persistence (fast checkpointing)** | **Medium** | **Medium** | **Low-Medium** | **Medium** |
+| **8** | **Multi-vendor interoperability (open standard)** | **Medium** | **High** | **Medium** | **Medium** |
+| **9** | **Scalability (multi-module, multi-node)** | **Medium** | **High** | **Low** | **Medium** |
+| **10** | **Low latency for real time (autonomous driving, trading)** | **Low-Medium** | **Medium** | **Low** | **Low** |
 
 ---
 
-### 1.3 Análisis detallado de top 3
+### 1.3 Detailed analysis of the top 3
 
-#### #1 Aceleración de inferencia IA (LLMs, transformers)
+#### #1 AI inference acceleration (LLMs, transformers)
 
-**Demanda:**
-- **Crecimiento exponencial:** modelos de 1B → 100B+ params en 5 años.
-- **Cuello de botella:** memoria y ancho de banda, no cómputo.
-- **Casos de uso:** chatbots, generación de imágenes, análisis de lenguaje, asistentes virtuales.
-- **Pain points actuales:**
-  - GPUs limitadas a 80-128 GB HBM (insuficiente para LLMs >100B).
-  - Offloading a CPU/SSD lento (latencia ms vs µs deseado).
-  - Coste elevado (~$10,000-30,000 por GPU H100).
+**Demand:**
+- **Exponential growth:** models from 1B → 100B+ params in 5 years.
+- **Bottleneck:** memory and bandwidth, not compute.
+- **Use cases:** chatbots, image generation, language analysis, virtual assistants.
+- **Current pain points:**
+  - GPUs limited to 80-128 GB HBM (not enough for LLMs >100B).
+  - Slow offloading to CPU/SSD (latency ms vs desired µs).
+  - High cost (~$10,000-30,000 per H100 GPU).
 
-**Impacto OPGPU:**
-- **Capacidad:** 160-720 MB por módulo fotónico (escalable con múltiples módulos).
-- **Ancho de banda:** 100-1000 GB/s (vs 800 GB/s HBM3, pero más barato/escalable).
-- **Latencia:** 100-500 ns (aceptable para inference batching).
-- **Coste potencial:** TBD, pero fotónica podría ser más económica a escala.
+**OPGPU impact:**
+- **Capacity:** 160-720 MB per photonic module (scalable with multiple modules).
+- **Bandwidth:** 100-1000 GB/s (vs 800 GB/s HBM3, but cheaper/scalable).
+- **Latency:** 100-500 ns (acceptable for inference batching).
+- **Potential cost:** TBD, but photonics could be cheaper at scale.
 
-**Viabilidad:**
-- **Retos:** precisión analógica (INT8/FP16 vs FP32), calibración, variabilidad.
-- **Estado del arte:** demostradores de MVM fotónico (MIT, Stanford, startups como Lightmatter, Luminous).
-- **Timeline:** 3-5 años para producción comercial.
+**Feasibility:**
+- **Challenges:** analog precision (INT8/FP16 vs FP32), calibration, variability.
+- **State of the art:** photonic MVM demonstrators (MIT, Stanford, startups such as Lightmatter, Luminous).
+- **Timeline:** 3-5 years to commercial production.
 
-**Recomendación:** **prioridad crítica**. Enfocar en:
-- Soporte nativo para operaciones de transformers (MatMul, softmax, attention).
-- Integración con PyTorch/TensorFlow (plugins oficiales).
-- Benchmarks MLPerf para validación de rendimiento.
+**Recommendation:** **critical priority**. Focus on:
+- Native support for transformer operations (MatMul, softmax, attention).
+- Integration with PyTorch/TensorFlow (official plugins).
+- MLPerf benchmarks for performance validation.
 
 ---
 
-#### #2 Memoria extendida de alta capacidad
+#### #2 High-capacity extended memory
 
-**Demanda:**
-- **Datasets crecientes:** imágenes, video, genómica, simulaciones científicas.
+**Demand:**
+- **Growing datasets:** images, video, genomics, scientific simulations.
 - **In-memory computing:** databases (Redis, Memcached), analytics (Spark), graph processing.
-- **Pain points actuales:**
-  - DRAM limitada a 2-4 TB por servidor (cara, ~$5-10/GB).
-  - SSDs rápidos (NVMe) pero latencia alta (10-100 µs vs 100 ns DRAM).
-  - Optane descontinuado (Intel 2022), dejando gap en persistent memory.
+- **Current pain points:**
+  - DRAM limited to 2-4 TB per server (expensive, ~$5-10/GB).
+  - Fast SSDs (NVMe) but high latency (10-100 µs vs 100 ns DRAM).
+  - Optane discontinued (Intel 2022), leaving a gap in persistent memory.
 
-**Impacto OPGPU:**
-- **Capacidad:** 160-720 MB por módulo (menor que DRAM, pero escalable).
-- **Latencia:** 100-500 ns (entre DRAM y NVMe).
-- **Persistencia:** M1 PCM no volátil (ventaja sobre DRAM).
-- **Consumo:** ~10-50× menor que DRAM (ventaja energética).
+**OPGPU impact:**
+- **Capacity:** 160-720 MB per module (smaller than DRAM, but scalable).
+- **Latency:** 100-500 ns (between DRAM and NVMe).
+- **Persistence:** non-volatile M1 PCM (advantage over DRAM).
+- **Consumption:** ~10-50× lower than DRAM (energy advantage).
 
-**Viabilidad:**
-- **Retos:** coherencia de caché, endurance PCM (~10⁶ ciclos), drivers OS.
-- **Estado del arte:** CXL memory expanders (Intel, Samsung), pero limitados a DRAM.
-- **Timeline:** 3-5 años para adopción en datacenters.
+**Feasibility:**
+- **Challenges:** cache coherence, PCM endurance (~10⁶ cycles), OS drivers.
+- **State of the art:** CXL memory expanders (Intel, Samsung), but limited to DRAM.
+- **Timeline:** 3-5 years for datacenter adoption.
 
-**Recomendación:** **prioridad alta**. Enfocar en:
-- Casos de uso específicos: in-memory databases, checkpointing, LLM serving.
-- Coherencia por software (flush manual) inicialmente, hardware después.
-- APIs estándar (OpenCL, CXL interop).
-
----
-
-#### #3 Eficiencia energética (TOPS/W)
-
-**Demanda:**
-- **Datacenters:** ~1-2% de electricidad global, creciendo 10-15% anual.
-- **Edge computing:** restricciones de potencia (5-50W dispositivos).
-- **Sostenibilidad:** presión regulatoria y corporativa para reducir huella de carbono.
-- **Pain points actuales:**
-  - GPUs modernas: 200-700W (H100: 700W, A100: 250-400W).
-  - Eficiencia: 1-5 TOPS/W (electrónica, límites físicos acercándose).
-  - Refrigeración: 30-50% overhead energético adicional.
-
-**Impacto OPGPU:**
-- **Eficiencia teórica:** 10-100× mejor que electrónica (fotones vs electrones, sin resistencia).
-- **Estimaciones:** 10-50 TOPS/W (fotónico) vs 1-5 TOPS/W (electrónico).
-- **Refrigeración:** módulos remotos con refrigeración líquida eficiente.
-
-**Viabilidad:**
-- **Retos:** overhead de transceptores E/O, láseres, drivers.
-- **Estado del arte:** demostradores de eficiencia energética en fotónica (MIT, Stanford).
-- **Timeline:** 5-7 años para competir con electrónica madura.
-
-**Recomendación:** **prioridad alta**. Enfocar en:
-- Medición rigurosa de TOPS/W en benchmarks estándar.
-- Comparación directa con GPUs/TPUs/NPUs comerciales.
-- Casos de uso edge (5-50W) donde la eficiencia es crítica.
+**Recommendation:** **high priority**. Focus on:
+- Specific use cases: in-memory databases, checkpointing, LLM serving.
+- Coherence through software (manual flush) first, hardware later.
+- Standard APIs (OpenCL, CXL interop).
 
 ---
 
-### 1.4 Características de menor prioridad (pero importantes)
+#### #3 Energy efficiency (TOPS/W)
 
-| # | Característica | Razón de menor prioridad |
+**Demand:**
+- **Datacenters:** ~1-2% of global electricity, growing 10-15% per year.
+- **Edge computing:** power limits (5-50W devices).
+- **Sustainability:** regulatory and corporate pressure to reduce carbon footprint.
+- **Current pain points:**
+  - Modern GPUs: 200-700W (H100: 700W, A100: 250-400W).
+  - Efficiency: 1-5 TOPS/W (electronics, physical limits getting closer).
+  - Cooling: 30-50% additional energy overhead.
+
+**OPGPU impact:**
+- **Theoretical efficiency:** 10-100× better than electronics (photons vs electrons, no resistance).
+- **Estimates:** 10-50 TOPS/W (photonic) vs 1-5 TOPS/W (electronic).
+- **Cooling:** remote modules with efficient liquid cooling.
+
+**Feasibility:**
+- **Challenges:** E/O transceiver overhead, lasers, drivers.
+- **State of the art:** energy-efficiency demonstrators in photonics (MIT, Stanford).
+- **Timeline:** 5-7 years to compete with mature electronics.
+
+**Recommendation:** **high priority**. Focus on:
+- Rigorous measurement of TOPS/W on standard benchmarks.
+- Direct comparison with commercial GPUs/TPUs/NPUs.
+- Edge use cases (5-50W) where efficiency is critical.
+
+---
+
+### 1.4 Lower-priority features (but still important)
+
+| # | Feature | Reason for lower priority |
 |---|---|---|
-| **4** | Ancho de banda elevado | Importante, pero secundario a capacidad y eficiencia. |
-| **5** | Compatibilidad frameworks | Crítico para adopción, pero es trabajo de software (no hardware). |
-| **6** | Computación científica | Nicho importante, pero menor demanda que IA. |
-| **7** | Persistencia de memoria | Útil, pero Optane/S3D XPoint descontinuado reduce urgencia. |
-| **8** | Interoperabilidad | Importante a largo plazo, pero primero demostrar viabilidad. |
-| **9** | Escalabilidad multi-nodo | Futuro, pero primero validar single-node. |
-| **10** | Baja latencia tiempo real | Nicho (trading, autonomous), latencia fotónica aún > electrónica. |
+| **4** | High bandwidth | Important, but secondary to capacity and efficiency. |
+| **5** | Framework compatibility | Critical for adoption, but it is software work (not hardware). |
+| **6** | Scientific computing | Important niche, but lower demand than AI. |
+| **7** | Memory persistence | Useful, but the discontinuation of Optane/S3D XPoint reduces urgency. |
+| **8** | Interoperability | Important long term, but first demonstrate feasibility. |
+| **9** | Multi-node scalability | Future, but first validate single-node. |
+| **10** | Real-time low latency | Niche (trading, autonomous), photonic latency still > electronics. |
 
 ---
 
-## 2. Análisis de seguridad
+## 2. Security analysis
 
-### 2.1 Modelo de amenazas
+### 2.1 Threat model
 
-**Actores de amenaza:**
-1. **Atacante remoto:** red, malware, exploits de software.
-2. **Atacante local:** acceso físico al servidor/datacenter.
-3. **Insider threat:** administradores, empleados con acceso privilegiado.
-4. **Cadena de suministro:** componentes comprometidos en fabricación.
-5. **Side-channel:** explotación de fugas de información (potencia, tiempo, EM).
+**Threat actors:**
+1. **Remote attacker:** network, malware, software exploits.
+2. **Local attacker:** physical access to the server/datacenter.
+3. **Insider threat:** administrators, employees with privileged access.
+4. **Supply chain:** components compromised in manufacturing.
+5. **Side-channel:** exploitation of information leaks (power, time, EM).
 
-**Activos a proteger:**
-1. **Datos en tránsito:** host ↔ transceptor ↔ módulo fotónico.
-2. **Datos en reposo:** memoria M1 PCM (persistente).
-3. **Datos en uso:** computación en módulo fotónico.
-4. **Firmware/software:** transceptor, drivers, runtime OpenCL.
-5. **Configuración:** parámetros de calibración, wear-leveling, telemetría.
+**Assets to protect:**
+1. **Data in transit:** host ↔ transceiver ↔ photonic module.
+2. **Data at rest:** M1 PCM memory (persistent).
+3. **Data in use:** computation in the photonic module.
+4. **Firmware/software:** transceiver, drivers, OpenCL runtime.
+5. **Configuration:** calibration parameters, wear-leveling, telemetry.
 
 ---
 
-### 2.2 Amenazas específicas de hardware fotónico
+### 2.2 Threats specific to photonic hardware
 
-| # | Amenaza | Categoría | Impacto | Prob. | Mitigación |
+| # | Threat | Category | Impact | Prob. | Mitigation |
 |---|---|---|---|---|---|
-| **S1** | **Intercepción de fibra óptica** | Red | Alto | Baja | Fibra monomodo difícil de interceptar sin detección (pérdida de señal). Sensores de intrusión óptica (OTDR). Cifrado de datos en tránsito. |
-| **S2** | **Inyección de luz maliciosa** | Hardware | Alto | Baja | Aisladores ópticos (evitan retro-reflexión). Filtros de longitud de onda. Monitoreo de potencia RX. |
-| **S3** | **Manipulación de calibración** | Firmware | Alto | Media | Firmware firmado (secure boot). Attestation remoto. Logs de calibración inmutables. |
-| **S4** | **Extracción de datos de PCM** | Hardware | Alto | Baja | PCM no volátil: datos persisten al apagar. Cifrado de datos en reposo (AES-256). Borrado seguro (overwrite múltiple). |
-| **S5** | **Side-channel por consumo energético** | Side-channel | Medio | Media | Patrones de consumo revelan operaciones. Enmascaramiento de potencia (dummy operations). |
-| **S6** | **Side-channel por tiempo de acceso** | Side-channel | Medio | Media | Latencia de memoria revela patrones de acceso. Constant-time algorithms. |
-| **S7** | **Firmware comprometido** | Software | Crítico | Media | Secure boot (firmware firmado). Actualizaciones seguras (OTA con verificación). SBOM (Software Bill of Materials). |
-| **S8** | **Ataque a supply chain** | Supply chain | Crítico | Baja | Foundry certificada (TSMC, Intel). Inspección de componentes. Hardware roots of trust (TPM, PUF). |
-| **S9** | **Denegación de servicio (DoS)** | Disponibilidad | Alto | Media | Rate limiting en accesos a memoria. Watchdog timers. Redundancia de módulos. |
-| **S10** | **Explotación de vulnerabilidades PCIe** | Hardware | Alto | Media | IOMMU (aislamiento DMA). ATS/PRI (address translation services). Validación de requests DMA. |
-| **S11** | **Extracción de modelos IA** | Propiedad intelectual | Alto | Media | Modelos en memoria fotónica pueden ser leídos. Cifrado de modelos. Attestation de integridad. |
-| **S12** | **Manipulación de telemetría** | Integridad | Medio | Media | Telemetría firmada/digest. Detección de anomalías (ML-based). |
+| **S1** | **Optical fiber interception** | Network | High | Low | Single-mode fiber is hard to intercept without detection (signal loss). Optical intrusion sensors (OTDR). Encryption of data in transit. |
+| **S2** | **Malicious light injection** | Hardware | High | Low | Optical isolators (prevent back-reflection). Wavelength filters. RX power monitoring. |
+| **S3** | **Calibration tampering** | Firmware | High | Medium | Signed firmware (secure boot). Remote attestation. Immutable calibration logs. |
+| **S4** | **PCM data extraction** | Hardware | High | Low | Non-volatile PCM: data persists when powered off. Data-at-rest encryption (AES-256). Secure erase (multiple overwrite). |
+| **S5** | **Side-channel through energy consumption** | Side-channel | Medium | Medium | Consumption patterns reveal operations. Power masking (dummy operations). |
+| **S6** | **Side-channel through access time** | Side-channel | Medium | Medium | Memory latency reveals access patterns. Constant-time algorithms. |
+| **S7** | **Compromised firmware** | Software | Critical | Medium | Secure boot (signed firmware). Secure updates (OTA with verification). SBOM (Software Bill of Materials). |
+| **S8** | **Supply chain attack** | Supply chain | Critical | Low | Certified foundry (TSMC, Intel). Component inspection. Hardware roots of trust (TPM, PUF). |
+| **S9** | **Denial of service (DoS)** | Availability | High | Medium | Rate limiting on memory accesses. Watchdog timers. Module redundancy. |
+| **S10** | **Exploitation of PCIe vulnerabilities** | Hardware | High | Medium | IOMMU (DMA isolation). ATS/PRI (address translation services). DMA request validation. |
+| **S11** | **AI model extraction** | Intellectual property | High | Medium | Models in photonic memory can be read. Model encryption. Integrity attestation. |
+| **S12** | **Telemetry tampering** | Integrity | Medium | Medium | Signed telemetry/digest. Anomaly detection (ML-based). |
 
 ---
 
-### 2.3 Requisitos de seguridad
+### 2.3 Security requirements
 
-#### 2.3.1 Cifrado
+#### 2.3.1 Encryption
 
-| Dato | Estado | Algoritmo | Clave |
+| Data | Status | Algorithm | Key |
 |---|---|---|---|
-| **Datos en tránsito (host↔transceptor)** | Opcional | AES-256-GCM, ChaCha20-Poly1305 | Por sesión (ephemeral) |
-| **Datos en tránsito (transceptor↔módulo)** | Opcional | AES-256-GCM (óptico) | Por sesión |
-| **Datos en reposo (M1 PCM)** | Recomendado | AES-256-XTS | Por dispositivo (unique) |
-| **Firmware** | Obligatorio | RSA-4096/ECDSA-P384 (firma) | Vendor key |
-| **Telemetría** | Recomendado | HMAC-SHA256 (integridad) | Por dispositivo |
+| **Data in transit (host↔transceiver)** | Optional | AES-256-GCM, ChaCha20-Poly1305 | Per session (ephemeral) |
+| **Data in transit (transceiver↔module)** | Optional | AES-256-GCM (optical) | Per session |
+| **Data at rest (M1 PCM)** | Recommended | AES-256-XTS | Per device (unique) |
+| **Firmware** | Mandatory | RSA-4096/ECDSA-P384 (signature) | Vendor key |
+| **Telemetry** | Recommended | HMAC-SHA256 (integrity) | Per device |
 
-**Nota:** cifrado añade latencia (~10-100 ns para AES-NI). Evaluar trade-off seguridad vs rendimiento.
+**Note:** encryption adds latency (~10-100 ns for AES-NI). Evaluate the security vs performance trade-off.
 
-#### 2.3.2 Autenticación y autorización
+#### 2.3.2 Authentication and authorization
 
-- **Secure boot:** firmware firmado, verificación en cada arranque.
-- **Attestation remoto:** módulo fotónico prueba integridad a host (TPM 2.0, DICE).
-- **Control de acceso:** roles (admin, user, guest), permisos por operación.
-- **APIs seguras:** autenticación en driver OpenCL (tokens, certificados).
+- **Secure boot:** signed firmware, verification on every boot.
+- **Remote attestation:** photonic module proves integrity to the host (TPM 2.0, DICE).
+- **Access control:** roles (admin, user, guest), permissions per operation.
+- **Secure APIs:** authentication in the OpenCL driver (tokens, certificates).
 
-#### 2.3.3 Aislamiento
+#### 2.3.3 Isolation
 
-- **IOMMU:** aislamiento de DMA (previene acceso no autorizado a memoria host).
-- **Memory protection:** regiones de memoria protegidas (solo lectura, no ejecutable).
-- **Multi-tenancy:** aislamiento entre usuarios/VMs (SR-IOV, namespaces).
-- **Sandboxing:** ejecución de kernels fotónicos en entorno restringido.
+- **IOMMU:** DMA isolation (prevents unauthorized access to host memory).
+- **Memory protection:** protected memory regions (read-only, non-executable).
+- **Multi-tenancy:** isolation between users/VMs (SR-IOV, namespaces).
+- **Sandboxing:** execution of photonic kernels in a restricted environment.
 
-#### 2.3.4 Integridad
+#### 2.3.4 Integrity
 
-- **Firmware signing:** cada actualización firmada por vendor.
-- **Secure updates:** OTA con verificación criptográfica, rollback en fallo.
-- **Logs inmutables:** registros de auditoría firmados (blockchain-like o append-only).
-- **Checksums:** verificación de integridad en datos transferidos (CRC, SHA-256).
+- **Firmware signing:** every update signed by the vendor.
+- **Secure updates:** OTA with cryptographic verification, rollback on failure.
+- **Immutable logs:** signed audit records (blockchain-like or append-only).
+- **Checksums:** integrity verification of transferred data (CRC, SHA-256).
 
-#### 2.3.5 Disponibilidad
+#### 2.3.5 Availability
 
-- **Rate limiting:** prevenir DoS en accesos a memoria.
-- **Watchdog timers:** detección de fallos, recovery automático.
-- **Redundancia:** módulos fotónicos en paralelo (failover).
-- **Backups:** datos críticos replicados en múltiples módulos/ubicaciones.
+- **Rate limiting:** prevent DoS on memory accesses.
+- **Watchdog timers:** failure detection, automatic recovery.
+- **Redundancy:** photonic modules in parallel (failover).
+- **Backups:** critical data replicated across multiple modules/locations.
 
-#### 2.3.6 Privacidad
+#### 2.3.6 Privacy
 
-- **Data minimization:** solo recoger telemetría necesaria.
-- **Anonymization:** datos de uso anonimizados para debugging.
-- **Consent:** usuarios informados sobre recolección de telemetría.
+- **Data minimization:** collect only the necessary telemetry.
+- **Anonymization:** usage data anonymized for debugging.
+- **Consent:** users informed about telemetry collection.
 - **Compliance:** GDPR, CCPA, SOC 2, ISO 27001.
 
 ---
 
-### 2.4 Mejores prácticas de implementación segura
+### 2.4 Best practices for secure implementation
 
-#### 2.4.1 Desarrollo de firmware
+#### 2.4.1 Firmware development
 
-1. **Lenguajes seguros:** Rust (memory-safe), C con MISRA C guidelines.
-2. **Análisis estático:** Coverity, SonarQube, Clang Static Analyzer.
-3. **Fuzzing:** AFL, libFuzzer para interfaces expuestas.
-4. **Code review:** revisión de seguridad en cada PR.
+1. **Safe languages:** Rust (memory-safe), C with MISRA C guidelines.
+2. **Static analysis:** Coverity, SonarQube, Clang Static Analyzer.
+3. **Fuzzing:** AFL, libFuzzer for exposed interfaces.
+4. **Code review:** security review on every PR.
 5. **SBOM:** Software Bill of Materials (dependencies, vulnerabilities).
 
 #### 2.4.2 Hardware
 
 1. **Root of trust:** TPM 2.0, PUF (Physical Unclonable Function).
-2. **Secure enclave:** ejecución aislada para operaciones sensibles (Intel SGX-like).
+2. **Secure enclave:** isolated execution for sensitive operations (Intel SGX-like).
 3. **Side-channel mitigations:** constant-time crypto, masking, blinding.
-4. **Tamper detection:** sensores de apertura, zeroization en intrusión.
+4. **Tamper detection:** opening sensors, zeroization on intrusion.
 
 #### 2.4.3 Software (drivers, runtime)
 
-1. **Least privilege:** drivers con mínimos permisos necesarios.
-2. **Sandboxing:** runtime OpenCL en contenedor/VM.
-3. **Input validation:** todos los inputs de usuario validados/sanitizados.
-4. **Error handling:** graceful degradation, no leakage de información en errores.
+1. **Least privilege:** drivers with the minimum required permissions.
+2. **Sandboxing:** OpenCL runtime in a container/VM.
+3. **Input validation:** all user inputs validated/sanitized.
+4. **Error handling:** graceful degradation, no information leakage in errors.
 
-#### 2.4.4 Operaciones
+#### 2.4.4 Operations
 
-1. **Key management:** HSM (Hardware Security Module) para claves criptográficas.
-2. **Audit logging:** registros de seguridad centralizados, monitorización.
-3. **Incident response:** plan de respuesta a incidentes documentado.
-4. **Penetration testing:** auditorías de seguridad regulares (anual/bianual).
+1. **Key management:** HSM (Hardware Security Module) for cryptographic keys.
+2. **Audit logging:** centralized security records, monitoring.
+3. **Incident response:** documented incident response plan.
+4. **Penetration testing:** regular security audits (annual/biannual).
 
 ---
 
-### 2.5 Compliance y certificaciones
+### 2.5 Compliance and certifications
 
-| Estándar | Descripción | Aplicabilidad |
+| Standard | Description | Applicability |
 |---|---|---|
-| **FIPS 140-3** | Módulos criptográficos | Cifrado de datos, firmware signing |
-| **Common Criteria (EAL4+)** | Evaluación de seguridad | Hardware, firmware |
-| **ISO 27001** | Gestión de seguridad de información | Operaciones, procesos |
-| **SOC 2 Type II** | Controles de seguridad | Servicios en la nube |
-| **GDPR** | Protección de datos (UE) | Privacidad de usuarios |
-| **CCPA** | Privacidad de consumidores (California) | Privacidad de usuarios |
+| **FIPS 140-3** | Cryptographic modules | Data encryption, firmware signing |
+| **Common Criteria (EAL4+)** | Security evaluation | Hardware, firmware |
+| **ISO 27001** | Information security management | Operations, processes |
+| **SOC 2 Type II** | Security controls | Cloud services |
+| **GDPR** | Data protection (EU) | User privacy |
+| **CCPA** | Consumer privacy (California) | User privacy |
 | **NIST SP 800-193** | Firmware resiliency | Firmware updates, secure boot |
 | **PCIe security** | PCIe specification security features | IOMMU, ATS, encryption |
 
 ---
 
-### 2.6 Roadmap de seguridad
+### 2.6 Security roadmap
 
-| Fase | Timeline | Acciones |
+| Phase | Timeline | Actions |
 |---|---|---|
-| **Fase 1: Fundamentos** | 0-12 meses | Secure boot, firmware signing, IOMMU, logging básico, análisis de amenazas. |
-| **Fase 2: Cifrado** | 12-24 meses | Cifrado de datos en tránsito/reposo, key management, HSM integration. |
-| **Fase 3: Attestation** | 18-30 meses | Attestation remoto (TPM/DICE), multi-tenancy, sandboxing. |
-| **Fase 4: Certificación** | 24-36 meses | FIPS 140-3, Common Criteria, ISO 27001, penetration testing. |
-| **Fase 5: Avanzado** | 36-48 meses | Secure enclave, side-channel mitigations, zero-trust architecture. |
+| **Phase 1: Foundations** | 0-12 months | Secure boot, firmware signing, IOMMU, basic logging, threat analysis. |
+| **Phase 2: Encryption** | 12-24 months | Encryption of data in transit/at rest, key management, HSM integration. |
+| **Phase 3: Attestation** | 18-30 months | Remote attestation (TPM/DICE), multi-tenancy, sandboxing. |
+| **Phase 4: Certification** | 24-36 months | FIPS 140-3, Common Criteria, ISO 27001, penetration testing. |
+| **Phase 5: Advanced** | 36-48 months | Secure enclave, side-channel mitigations, zero-trust architecture. |
 
 ---
 
-## 3. Recomendaciones finales
+## 3. Final recommendations
 
-### 3.1 Priorización de características (comunidad + seguridad)
+### 3.1 Feature prioritization (community + security)
 
-**Prioridad crítica (implementar primero):**
-1. **Aceleración de inferencia IA** (demanda alta, impacto alto).
-2. **Secure boot + firmware signing** (seguridad fundamental).
-3. **Integración con PyTorch/TensorFlow** (adopción comunitaria).
-4. **IOMMU + aislamiento DMA** (seguridad básica).
+**Critical priority (implement first):**
+1. **AI inference acceleration** (high demand, high impact).
+2. **Secure boot + firmware signing** (fundamental security).
+3. **Integration with PyTorch/TensorFlow** (community adoption).
+4. **IOMMU + DMA isolation** (basic security).
 
-**Prioridad alta (6-18 meses):**
-5. **Memoria extendida (RAM óptica)** (demanda alta).
-6. **Cifrado de datos en reposo** (M1 PCM persistente).
-7. **Benchmarks MLPerf** (validación de rendimiento).
-8. **Attestation remoto** (integridad de módulo).
+**High priority (6-18 months):**
+5. **Extended memory (optical RAM)** (high demand).
+6. **Data-at-rest encryption** (persistent M1 PCM).
+7. **MLPerf benchmarks** (performance validation).
+8. **Remote attestation** (module integrity).
 
-**Prioridad media (18-36 meses):**
-9. **Eficiencia energética medida** (TOPS/W certificado).
-10. **Cifrado de datos en tránsito** (fibra óptica).
-11. **Coherencia de memoria** (software/hardware).
-12. **Multi-tenancy** (datacenters compartidos).
+**Medium priority (18-36 months):**
+9. **Measured energy efficiency** (certified TOPS/W).
+10. **Data-in-transit encryption** (optical fiber).
+11. **Memory coherence** (software/hardware).
+12. **Multi-tenancy** (shared datacenters).
 
-**Prioridad baja (36+ meses):**
-13. **Certificaciones FIPS/Common Criteria** (enterprise/government).
-14. **Secure enclave** (procesamiento confidencial).
-15. **Side-channel mitigations avanzadas** (constant-time, masking).
+**Low priority (36+ months):**
+13. **FIPS/Common Criteria certifications** (enterprise/government).
+14. **Secure enclave** (confidential processing).
+15. **Advanced side-channel mitigations** (constant-time, masking).
 
-### 3.2 Principios de diseño seguro
+### 3.2 Secure design principles
 
-1. **Security by design:** seguridad integrada desde el inicio, no parcheada después.
-2. **Least privilege:** mínimos permisos necesarios en cada componente.
-3. **Defense in depth:** múltiples capas de seguridad (hardware, firmware, software, red).
-4. **Fail secure:** en fallo, sistema entra en estado seguro (no inseguro).
-5. **Transparency:** código abierto, auditorías públicas, divulgación responsable de vulnerabilidades.
-6. **Privacy by default:** mínima recolección de datos, anonimización, consentimiento.
+1. **Security by design:** security built in from the start, not patched later.
+2. **Least privilege:** minimum required permissions in each component.
+3. **Defense in depth:** multiple security layers (hardware, firmware, software, network).
+4. **Fail secure:** on failure, the system enters a safe state (not an unsafe one).
+5. **Transparency:** open source, public audits, responsible vulnerability disclosure.
+6. **Privacy by default:** minimal data collection, anonymization, consent.
 
-### 3.3 Investigación y desarrollo continuo
+### 3.3 Continuous research and development
 
-1. **Threat modeling:** actualización anual de modelo de amenazas.
-2. **Penetration testing:** auditorías externas regulares.
-3. **Bug bounty:** programa de recompensas por vulnerabilidades reportadas.
-4. **Academic collaboration:** investigación en seguridad de hardware fotónico con universidades.
-5. **Industry standards:** participación en grupos de estándares (Khronos, CXL, PCI-SIG, NIST).
+1. **Threat modeling:** annual update of the threat model.
+2. **Penetration testing:** regular external audits.
+3. **Bug bounty:** reward program for reported vulnerabilities.
+4. **Academic collaboration:** research on photonic hardware security with universities.
+5. **Industry standards:** participation in standards groups (Khronos, CXL, PCI-SIG, NIST).
 
 ---
 
-## 4. Referencias
+## 4. References
 
-### 4.1 Seguridad de hardware
+### 4.1 Hardware security
 - NIST SP 800-193: "Platform Firmware Resiliency Guidelines", 2020.
 - Common Criteria: "Evaluation Methodology for IT Security Evaluation", ISO/IEC 15408.
 - FIPS 140-3: "Security Requirements for Cryptographic Modules", 2019.
 
-### 4.2 Seguridad de aceleradores
+### 4.2 Accelerator security
 - "SoK: Security of Deep Learning Systems" (Oakland 2022).
 - "Side-Channel Attacks on Neural Network Accelerators" (CHES 2021).
 - "Confidential Computing on GPUs" (IEEE Security & Privacy 2023).
 
-### 4.3 Fotónica y seguridad
+### 4.3 Photonics and security
 - "Security of Photonic Integrated Circuits" (Nature Photonics 2021).
 - "Optical Interconnects: Security Challenges" (IEEE Communications Surveys 2020).
 
-### 4.4 Documentación OPGPU
-- Especificación transceptor: `OPGPU_TRANSCEPTOR_PCIE5_ESTANDAR.md`
-- Modo RAM óptica: `OPGPU_TRANSCEPTOR_MODO_RAM_OPTICA.md`
-- Análisis de riesgos: `ANALISIS_RIESGOS_POR_ESTRATEGIA.md`
+### 4.4 OPGPU documentation
+- Transceiver specification: `OPGPU_TRANSCEPTOR_PCIE5_ESTANDAR.md`
+- Optical RAM mode: `OPGPU_TRANSCEPTOR_MODO_RAM_OPTICA.md`
+- Risk analysis: `ANALISIS_RIESGOS_POR_ESTRATEGIA.md`
 
 ---
 
-*Documento de análisis conceptual; no constituye asesoría de seguridad certificada. Se recomienda auditoría de seguridad por terceros antes de implementación comercial.*
+*Conceptual analysis document; it does not constitute certified security advice. A third-party security audit is recommended before commercial implementation.*
 
-## 5. Referencias de diseño abierto y metodología de inspiración (Sam Zeloof)
+## 5. Open design and inspiration methodology references (Sam Zeloof)
 
-Existen precedentes de diseño abierto a escala pequeña y home-lab; sirven como referencia metodológica para OPGPU (anotación; el transductor OPGPU-TX es una tarjeta PCIe conectada al host, sin cambio respecto a esta inspiración):
+There are precedents of open design at small and home-lab scale; they serve as a methodological reference for OPGPU (note: the OPGPU-TX transceiver is a PCIe card connected to the host, unchanged by this inspiration):
 
-- **2. Literatura de fotolitografía casero/amateur (Zeloof — "democratizar herramientas", Home Chip Lab):** Sam Zeloof construyó su propia fábrica de chips en su garaje y documentó el proceso completo: fotolitografía maskless (su stepper "Mark IV" a 365 nm UV), resistencias estándar (AZ MiR 701/4210), desarrollo en TMAH/KOH, proceso RTLDR (oxidación, dopaje, puertas, metal) con ~66 pasos. La EDA interfacial de OPGPU (proyección a 450 nm via proyectores DMD, aislamiento líquido-líquido, ligas fotoquímicas M3) comparte el concepto de **litografía low-cost en entornos restrictidos**.
-- **3. Metodología de diseño de referencia:** Zeloof usó herramientas VLSI como **Magic** para diseño de layout (estilo full-custom): herramienta de diseño integrada de referencia para el diseño fotónico/óptico de OPGPU.
+- **2. Homebrew/amateur photolithography literature (Zeloof — "democratize tools", Home Chip Lab):** Sam Zeloof built his own chip fab in his garage and documented the full process: maskless photolithography (his "Mark IV" stepper at 365 nm UV), standard resists (AZ MiR 701/4210), development in TMAH/KOH, RTLDR process (oxidation, doping, gates, metal) with ~66 steps. The OPGPU interfacial EDA (projection at 450 nm via DMD projectors, liquid-liquid isolation, M3 photochemical alloys) shares the concept of **low-cost lithography in restricted environments**.
+- **3. Reference design methodology:** Zeloof used VLSI tools such as **Magic** for layout design (full-custom style): the reference integrated design tool for OPGPU photonic/optical design.

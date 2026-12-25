@@ -1,108 +1,108 @@
-# Dossier de búsqueda de datos espectroscópicos (forma espectral y cuantitativos)
+# Spectroscopic data search dossier (spectral shape and quantitative data)
 
-**Estado:** se identificaron **formas espectrales reales (ε(λ), shape)** en PhotochemCAD para 2 especies/condiciones; **los archivos de datos de terceros no se redistribuyen en este repositorio** (para evitar conflictos de derechos/redistribución en publicaciones de dominio público/defensivas) — ver `data/spectra/photochemcad/README.md` para enlaces de procedencia y descarga externa sujeta a los términos de la fuente. Faltan estados/conformeros y compuestos clave del set objetivo. La concentración `C` (y espesor/camino `l` cuando aplique) se aporta de forma independiente y se aplica por Beer-Lambert (`A=εCl`, `α_cm=ln(10)·ε·C`). Búsqueda web/NIST en vivo limitada en este entorno.
+**Status:** **real spectral shapes (ε(λ), shape)** were identified in PhotochemCAD for 2 species/conditions; **third-party data files are not redistributed in this repository** (to avoid rights/redistribution conflicts in public-domain/defensive publications) — see `data/spectra/photochemcad/README.md` for provenance links and external download subject to the source terms. States/conformers and key compounds of the target set are missing. The concentration `C` (and thickness/path `l` when applicable) is provided independently and applied through Beer-Lambert (`A=εCl`, `α_cm=ln(10)·ε·C`). Live web/NIST search is limited in this environment.
 
-## 0. Espectros identificados (referencia externa, no incluidos)
+## 0. Identified spectra (external reference, not included)
 
-| Compuesto/estado | Condición | Rango λ (nm) | Pico | Fuente (procedencia/descarga) |
+| Compound/state | Condition | λ range (nm) | Peak | Source (provenance/download) |
 |---|---|---:|---:|---|
-| Azobenceno, trans (predominante) | benceno, 12/11/1997 (J. Li), Cary 3, PhotochemCAD J01 | 280–600 | ε=22400 L·mol⁻¹·cm⁻¹ @ 319 nm | [página](https://photochemcad.com/databases/common-compounds/heterocycles/azobenzene), [txt](https://photochemcad.com/downloads/databases/common-compounds/J01/J01.absorption.txt) |
-| Merocianina 540 | etanol, 6/13/1995 (R. W. Wagner, J. S. Lindsey), Cary 3, PhotochemCAD K17 | 220–700 | ε=138000 L·mol⁻¹·cm⁻¹ @ 559.5 nm | [página](https://photochemcad.com/databases/common-compounds/cyanine-dyes/merocyanine-540), [txt](https://photochemcad.com/downloads/databases/common-compounds/K17/K17.absorption.txt) |
+| Azobenzene, trans (predominant) | benzene, 12/11/1997 (J. Li), Cary 3, PhotochemCAD J01 | 280–600 | ε=22400 L·mol⁻¹·cm⁻¹ @ 319 nm | [page](https://photochemcad.com/databases/common-compounds/heterocycles/azobenzene), [txt](https://photochemcad.com/downloads/databases/common-compounds/J01/J01.absorption.txt) |
+| Merocyanine 540 | ethanol, 6/13/1995 (R. W. Wagner, J. S. Lindsey), Cary 3, PhotochemCAD K17 | 220–700 | ε=138000 L·mol⁻¹·cm⁻¹ @ 559.5 nm | [page](https://photochemcad.com/databases/common-compounds/cyanine-dyes/merocyanine-540), [txt](https://photochemcad.com/downloads/databases/common-compounds/K17/K17.absorption.txt) |
 
-- Columnas esperadas (si se descargan localmente, conforme a términos): `wavelength_nm, epsilon_L_mol_cm` (forma espectral). Uso: normalizar forma o combinar con `C`/`l` externos (`spectral_data_loader.load_epsilon_spectrum_csv`, `epsilon_to_alpha_per_um`).
-- **Nota:** Merocianina 540 es referencia de forma espectral de merocianina, no necesariamente el par SP/MC (6-nitroBIPS) del set; azobenceno es estado trans, falta cis/PSS.
+- Expected columns (if downloaded locally, in accordance with the terms): `wavelength_nm, epsilon_L_mol_cm` (spectral shape). Use: normalize the shape or combine with external `C`/`l` (`spectral_data_loader.load_epsilon_spectrum_csv`, `epsilon_to_alpha_per_um`).
+- **Note:** Merocyanine 540 is a reference for the spectral shape of merocyanine, not necessarily the SP/MC pair (6-nitroBIPS) of the set; azobenzene is the trans state, cis/PSS is missing.
 
-## 1. Hallazgos de la consulta realizada
+## 1. Findings of the search performed
 
-- **NIST Chemistry WebBook (azobenceno, CAS 103-33-3, UV/Vis):** https://webbook.nist.gov/cgi/cbook.cgi?ID=C103333&Mask=400 — espectro disponible en imagen/JCAMP, pero la página indica que **no hay información de concentración** para ese espectro, por lo que no se puede derivar absortividad molar directamente desde esa entrada. Útil para forma espectral/λ, no para `ε` cuantitativo.
-- **NIST (otras entradas azo/aromáticas consultadas):** patrón similar frecuente ("molar absorptivity values cannot be derived"). Conclusión: NIST es útil para identificación/forma, pero para `ε` y cuantificación suele requerirse literatura primaria o bases con calibración.
-- **Búsquedas específicas (DTE abierto/cerrado, 6-nitroBIPS SP/MC, DASA coloreada/ciclada, azobenceno cis en tabla digital):** no retornaron archivos de espectro crudos/digitales procesables en esta sesión; abundan figuras/SI en PDF. Se listan abajo fuentes y estrategias directas.
+- **NIST Chemistry WebBook (azobenzene, CAS 103-33-3, UV/Vis):** https://webbook.nist.gov/cgi/cbook.cgi?ID=C103333&Mask=400 — spectrum available as an image/JCAMP, but the page states that **there is no concentration information** for that spectrum, so molar absorptivity cannot be derived directly from that entry. Useful for spectral shape/λ, not for quantitative `ε`.
+- **NIST (other azo/aromatic entries consulted):** frequent similar pattern ("molar absorptivity values cannot be derived"). Conclusion: NIST is useful for identification/shape, but `ε` and quantification usually require primary literature or calibrated databases.
+- **Specific searches (open/closed DTE, 6-nitroBIPS SP/MC, colored/cyclized DASA, cis-azobenzene in a digital table):** did not return raw/processable digital spectrum files in this session; figures/SI in PDF are abundant. Sources and direct strategies are listed below.
 
-## 2. Parámetros objetivo (extraer por estado/conformero y condiciones)
+## 2. Target parameters (extract per state/conformer and conditions)
 
-Para cada compuesto/material `M*` y estado/conformero `s` (A/B, y sub-isómeros si aplica, p. ej. MC transoides):
+For each compound/material `M*` and state/conformer `s` (A/B, and sub-isomers if applicable, e.g. transoid MC):
 
-| Dato | Símbolo | Unidades | Uso |
+| Data | Symbol | Units | Use |
 |---|---|---|---|
-| Espectro de absorción calibrado | `ε(λ)` o `α(λ)` | L·mol⁻¹·cm⁻¹ o cm⁻¹ | Beer-Lambert, selectividad, cuantificación de concentración |
-| Máximos y colas | `λ_max`, forma de banda | nm | Ortogonalidad escritura/borrado/lectura |
-| Concentración y camino óptico (de la medición) | `C`, `l` | mol·L⁻¹, cm/µm | Validar `A=εCl`, convertir a α en película |
-| Rendimiento cuántico | `Φ_{A→B}(λ)`, `Φ_{B→A}(λ)` | — | Fotoestacionario, dosis de escritura/borrado |
-| Cinética térmica | `t1/2(T)`, `k(T)`, `Ea` | s, s⁻¹, J·mol⁻¹ | Retención, modelo dependiente de T |
-| Fotoestacionario (PSS) | composición A/B a λ | fracción/% | Poblaciones reales de conformeros |
-| Índice/termo-óptica | `Δn(λ,c)`, `dn/dT` | RIU, K⁻¹ | Fase y deriva |
-| Matriz y condiciones | solvente/polímero, T | — | Transferencia a dispositivo |
+| Calibrated absorption spectrum | `ε(λ)` or `α(λ)` | L·mol⁻¹·cm⁻¹ or cm⁻¹ | Beer-Lambert, selectivity, concentration quantification |
+| Maxima and tails | `λ_max`, band shape | nm | Write/erase/read orthogonality |
+| Concentration and optical path (from the measurement) | `C`, `l` | mol·L⁻¹, cm/µm | Validate `A=εCl`, convert to α in film |
+| Quantum yield | `Φ_{A→B}(λ)`, `Φ_{B→A}(λ)` | — | Photostationary state, write/erase dose |
+| Thermal kinetics | `t1/2(T)`, `k(T)`, `Ea` | s, s⁻¹, J·mol⁻¹ | Retention, T-dependent model |
+| Photostationary state (PSS) | A/B composition at λ | fraction/% | Real conformer populations |
+| Index/thermo-optics | `Δn(λ,c)`, `dn/dT` | RIU, K⁻¹ | Phase and drift |
+| Matrix and conditions | solvent/polymer, T | — | Transfer to device |
 
-## 3. Fuentes prioritarias por compuesto (dónde buscar datos cuantitativos)
+## 3. Priority sources per compound (where to look for quantitative data)
 
-### M1 — Diariletenos (DAE/DTE)
-- **Irie, M. et al.** (2000) *Chem. Rev.* 100, 1685–1716. DOI: 10.1021/cr980069d — tablas de propiedades fotocrómicas (λ_max, ε, Φ) para múltiples derivados.
-- **Irie, M. et al.** (2014) *Chem. Rev.* 114, 12174–12277. DOI: 10.1021/cr500249p — revisión actualizada, fatiga y aplicaciones.
-- **Datos a extraer:** `ε_open(λ_max)`, `ε_closed(λ_max)` (típicamente 10³–10⁴ L·mol⁻¹·cm⁻¹ en visible para forma cerrada según derivado), Φ de ciclación/cicloreversión, espectros completos en SI.
-- **Derivados concretos a priorizar:** 1,2-bis(2,4-dimethyl-5-phenyl-3-thienyl)perfluorocyclopentene; 1,2-bis(2-methyl-5-phenyl-3-thienyl)perfluorocyclopentene (buscar por nombre + "absorption spectrum epsilon").
-- **Bases:** PhotochemCAD (http://www.photochemcad.com/) — espectros y ε para cromóforos seleccionados; buscar si hay entradas de diariletenos específicos.
+### M1 — Diarylethenes (DAE/DTE)
+- **Irie, M. et al.** (2000) *Chem. Rev.* 100, 1685–1716. DOI: 10.1021/cr980069d — photochromic property tables (λ_max, ε, Φ) for multiple derivatives.
+- **Irie, M. et al.** (2014) *Chem. Rev.* 114, 12174–12277. DOI: 10.1021/cr500249p — updated review, fatigue, and applications.
+- **Data to extract:** `ε_open(λ_max)`, `ε_closed(λ_max)` (typically 10³–10⁴ L·mol⁻¹·cm⁻¹ in visible for the closed form depending on the derivative), cyclization/cycloreversion Φ, complete spectra in SI.
+- **Concrete derivatives to prioritize:** 1,2-bis(2,4-dimethyl-5-phenyl-3-thienyl)perfluorocyclopentene; 1,2-bis(2-methyl-5-phenyl-3-thienyl)perfluorocyclopentene (search by name + "absorption spectrum epsilon").
+- **Databases:** PhotochemCAD (http://www.photochemcad.com/) — spectra and ε for selected chromophores; check for entries of specific diarylethenes.
 
-### M2 — Azobenceno y derivados
-- **Bandara, H. M. D., & Burdette, S. C.** (2012) *Chem. Soc. Rev.* 41, 1809–1825. DOI: 10.1039/C1CS15179G — valores representativos de ε y cinética térmica por clase de azobenceno.
-- **Referencia clásica:** valores a menudo reportados para trans-azobenceno (π–π*, ~320 nm, ε alto) y cis (n–π*, ~440 nm, ε menor) en etanol/hexano — **extraer valores y condiciones exactas** del artículo/tabla original (no asumir sin cita).
-- **NIST:** forma espectral en https://webbook.nist.gov/cgi/cbook.cgi?ID=C103333&Mask=400 (sin concentración) — combinar con ε de literatura.
-- **Datos a extraer:** `ε_trans(λ)`, `ε_cis(λ)` o espectro del PSS; Φ; `t1/2(T)` y Ea; dependencia de solvente/matriz.
+### M2 — Azobenzene and derivatives
+- **Bandara, H. M. D., & Burdette, S. C.** (2012) *Chem. Soc. Rev.* 41, 1809–1825. DOI: 10.1039/C1CS15179G — representative values of ε and thermal kinetics per azobenzene class.
+- **Classic reference:** values often reported for trans-azobenzene (π–π*, ~320 nm, high ε) and cis (n–π*, ~440 nm, lower ε) in ethanol/hexane — **extract the exact values and conditions** from the original article/table (do not assume without citation).
+- **NIST:** spectral shape at https://webbook.nist.gov/cgi/cbook.cgi?ID=C103333&Mask=400 (no concentration) — combine with ε from the literature.
+- **Data to extract:** `ε_trans(λ)`, `ε_cis(λ)` or the PSS spectrum; Φ; `t1/2(T)` and Ea; solvent/matrix dependence.
 
-### M3 — Espiropirano / Merocianina
-- **Klajn, R.** (2014) *Chem. Soc. Rev.* 43, 148–184. DOI: 10.1039/C3CS60181A — compendio de propiedades SP/MC, efectos de entorno.
-- **Compuesto ancla:** 6-nitroBIPS (CAS 1498-88-0) — ampliamente cuantificado; buscar "6-nitroBIPS molar extinction coefficient merocyanine 540 nm" y tablas en artículos/tesis/SI (ε de MC frecuentemente reportado en el orden de 10⁴ L·mol⁻¹·cm⁻¹, **confirmar valor y solvente exactos**).
-- **Datos a extraer:** `ε_SP(λ)`, `ε_MC(λ)` (y isómeros si distinguen), cinética MC→SP `k(T)`/`t1/2(T)`, Φ, influencia de polaridad/matriz.
+### M3 — Spiropyran / Merocyanine
+- **Klajn, R.** (2014) *Chem. Soc. Rev.* 43, 148–184. DOI: 10.1039/C3CS60181A — compendium of SP/MC properties and environment effects.
+- **Anchor compound:** 6-nitroBIPS (CAS 1498-88-0) — widely quantified; search "6-nitroBIPS molar extinction coefficient merocyanine 540 nm" and tables in articles/theses/SI (MC ε is often reported on the order of 10⁴ L·mol⁻¹·cm⁻¹, **confirm the exact value and solvent**).
+- **Data to extract:** `ε_SP(λ)`, `ε_MC(λ)` (and isomers if distinguished), MC→SP kinetics `k(T)`/`t1/2(T)`, Φ, influence of polarity/matrix.
 
 ### M4 — DASA (Donor–Acceptor Stenhouse Adducts)
-- **Helmy, S. et al.** (2014) *JACS* 136, 8169–8172. DOI: 10.1021/ja503016b — primera generación, espectros/ε y conmutación.
-- **Lerch, M. M. et al.** (2018) *Chem. Soc. Rev.* 47, 1910–1937. DOI: 10.1039/C7CS00772H — revisión de generaciones, cinética y entorno.
-- **Datos a extraer:** `ε_coloreado(λ_max)` (alto en visible, orden 10⁴–10⁵ en algunos reportes — **confirmar**), espectro de forma ciclada, `t1/2(T)` en matriz sólida, PSS.
+- **Helmy, S. et al.** (2014) *JACS* 136, 8169–8172. DOI: 10.1021/ja503016b — first generation, spectra/ε and switching.
+- **Lerch, M. M. et al.** (2018) *Chem. Soc. Rev.* 47, 1910–1937. DOI: 10.1039/C7CS00772H — review of generations, kinetics, and environment.
+- **Data to extract:** `ε_colored(λ_max)` (high in visible, order 10⁴–10⁵ in some reports — **confirm**), cyclized-form spectrum, `t1/2(T)` in solid matrix, PSS.
 
-### M5–M9 (alternativas)
-- **Fulgidas/fulgimidas:** Yokoyama, Y. (2000) *Chem. Rev.* 100, 1717–1740. DOI: 10.1021/cr980070c; buscar ε y Φ por derivado (Aberchrome 670, etc.).
-- **Dihidropirenos/naftopiranos/oxazinas:** buscar revisiones y SI por nombre de compuesto + "molar absorptivity UV-Vis".
+### M5–M9 (alternatives)
+- **Fulgides/fulgimides:** Yokoyama, Y. (2000) *Chem. Rev.* 100, 1717–1740. DOI: 10.1021/cr980070c; search ε and Φ per derivative (Aberchrome 670, etc.).
+- **Dihydropyrenes/naphthopyrans/oxazines:** search reviews and SI by compound name + "molar absorptivity UV-Vis".
 
-## 4. Estrategia de búsqueda (recomendaciones prácticas)
+## 4. Search strategy (practical recommendations)
 
-1. **Búsqueda por identificador:** usar nombre IUPAC, CAS o SMILES/InChIKey del compuesto específico + términos: `"molar extinction coefficient"`, `"molar absorptivity"`, `"ε"`, `"UV-Vis spectrum"`, `"quantitative"`, `"concentration"`.
-2. **Material suplementario (SI):** muchos artículos incluyen tablas CSV/Excel de espectros (`λ, A, ε`) — revisar SI de los DOIs listados y de citas recientes.
-3. **Bases de datos:**
-   - **NIST WebBook:** https://webbook.nist.gov/chemistry/ (forma espectral, fase gas/condensada; ε no siempre disponible).
-   - **PhotochemCAD:** http://www.photochemcad.com/ (espectros y ε descargables para compuestos incluidos).
-   - **PubChem:** https://pubchem.ncbi.nlm.nih.gov/ (enlaces a espectros/literatura por compuesto).
-   - **SpectraBase / repositorios institucionales:** cuando estén disponibles.
-4. **Tesis y reportes:** búsquedas en repositorios universitarios con "UV-Vis characterization of [compound]" suelen contener espectros calibrados y concentraciones.
-5. **Cálculo inverso cuando falte ε:** si se reporta absorbancia `A`, concentración `C` y camino `l`, calcular `ε = A/(C·l)`; si se reporta en película, registrar `α`/espesor y condiciones.
+1. **Search by identifier:** use the IUPAC name, CAS, or SMILES/InChIKey of the specific compound + terms: `"molar extinction coefficient"`, `"molar absorptivity"`, `"ε"`, `"UV-Vis spectrum"`, `"quantitative"`, `"concentration"`.
+2. **Supplementary material (SI):** many articles include CSV/Excel spectrum tables (`λ, A, ε`) — check the SI of the listed DOIs and of recent citations.
+3. **Databases:**
+   - **NIST WebBook:** https://webbook.nist.gov/chemistry/ (spectral shape, gas/condensed phase; ε not always available).
+   - **PhotochemCAD:** http://www.photochemcad.com/ (downloadable spectra and ε for included compounds).
+   - **PubChem:** https://pubchem.ncbi.nlm.nih.gov/ (links to spectra/literature per compound).
+   - **SpectraBase / institutional repositories:** when available.
+4. **Theses and reports:** searches in university repositories with "UV-Vis characterization of [compound]" often contain calibrated spectra and concentrations.
+5. **Inverse calculation when ε is missing:** if absorbance `A`, concentration `C`, and path `l` are reported, calculate `ε = A/(C·l)`; if reported in film, record `α`/thickness and conditions.
 
-## 5. Plantilla para consolidar datos encontrados
+## 5. Template to consolidate found data
 
-Crear/llenar `data/extracted_spectra_values.csv` con filas por medición:
+Create/fill `data/extracted_spectra_values.csv` with rows per measurement:
 
 ```csv
 material,compound_name,state_conformer,lambda_nm,epsilon_L_mol_cm,alpha_per_cm,absorbance,concentration_mol_L,path_cm,temperature_C,matrix,phi,source_doi,source_note
-M1,"1,2-bis(... )perfluorocyclopentene",closed,520,,,,,,25,"hexane",,"10.1021/cr500249p","tabla/fig X"
-M2,"azobenzene",trans,316,,,,,,25,"ethanol",,"10.1039/C1CS15179G","valor representativo"
-M3,"6-nitroBIPS",MC,540,,,,,,25,"toluene",,"10.1039/C3CS60181A","confirmar"
+M1,"1,2-bis(... )perfluorocyclopentene",closed,520,,,,,,25,"hexane",,"10.1021/cr500249p","table/fig X"
+M2,"azobenzene",trans,316,,,,,,25,"ethanol",,"10.1039/C1CS15179G","representative value"
+M3,"6-nitroBIPS",MC,540,,,,,,25,"toluene",,"10.1039/C3CS60181A","confirm"
 M4,"DASA gen1 ...",colored,,,,,,,25,"toluene",,"10.1021/ja503016b",""
 ```
 
-Y espectros completos en `data/spectra/<material>_<state>.csv` (ver `data/spectra/README.md`, `DATA_ACQUISITION_PLAN.md`).
+And complete spectra in `data/spectra/<material>_<state>.csv` (see `data/spectra/README.md`, `DATA_ACQUISITION_PLAN.md`).
 
-## 6. Faltantes para el set objetivo (obtener forma espectral por estado)
+## 6. Missing items for the target set (obtain spectral shape per state)
 
-| Material objetivo | Estados necesarios | Estado actual | Fuentes prioritarias a extraer/digitalizar |
+| Target material | Required states | Current state | Priority sources to extract/digitize |
 |---|---|---|---|
-| M1 DTE/DAE | abierto y cerrado (mismo derivado) | **Faltan ambos** | Irie 2000/2014 (SI/tablas ε(λ), Φ); buscar derivado concreto en PhotochemCAD o digitalizar figuras |
-| M2 Azobenceno | trans y cis (o PSS) en condiciones comparables | **trans obtenido** (J01, benceno); falta cis/PSS | Bandara & Burdette 2012 (espectros/citas de ε); Vetráková 2017 (cis puro, metodología) |
-| M3 6-nitroBIPS SP/MC | SP y MC (+isómeros si aplica) | **Merocianina 540 como referencia de forma**; faltan SP/MC del mismo par | Klajn 2014; SI de estudios cuantitativos 6-nitroBIPS (ε(λ), C,l o tablas) |
-| M4 DASA | coloreada y ciclada | **Faltan ambos** | Helmy 2014, Lerch 2018 (espectros en SI/figuras; digitalizar) |
+| M1 DTE/DAE | open and closed (same derivative) | **Both missing** | Irie 2000/2014 (SI/tables ε(λ), Φ); search for a concrete derivative in PhotochemCAD or digitize figures |
+| M2 Azobenzene | trans and cis (or PSS) under comparable conditions | **trans obtained** (J01, benzene); cis/PSS missing | Bandara & Burdette 2012 (spectra/citations of ε); Vetráková 2017 (pure cis, methodology) |
+| M3 6-nitroBIPS SP/MC | SP and MC (+isomers if applicable) | **Merocyanine 540 as shape reference**; SP/MC of the same pair missing | Klajn 2014; SI of quantitative 6-nitroBIPS studies (ε(λ), C,l or tables) |
+| M4 DASA | colored and cyclized | **Both missing** | Helmy 2014, Lerch 2018 (spectra in SI/figures; digitize) |
 
-## 7. Integración en el modelo (shape + concentración independiente)
-- Guardar por especie: `data/spectra/<material>_<estado>.csv` con `wavelength_nm,epsilon_L_mol_cm` (o `alpha_*`).
-- Cargar forma: `load_epsilon_spectrum_csv`; aplicar `C` (y `l`) del usuario: `alpha_per_um = epsilon_to_alpha_per_um(eps, C_mol_L)` → usar en `spectral_beer_lambert`/mezclas.
-- Para activar espectros reales en `spectral_beer_lambert.build_spectral_library`, proveer `M1_A.csv..M4_B.csv` con `concentration_mol_L` (en archivo o argumento) y datos utilizables como α.
-- `spectral_data_loader.summarize_available` ya detecta recursivamente espectros en `data/spectra/` (incluye los obtenidos en `photochemcad/`).
+## 7. Integration into the model (shape + independent concentration)
+- Save per species: `data/spectra/<material>_<state>.csv` with `wavelength_nm,epsilon_L_mol_cm` (or `alpha_*`).
+- Load shape: `load_epsilon_spectrum_csv`; apply the user's `C` (and `l`): `alpha_per_um = epsilon_to_alpha_per_um(eps, C_mol_L)` → use in `spectral_beer_lambert`/mixtures.
+- To enable real spectra in `spectral_beer_lambert.build_spectral_library`, provide `M1_A.csv..M4_B.csv` with `concentration_mol_L` (in the file or as an argument) and data usable as α.
+- `spectral_data_loader.summarize_available` already recursively detects spectra in `data/spectra/` (including those obtained in `photochemcad/`).
 
-## 8. Próximos pasos recomendados
-- Digitalizar/extractar SI de los DOIs sección 3 para completar pares A/B (prioridad: un derivado concreto por familia en matriz sólida si existe).
-- Cuando estén los 4 pares, regenerar: selectividad/crosstalk Beer-Lambert, matriz `A` efectiva, y análisis no lineal/térmico con parámetros trazables (`run_simulations.py` + módulos espectrales).
+## 8. Recommended next steps
+- Digitize/extract the SI of the DOIs in section 3 to complete A/B pairs (priority: one concrete derivative per family in a solid matrix if it exists).
+- When the 4 pairs are available, regenerate: Beer-Lambert selectivity/crosstalk, effective `A` matrix, and nonlinear/thermal analysis with traceable parameters (`run_simulations.py` + spectral modules).
